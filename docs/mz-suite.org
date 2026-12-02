@@ -204,6 +204,35 @@ against their own conventions.
 Two things still stop and wait for Max: the *interview* a builder runs for a new agent or skill,
 and a *Needs Max* verdict from any agent.
 
+** Tests drive the design
+
+A writer paired with a test writer plans each cycle only as far as the behavior and its public
+surface — the names a caller uses, the inputs, the outputs, and where it lives — and drafts no
+implementation until the test writer's red-confirmed hand-off. The test is the first caller of
+that surface, and what writing it showed comes back to the writer before the design is settled.
+A cycle with no behavior to test — such as a configuration-only change, a one-time setup cycle, or
+a lint, format, or build fix — is
+named as such in the writer's own file, which says how its diff is shown and applied; nothing else
+skips the red.
+
+- *Hard-to-test signals.* The test writer reports, in every hand-off and under that heading,
+  whatever made the test hard to write, each with where in the test it showed. At minimum: many
+  mocks or substitutes needed; a long or complex arrange; a need for internals or private access;
+  an awkward call shape — many arguments, a flag argument, or unrelated objects constructed only
+  to make the call. Each test writer names its stack's own forms of these. A signal is reported
+  as met; the test is never reshaped or weakened to hide one. Where none was met, the line says
+  =none= — it is never left out.
+- *The writer answers each signal before any implementation*: it changes the public surface, or
+  states why the design stays. A changed surface is a new red — a revised brief goes back to the
+  test writer, which adjusts the test and re-confirms red. The answers go in the writer's report.
+- *Where a test cannot be written at all without internals*, the test writer authors no test and
+  hands back without red, reporting that need as the signal. The writer answers it with a changed
+  public surface and a new brief; the red rule applies to the test for that brief. This is the
+  one hand-back before red. Private access a stack's own rules tolerate, in code the cycle is not
+  reshaping, is not this case: the test is written and the access reported as a signal met.
+- On an entry point that closes green rather than red (schema coverage), the signals line is
+  still reported in the hand-off as a record; no writer answers it.
+
 ** Reviewer findings are never dropped
 
 Every reviewer finding — Bug, Smell, Suggestion — is collected by the main agent, and each
