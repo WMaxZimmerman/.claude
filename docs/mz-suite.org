@@ -215,6 +215,25 @@ a lint, format, or build fix — is
 named as such in the writer's own file, which says how its diff is shown and applied; nothing else
 skips the red.
 
+- *The bare surface comes first.* Where the plan names code that does not exist yet, the writer
+  applies that surface before the test is written — the planned names and signatures with bodies
+  that do no work: a function or method throws the stack's not-implemented error, or a plain
+  thrown error where the stack has none; a new component renders nothing; a name with no body
+  (a data-only type, a new input or parameter) is declared and nothing more; and a new name is
+  registered or wired where the plan says it registers — a dependency-injection registration, a
+  provider, a route — so a test that reaches it through that wiring finds it. That is the only
+  production write before red, and it carries no behavior. A test failing on that thrown error,
+  or on a query or assertion against the bare surface, has failed for the right reason; an
+  import, compile, or collection error has not. The bare surface is applied only after any
+  call-out the plan halts on is answered. A test that passes against the bare surface tests
+  nothing new, and the slice is re-cut; the re-cut plan says which applied bare-surface names it
+  keeps, and the rest are removed in the same diff. A changed surface in answer to a signal is
+  re-applied the same way before the test is adjusted. Where the test writer goes first — a cycle
+  Max starts with it, or a debugger's repro — and the test names something not on disk, it stops; the writer plans and applies the bare
+  surface, then hands back to the test writer, which re-runs the test and confirms red before the
+  writer's signal answers. A reviewer grading the red step does not flag a bare-surface body —
+  the throwing body or empty component is expected there, and Green replaces it; one still
+  present after Green is a finding.
 - *Hard-to-test signals.* The test writer reports, in every hand-off and under that heading,
   whatever made the test hard to write, each with where in the test it showed. At minimum: many
   mocks or substitutes needed; a long or complex arrange; a need for internals or private access;
@@ -228,7 +247,8 @@ skips the red.
 - *Where a test cannot be written at all without internals*, the test writer authors no test and
   hands back without red, reporting that need as the signal. The writer answers it with a changed
   public surface and a new brief; the red rule applies to the test for that brief. This is the
-  one hand-back before red. Private access a stack's own rules tolerate, in code the cycle is not
+  one hand-back that carries no test. (A test writer also stops before red when a name is not on
+  disk, and when a test passes against the bare surface — both above.) Private access a stack's own rules tolerate, in code the cycle is not
   reshaping, is not this case: the test is written and the access reported as a signal met.
 - On an entry point that closes green rather than red (schema coverage), the signals line is
   still reported in the hand-off as a record; no writer answers it.
