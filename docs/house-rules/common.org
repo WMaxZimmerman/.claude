@@ -35,6 +35,13 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   when a CM rule applies there.
 - A legacy island is graded against the file around it: a targeted edit that follows the file's
   existing style for minimum diff is not a finding (CM-005).
+- *A name, or a part of a name, that a stack rule requires is never graded by CM-012, CM-013,
+  CM-014, or CM-015.* The stack rule governs it — its form, prefix, suffix, abbreviation, or
+  encoding. This holds for every stack rule that requires a name; the ones known are =blazor.org=
+  BZ-005, BZ-020, BZ-025, BZ-051, BZ-066, and BZ-072; =csharp.org= CS-026, CS-050, CS-053, CS-061,
+  and CS-062; =python.org= PY-004, PY-064, and PY-075; =angular.org= NG-038 and NG-041;
+  =terraform.org= TF-027 and TF-028; =helm-chart.org= HC-059; =pipeline.org= PL-029, PL-031, and
+  PL-052; =github-actions.org= GA-031 and GA-038.
 
 * Comments and dead code
 
@@ -292,8 +299,8 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 
 - *Severity:* Smell
 - *Applies to:* new or touched code, every stack. =csharp.org= (CS-016), =python.org= (PY-039), and
-  =angular.org= (NG-027) are its stack forms, carrying their own carve-outs; every other stack takes
-  the rule unmodified.
+  =angular.org= (NG-027) are its stack forms. CS-016 carries carve-outs of its own; PY-039 and
+  NG-027 take this rule's. Every other stack takes the rule unmodified.
 - *Rule:* A name — of a type, function, variable, parameter, or field — that does not say why the
   thing exists, what it holds or does, and how it is used. With CM-003 in force the name is the whole
   explanation a reader gets: a name that would need a comment to explain it is the wrong name. A
@@ -304,10 +311,7 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   - A name that reads awkwardly but is accurate.
   - An event-handler name (such as =OnClick=) or a predicate name (such as =isEmpty= or =has...=),
     which the noun-and-verb clause does not grade.
-  - The form a stack's own naming-convention rule fixes — =blazor.org= BZ-005, =csharp.org= CS-053,
-    =python.org= PY-064, =angular.org= NG-038, =terraform.org= TF-027 and TF-028, =helm-chart.org=
-    HC-059, =pipeline.org= PL-029, =github-actions.org= GA-031. Those rules govern the form; this
-    rule does not grade it again.
+  - A name, or a part of a name, that a stack rule requires — see Calibration.
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 2 "Meaningful names"; The Pragmatic Programmer, ch. 2 "A pragmatic
   approach", topic 14; The Pragmatic Programmer, ch. 7 "While you are coding", topic 44.
@@ -317,17 +321,16 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Severity:* Smell
 - *Applies to:* new or touched code, every stack. =python.org= (PY-040) is its Python form; every
   other stack takes the rule unmodified.
-- *Rule:* A made-up abbreviation or a single letter where a spelled-out name would read without its
-  surrounding context. A name is one a reader can say aloud and find with a text search. Spell the
-  words out.
+- *Rule:* An abbreviation in a name, made up or standard (=Id=, =Http=, =Db=), or a single-letter
+  name. A name is one a reader can say aloud and find with a text search. Spell the words out. An
+  abbreviation stands only where the repo's glossary defines it or a stack rule requires it (Not a
+  finding).
 - *Not a finding:*
   - A single-letter name in a tiny scope, such as a loop counter or a lambda parameter in a short
     body (=i=, =x=).
   - An abbreviation the repo's glossary (=docs/glossary.md=) defines. A repo with no glossary gets
     no carve-out, and there is none for standard abbreviations outside a glossary.
-  - The form a stack's own naming-convention rule fixes — =blazor.org= BZ-005, =csharp.org= CS-053,
-    =python.org= PY-064, =angular.org= NG-038, =terraform.org= TF-027 and TF-028, =helm-chart.org=
-    HC-059, =pipeline.org= PL-029, =github-actions.org= GA-031.
+  - A name, or a part of a name, that a stack rule requires — see Calibration.
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 2 "Meaningful names".
 
@@ -341,9 +344,7 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Not a finding:*
   - Sibling names that already disagree with each other before the change — drift, surfaced once per
     CM-005.
-  - The form a stack's own naming-convention rule fixes — =blazor.org= BZ-005, =csharp.org= CS-053,
-    =python.org= PY-064, =angular.org= NG-038, =terraform.org= TF-027 and TF-028, =helm-chart.org=
-    HC-059, =pipeline.org= PL-029, =github-actions.org= GA-031.
+  - A name, or a part of a name, that a stack rule requires — see Calibration.
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 2 "Meaningful names".
 
@@ -361,9 +362,7 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   - A change of state the name announces.
   - A log write, a cache fill, or lazy set-up on first use, which leaves the state callers see
     unchanged.
-  - The form a stack's own naming-convention rule fixes — =blazor.org= BZ-005, =csharp.org= CS-053,
-    =python.org= PY-064, =angular.org= NG-038, =terraform.org= TF-027 and TF-028, =helm-chart.org=
-    HC-059, =pipeline.org= PL-029, =github-actions.org= GA-031.
+  - A name, or a part of a name, that a stack rule requires — see Calibration.
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 3 "Functions"; Clean Code, ch. 17 "Smells and heuristics".
 
