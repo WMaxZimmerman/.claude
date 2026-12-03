@@ -201,8 +201,16 @@ Writers with no paired reviewer — =mz-aptitude-scout=, =mz-runbook-manager=,
 =mz-house-rules-manager=, =mz-gh-issue-writer=, =mz-gh-pr-operator=, =mz-erd-writer=, =mz-gtd-assistant= — self-verify
 against their own conventions.
 
-Two things still stop and wait for Max: the *interview* a builder runs for a new agent or skill,
-and a *Needs Max* verdict from any agent.
+Inside an agent's run, four things still stop and wait for Max, and nothing else does; this is
+the one list, and an agent file that names the waits points here rather than restating them:
+- the *interview* a builder runs for a new agent or skill;
+- a *Needs Max* verdict from any agent;
+- a *question* the agent's own file says to put to Max, most often under its "When to ask"
+  section — for a writer, a call-out its plan halts on, such as a new package or a migration;
+- Max's *explicit ask* before anything leaves the machine (Safety fences), with the exceptions
+  that section names. This one is a fence, not an approval pause.
+The main agent's own questions to Max sit where this contract describes its work, such as Where
+the suite keeps things and Main-agent routines.
 
 ** Tests drive the design
 
@@ -211,9 +219,8 @@ surface — the names a caller uses, the inputs, the outputs, and where it lives
 implementation until the test writer's red-confirmed hand-off. The test is the first caller of
 that surface, and what writing it showed comes back to the writer before the design is settled.
 A cycle with no behavior to test — such as a configuration-only change, a one-time setup cycle, or
-a lint, format, or build fix — is
-named as such in the writer's own file, which says how its diff is shown and applied; nothing else
-skips the red.
+a lint, format, or build fix — is named as such in the writer's own file, which says how its diff
+is shown and applied; no other cycle of a paired writer skips the red.
 
 - *The bare surface comes first.* Where the plan names code that does not exist yet, the writer
   applies that surface before the test is written — the planned names and signatures with bodies
@@ -227,13 +234,13 @@ skips the red.
   import, compile, or collection error has not. The bare surface is applied only after any
   call-out the plan halts on is answered. A test that passes against the bare surface tests
   nothing new, and the slice is re-cut; the re-cut plan says which applied bare-surface names it
-  keeps, and the rest are removed in the same diff. A changed surface in answer to a signal is
-  re-applied the same way before the test is adjusted. Where the test writer goes first — a cycle
-  Max starts with it, or a debugger's repro — and the test names something not on disk, it stops; the writer plans and applies the bare
-  surface, then hands back to the test writer, which re-runs the test and confirms red before the
-  writer's signal answers. A reviewer grading the red step does not flag a bare-surface body —
-  the throwing body or empty component is expected there, and Green replaces it; one still
-  present after Green is a finding.
+  keeps, and the rest are removed in the re-cut bare-surface diff. A changed surface in answer to
+  a signal is re-applied the same way before the test is adjusted. Where the test writer goes
+  first — a cycle Max starts with it, or a debugger's repro — and the test names something not on
+  disk, it stops; the writer plans and applies the bare surface, then hands back to the test
+  writer, which re-runs the test and confirms red before the writer's signal answers. A reviewer
+  grading the red step does not flag a bare-surface body — the throwing body or empty component
+  is expected there, and Green replaces it; one still present after Green is a finding.
 - *Hard-to-test signals.* The test writer reports, in every hand-off and under that heading,
   whatever made the test hard to write, each with where in the test it showed. At minimum: many
   mocks or substitutes needed; a long or complex arrange; a need for internals or private access;
@@ -248,8 +255,9 @@ skips the red.
   hands back without red, reporting that need as the signal. The writer answers it with a changed
   public surface and a new brief; the red rule applies to the test for that brief. This is the
   one hand-back that carries no test. (A test writer also stops before red when a name is not on
-  disk, and when a test passes against the bare surface — both above.) Private access a stack's own rules tolerate, in code the cycle is not
-  reshaping, is not this case: the test is written and the access reported as a signal met.
+  disk, and when a test passes against the bare surface — both above.) Private access a stack's
+  own rules tolerate, in code the cycle is not reshaping, is not this case: the test is written
+  and the access reported as a signal met.
 - On an entry point that closes green rather than red (schema coverage), the signals line is
   still reported in the hand-off as a record; no writer answers it.
 
