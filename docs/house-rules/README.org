@@ -12,7 +12,7 @@ section "The house-rules registry".
 | [[file:angles.org][angles.org]] | Attack angles (A) | 29 |
 | [[file:angular.org][angular.org]] | Angular house rules (NG) | 47 |
 | [[file:blazor.org][blazor.org]] | Blazor house rules (BZ) | 86 |
-| [[file:common.org][common.org]] | Common house rules (CM) | 29 |
+| [[file:common.org][common.org]] | Common house rules (CM) | 32 |
 | [[file:csharp.org][csharp.org]] | C# / .NET house rules (CS) | 109 |
 | [[file:dockerfile.org][dockerfile.org]] | Dockerfile house rules (DK) | 56 |
 | [[file:github-actions.org][github-actions.org]] | GitHub Actions house rules (GA) | 44 |
@@ -20,7 +20,7 @@ section "The house-rules registry".
 | [[file:pipeline.org][pipeline.org]] | Azure Pipelines house rules (PL) | 58 |
 | [[file:python.org][python.org]] | Python house rules (PY) | 84 |
 | [[file:terraform.org][terraform.org]] | Terraform house rules (TF) | 32 |
-| Total | | 651 |
+| Total | | 654 |
 
 Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 
@@ -231,6 +231,7 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:common.org::*CM-013 — A name that cannot be said aloud or searched for][CM-013]] — A name that cannot be said aloud or searched for
 - [[file:common.org::*CM-014 — Two words for one idea, or one word for two ideas][CM-014]] — Two words for one idea, or one word for two ideas
 - [[file:common.org::*CM-015 — A function that does something its name does not say][CM-015]] — A function that does something its name does not say
+- [[file:common.org::*CM-030 — A name that misleads, encodes its type or scope, or is hard to tell from another][CM-030]] — A name that misleads, encodes its type or scope, or is hard to tell from another
 - [[file:common.org::*CM-016 — A function that does more than one thing, or works at more than one level of detail][CM-016]] — A function that does more than one thing, or works at more than one level of detail
 - [[file:common.org::*CM-017 — A boolean parameter that switches what a function does][CM-017]] — A boolean parameter that switches what a function does
 - [[file:common.org::*CM-018 — A function that both changes state and answers a question][CM-018]] — A function that both changes state and answers a question
@@ -239,6 +240,8 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:common.org::*CM-021 — A collection returned as null where empty would mean none][CM-021]] — A collection returned as null where empty would mean none
 - [[file:common.org::*CM-022 — Outside data used before a check where it enters, or a check repeated inside][CM-022]] — Outside data used before a check where it enters, or a check repeated inside
 - [[file:common.org::*CM-023 — A resource the code acquires and does not release][CM-023]] — A resource the code acquires and does not release
+- [[file:common.org::*CM-031 — A failure returned as a value the caller must check, instead of thrown][CM-031]] — A failure returned as a value the caller must check, instead of thrown
+- [[file:common.org::*CM-032 — A state the code's own logic rules out, relied on without a check][CM-032]] — A state the code's own logic rules out, relied on without a check
 - [[file:common.org::*CM-024 — A class or module with more than one reason to change][CM-024]] — A class or module with more than one reason to change
 - [[file:common.org::*CM-025 — A call through one object to reach another, or a decision made for an object from its data][CM-025]] — A call through one object to reach another, or a decision made for an object from its data
 - [[file:common.org::*CM-026 — Third-party code used directly outside the one seam the repo keeps for it][CM-026]] — Third-party code used directly outside the one seam the repo keeps for it

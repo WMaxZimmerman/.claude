@@ -387,7 +387,8 @@ unless the entry states otherwise.
 - *Rule:* Fresh behavioral code (new method, new component branch, new form rule, new effect)
   without a covering test that would fail in its absence. The change should have arrived through
   =mz-angular-test-writer= first.
-- *Not a finding:* none.
+- *Not a finding:* the no-test cases of CM-007 — the throwing catch-all arm of a switch over a
+  closed type hierarchy, and a check CM-032 asks for whose failing branch no test can reach.
 - *Precedent:* none yet
 
 ** NG-031 — Test at the user-visible seam

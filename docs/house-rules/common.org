@@ -36,7 +36,7 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - A legacy island is graded against the file around it: a targeted edit that follows the file's
   existing style for minimum diff is not a finding (CM-005).
 - *A name, or a part of a name, that a stack rule requires is never graded by CM-012, CM-013,
-  CM-014, or CM-015.* The stack rule governs it — its form, prefix, suffix, abbreviation, or
+  CM-014, CM-015, or CM-030.* The stack rule governs it — its form, prefix, suffix, abbreviation, or
   encoding. This holds for every stack rule that requires a name; the ones known are =blazor.org=
   BZ-005, BZ-020, BZ-025, BZ-051, BZ-066, and BZ-072; =csharp.org= CS-026, CS-050, CS-053, CS-061,
   and CS-062; =python.org= PY-004, PY-064, and PY-075; =angular.org= NG-038 and NG-041;
@@ -193,6 +193,10 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   - The required catch-all arm of a switch over a closed type hierarchy — every concrete subtype has
     its own arm, and the throwing =_= arm exists only because the language cannot prove the
     hierarchy closed — needs no test; the subtype arms do.
+  - A check =common.org= CM-032 asks for, on a state the code's own logic rules out, whose failing
+    branch no test can reach without arranging that impossible state — such as a collaborator
+    arranged to fail in a way the called code cannot, which =csharp.org= CS-102 removes — needs no
+    test; the paths around it do.
 - *Precedent:* a display-name resolver switching over an abstract customer type's two subtypes with a
   throwing =_= arm; its tests cover both subtypes and the null guard, and carry no fact for the =_=
   arm.
@@ -368,6 +372,43 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   - A name, or a part of a name, that a stack rule requires — see Calibration.
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 3 "Functions"; Clean Code, ch. 17 "Smells and heuristics".
+
+** CM-030 — A name that misleads, encodes its type or scope, or is hard to tell from another
+
+- *Severity:* Smell
+- *Applies to:* new or touched code, every stack. =csharp.org= CS-016 grades a C# name that asserts
+  something untrue of its own value, at its own severity, and is cited in place of this rule where
+  it grades the case. Every other stack takes the rule unmodified.
+- *Rule:* A name — of a type, function, variable, parameter, or field — that tells a reader
+  something false, or that spends its words on something other than what the thing is for. Three
+  shapes: a name that suggests the wrong type or meaning, such as =accountList= for something that
+  is not a list; a prefix or suffix that encodes the thing's type or scope, such as Hungarian
+  notation (=strName=, =bOpen=) or a member prefix (=m_=); and two names in one scope that differ
+  only in a small way — a letter, a case, a plural — so that a reader takes one for the other. Name
+  the thing for what it is; drop the encoding, which the declaration already states; make names
+  that mean different things differ in words that say how. A name that says too little is
+  =common.org= CM-012's; this rule grades a name that says something false or beside the point.
+- *Not a finding:*
+  - A name, or a part of a name, that a stack rule requires — see Calibration. Among them the =I=
+    prefix on an interface and the =_camelCase= private field (=csharp.org= CS-050), and the role
+    suffixes of =csharp.org= CS-026 — =Dto=, =Dm=, =Handler=, =Reader=, =Parser= and the rest
+    (=blazor.org= BZ-051). Two names that differ only in such a part — an interface and its
+    implementation, =OrderDto= beside =OrderDm= — are not hard to tell apart under this rule.
+  - A type named for the framework base it derives from, which =csharp.org= CS-026 keeps outside
+    its vocabulary: a =DelegatingHandler= subclass named =...Handler=.
+  - A name, or a part of a name, that a glossary defines, read as =common.org= CM-013's glossary
+    carve-out reads it: in the suite glossary, the =Async= suffix and the =T= prefix on a type
+    parameter.
+  - An event-handler name or a predicate name (=OnClick=, =isEmpty=, =has...=), which =common.org=
+    CM-012 accepts and =common.org= CM-019 asks for (=isValid=): its prefix says what the thing does
+    or answers, not how it is stored.
+  - A marker the language itself gives meaning to: Python's leading =_= on a name private to its
+    module or class, which the language and its tools treat as private.
+  - Angular's =$= suffix on a name that holds an Observable (=orders$=), the convention the Angular
+    community follows.
+  - A name a library, framework, or platform defines, which the code cannot rename.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 2 "Meaningful names".
 
 * Functions
 
@@ -588,6 +629,92 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     under this rule.
 - *Precedent:* none yet
 - *Source:* The Pragmatic Programmer, ch. 4 "Pragmatic paranoia", topic 26.
+
+** CM-031 — A failure returned as a value the caller must check, instead of thrown
+
+- *Severity:* Smell
+- *Applies to:* new or touched code in C#, Razor =@code=, TypeScript, and Python — the stacks whose
+  functions throw. A shell script in a Dockerfile, a chart, or a pipeline reports failure through
+  its exit status, the way a process tells its runner, and is outside it. =csharp.org= CS-009 and
+  CS-010, =blazor.org= BZ-035, and =python.org= PY-010, PY-021, and PY-024 grade instances of it at
+  their own severity and are cited in place of this rule where they grade the case. Every other
+  stack in scope takes the rule unmodified.
+- *Rule:* A function or method that reports its own failure by returning a value its caller has to
+  check — a status or error code, a success flag, an error message or error dict, a =null=, =None=,
+  or default that stands for "it failed", or a result type made up to carry the failure — instead
+  of throwing or raising. A caller that forgets the check carries on as if the call worked, and
+  every caller repeats the same branch. Throw or raise the failure, as the exception the stack's
+  own rules name for it (=csharp.org= CS-009 and CS-098, =python.org= PY-010 and PY-024). A
+  non-=async= Task-returning member puts the failure on the task (=csharp.org= CS-079).
+- *Not a finding:*
+  - A failure carried on a task or a promise — =Task.FromException= (=csharp.org= CS-079),
+    =Task.FromCanceled= (CS-090), a rejected promise, an observable's error notification. The
+    =await= or the subscriber receives it as an exception; it is not a value the caller has to
+    check.
+  - A response envelope at an HTTP boundary — an =ApiResponse<T>=-style body carrying the
+    operation's own success flag, status, and messages, which its producer sets and its caller
+    branches on, as =csharp.org= CS-091 requires (with CS-011 and CS-092, =blazor.org= BZ-038 and
+    BZ-063), including a typed client that returns it.
+  - The HTTP response an endpoint sends, whose status code is the protocol with its client; how the
+    endpoint produces an error status is the stack's rule (=csharp.org= CS-009, =python.org= PY-010,
+    PY-024). A legacy island that a stack file's Calibration grades by its own architecture: the C#
+    Minimal API routes returning an explicit result union (=csharp.org= Calibration).
+  - Async state a view renders — loading, loaded, failed — held as one result type in a store or
+    service (=angular.org= NG-013, and the house =Result<T>= its Calibration accepts). It is state a
+    view reads, not a function's answer; in Blazor, =blazor.org= BZ-035 grades a new result type.
+  - An answer that is not a failure: a lookup that answers =null= or =None= for a missing row
+    (=common.org= CM-011, CM-021; =csharp.org= CS-098's =*OrDefaultAsync= before its throw), an
+    empty collection (=common.org= CM-021), and a =Try=-style method that returns whether it
+    succeeded beside its result, where failing is an ordinary outcome the caller tests
+    (=csharp.org= CS-086's =TryParse=; =common.org= CM-018).
+  - A failure a stack rule lets the code absorb rather than raise: decorative or optional data that
+    degrades gracefully, and a boundary client adapting to a flaky contract (=csharp.org= CS-010,
+    =python.org= PY-021); =TryParse= with a documented fall-back value (=csharp.org= CS-086); a batch
+    loop that catches, logs, and continues so one bad input does not stop the run (=python.org=
+    PY-033); a guarded JS unregister and a =[JSInvokable]= method's catch (=blazor.org= BZ-015,
+    BZ-016, BZ-020).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 3 "Functions".
+
+** CM-032 — A state the code's own logic rules out, relied on without a check
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched production code in C#, Razor =@code=, TypeScript, and Python — the
+  stacks that check a condition at run time. Test code is outside it: a test's assertions are the
+  test's own, graded by the stack's test rules (=python.org= PY-073's plain =assert=). No stack rule
+  is its stack form. =common.org= CM-007's throwing catch-all arm is this rule's shape over a closed
+  type hierarchy, and =csharp.org= CS-102 stands unchanged beside it (Rule).
+- *Rule:* Code that relies on something its own logic says cannot happen — a branch no input
+  should reach, a value its earlier steps guarantee, a case a closed set cannot hold — and carries
+  on without checking it, so that if the belief is wrong the program runs on in a bad state and
+  fails later, far from the cause. Check it where the code relies on it, and stop with an error
+  that says what was assumed (=common.org= CM-020): a throw or a raise, as the throwing =_= arm of
+  =common.org= CM-007 does. Prefer that check to a non-null assertion (=!=), which tells the
+  compiler the value is there and checks nothing at run time. In Python, raise rather than write
+  =assert=: Python removes =assert= statements when it runs with =-O=, so an =assert= checks
+  nothing in such a run. In C#, throw rather than call =Debug.Assert=: the compiler removes its
+  calls from a Release build, so it checks nothing there either. A check of this kind handles no
+  failure, so it is not =csharp.org= CS-102's subject: CS-102 removes a =catch= arm, a message
+  clause, or an arranged test failure for a failure the called code cannot produce, and this rule
+  asks for none of them.
+- *Not a finding:*
+  - A check on data from outside the code's control, which is never impossible (=csharp.org=
+    CS-102): checking it where it enters is =common.org= CM-022's subject, and checking it again
+    inside the boundary is CM-022's finding, which this rule never asks for.
+  - An argument guard on a member's own inputs (=common.org= CM-022; =csharp.org= CS-079, CS-102),
+    which is already a check.
+  - A fact the compiler proves and enforces: a match it checks for exhaustiveness, a value whose
+    declared type cannot be null in code it checks. A deserialized member is not one (=csharp.org=
+    CS-097).
+  - A =!= a stack rule accepts with its reason given: on a =ReadFromJsonAsync<T>()= result with the
+    reason in the pull request or issue (=blazor.org= BZ-039), and with the justification
+    =angular.org= NG-022 asks for. Where one applies, the stack rule wins.
+  - A =!= that fills a slot rather than vouching for a value where it is read: a property the
+    framework sets after construction (~= null!~).
+  - A =catch= arm for an exception the called code cannot throw, which is =csharp.org= CS-102's
+    finding; this rule never asks for one.
+- *Precedent:* none yet
+- *Source:* The Pragmatic Programmer, ch. 4 "Pragmatic paranoia", topic 25.
 
 * Objects and boundaries
 

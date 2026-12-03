@@ -5,7 +5,7 @@ standard programming abbreviations in everyday use in the registry's stacks, for
 suite is used in. Read with =common.org=, whose CM-013 grades abbreviations in names. This file is
 a lookup, not a rule set: it holds no ids and grades nothing. =mz-house-rules-manager= writes it.
 CM-013 does not grade a name, or a part of a name, that a row here defines, in the stacks the row's
-Applies in column names (=common.org= CM-013, Not a finding).
+Applies in column names (=common.org= CM-013, Not a finding); CM-030 reads the rows the same way.
 
 * Scope
 
