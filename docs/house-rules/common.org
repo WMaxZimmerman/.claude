@@ -490,8 +490,9 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     cancellation check (=ThrowIfCancellationRequested=, =Task.FromCanceled=; =csharp.org= CS-090);
     the required-value guard of =common.org= CM-009 and its Dockerfile form, =${VAR:?required}=,
     which the shell reports with the variable's name (=dockerfile.org= DK-035, DK-047).
-  - A message an end user reads, which says what failed in the user's own words and leaves internal
-    names to the log and the error's cause (=python.org= PY-048).
+  - A message an end user reads, which =common.org= CM-029 grades instead: it says what failed in
+    the user's own words and leaves internal names to the log and the error's cause (=python.org=
+    PY-048 is its Python form).
   - A cause the failing code cannot produce, left out of the message: naming one is =csharp.org=
     CS-102's finding, and this rule never asks for it.
   - An exception a test arranges a collaborator to throw, whose message is fixture data.
@@ -789,6 +790,59 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 13 "Concurrency"; Clean Code, ch. 17 "Smells and heuristics"; The
   Pragmatic Programmer, ch. 6 "Concurrency", topics 33 and 34.
+
+* Messages
+
+** CM-029 — A message a user reads, written in the code's words instead of the user's
+
+- *Severity:* Smell
+- *Applies to:* new or touched code in C#, Razor, TypeScript, and Python — the stacks whose code
+  shows text to a person using the program, or sends it for a client to show. Dockerfiles, charts,
+  Terraform, and pipelines speak to the people who build and run the program, and are outside it.
+  =python.org= (PY-048) is its stack form; it keeps its own severity and takes this rule's
+  carve-outs. Every other stack in scope takes the rule unmodified.
+- *Rule:* Text the code shows to a person using the program — an error, a notice, a confirmation,
+  a validation message, a label, a prompt — or sends for a client to show, such as an envelope's
+  messages (=csharp.org= CS-091), written for the code's authors rather than for that reader: an
+  internal name (a service, class, table, field, or exception type), engineering jargon, a stack
+  trace or exception text, a status code with no words, or a stiff, blaming, or prescriptive tone
+  where the product's other messages are friendly. Write it in plain words the reader uses: what
+  happened, and, where the reader can do something about it, what to do next. The internal detail
+  the authors need goes to the log, through the stack's logger (=csharp.org= CS-024, =blazor.org=
+  BZ-050, =angular.org= NG-029, =python.org= PY-045), and to the error's cause, as =common.org=
+  CM-020 asks; it stays out of the message. Neither the message nor that detail carries a
+  credential or other secret (=python.org= PY-029, =github-actions.org= GA-001, =pipeline.org=
+  PL-001). This rule grades the words. Where the text lives, inline or in a constant, is
+  =common.org= CM-004's subject, and that rule grades it neither way.
+- *Not a finding:*
+  - Text read by the people who write, build, or run the code rather than use the program: a log
+    line; an exception or diagnostic message that does not reach a user, which =common.org= CM-020
+    and =csharp.org= CS-016 grade; an =[Obsolete]= message (=csharp.org= CS-093); a migration
+    message (=python.org= PY-064); a CI step or display name (=github-actions.org= GA-042,
+    =pipeline.org= PL-024 and PL-033); a configuration failure such as =common.org= CM-009's "X is
+    required".
+  - An identifier the user knows the record by or needs to quote — the record's own number, a
+    reference to give support. It is the user's word, not an internal name; =blazor.org= BZ-079's
+    precedent shows one ("Application #801").
+  - A message with nothing for the user to do — a confirmation, a status, a placeholder — which
+    says what happened and no more: a display helper's "—" for a missing value, and the helper text
+    =blazor.org= BZ-084 puts beside it, such as "Data unavailable".
+  - An accessible name built around the visible label as =blazor.org= BZ-079 requires. This rule
+    grades the visible label, not the copy of it inside the name.
+  - A rendered value shown with no visible label. Whether it owes one is the open question under
+    =blazor.org= BZ-084, and until that is decided it is not a finding under any rule, this one
+    included.
+  - Which mechanism carries a message — a snackbar (=blazor.org= BZ-050), an alert or a live region
+    (=blazor.org= BZ-080), an =HTTPException= (=python.org= PY-010, PY-024). The stack's own rules
+    govern the mechanism; this rule grades only the words.
+  - Test code, whose strings repeat or arrange the text production code shows (=blazor.org=
+    BZ-085, =csharp.org= CS-106).
+  - An agent or skill file, whose voice toward an end user =agents.org= AG-017 grades.
+  - Wording a stack rule requires. Where one does, the stack rule wins.
+- *Precedent:* none yet
+- *Source:* The Pragmatic Programmer, ch. 1 "A pragmatic philosophy", topic 7. The suite goes
+  further than the book: the book is about how a programmer talks to people, and this rule applies
+  it to the text the code itself shows a user.
 
 * Reporting
 

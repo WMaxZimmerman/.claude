@@ -12,7 +12,7 @@ section "The house-rules registry".
 | [[file:angles.org][angles.org]] | Attack angles (A) | 28 |
 | [[file:angular.org][angular.org]] | Angular house rules (NG) | 47 |
 | [[file:blazor.org][blazor.org]] | Blazor house rules (BZ) | 86 |
-| [[file:common.org][common.org]] | Common house rules (CM) | 28 |
+| [[file:common.org][common.org]] | Common house rules (CM) | 29 |
 | [[file:csharp.org][csharp.org]] | C# / .NET house rules (CS) | 109 |
 | [[file:dockerfile.org][dockerfile.org]] | Dockerfile house rules (DK) | 56 |
 | [[file:github-actions.org][github-actions.org]] | GitHub Actions house rules (GA) | 44 |
@@ -20,7 +20,7 @@ section "The house-rules registry".
 | [[file:pipeline.org][pipeline.org]] | Azure Pipelines house rules (PL) | 58 |
 | [[file:python.org][python.org]] | Python house rules (PY) | 84 |
 | [[file:terraform.org][terraform.org]] | Terraform house rules (TF) | 32 |
-| Total | | 649 |
+| Total | | 650 |
 
 Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 
@@ -243,6 +243,7 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:common.org::*CM-026 — Third-party code used directly outside the one seam the repo keeps for it][CM-026]] — Third-party code used directly outside the one seam the repo keeps for it
 - [[file:common.org::*CM-027 — A dependency built inside the code that uses it][CM-027]] — A dependency built inside the code that uses it
 - [[file:common.org::*CM-028 — Mutable data shared across concurrent work without protection, or an order nothing enforces][CM-028]] — Mutable data shared across concurrent work without protection, or an order nothing enforces
+- [[file:common.org::*CM-029 — A message a user reads, written in the code's words instead of the user's][CM-029]] — A message a user reads, written in the code's words instead of the user's
 - [[file:common.org::*CM-005 — Pervasive drift is surfaced once at the top, not per file][CM-005]] — Pervasive drift is surfaced once at the top, not per file
 
 * C# / .NET house rules (CS)
