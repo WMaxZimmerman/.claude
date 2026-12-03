@@ -630,20 +630,28 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   are outside it. No stack rule is its stack form. =python.org= PY-009 (a route reaching into the
   context's session or event service) and =blazor.org= BZ-086 (markup re-making a decision its
   display helper makes) grade instances of it at their own severity and are cited in place of this
-  rule where they grade the case; =csharp.org= CS-020 grades a consumer reading an entity's
-  navigation properties.
+  rule where they grade the case; =csharp.org= CS-020 grades the repository method that returns an
+  entity, or a =Dm= holding one, and names a consumer reading the entity's navigation properties as
+  the harm.
 - *Rule:* A method that calls behaviour on an object it reached through another — a call on what a
   call or a property returned, such as =order.Customer.Address.Update(...)= — or that asks an object
-  for its data and then decides for it what the object could decide itself. A method talks to its
-  neighbours: its own type's members, its arguments, the objects it creates, and its fields. Tell
-  the neighbour what to do and let it pass the request on: give the type that holds the data a
-  public member that does the work or answers the question.
+  for its data and then decides for it what the object could decide itself, where the object it
+  reaches through or asks is one of the project's own types. A method talks to its neighbours: its
+  own type's members, its arguments, the objects it creates, and its fields. Tell the neighbour
+  what to do and let it pass the request on: give the type that holds the data a public member that
+  does the work or answers the question.
 - *Not a finding:*
   - A path through plain data, read rather than called: a record, a =Dto= or =Dm=, a schema model,
     an options or configuration object, a deserialized payload, a Helm values tree
     (=.Values.a.b.c=), a workflow's step outputs (=github-actions.org= GA-020). Data has no
-    behaviour to tell. A consumer reading an entity's navigation properties outside its repository
-    is =csharp.org= CS-020's subject, not this carve-out's.
+    behaviour to tell. An entity returned out of its repository, alone or held by a =Dm=, for a
+    consumer to read its navigation properties, is =csharp.org= CS-020's subject, not this
+    carve-out's.
+  - A chain through a framework's or library's own types, which the code does not own and cannot add
+    a member to, so the remedy cannot be applied: =response.Content.ReadFromJsonAsync<T>()=,
+    =builder.Services.AddScoped<...>()=, =route.snapshot.paramMap.get(...)=, and the forms stack
+    rules prescribe — =python.org= PY-053's =file.file.read()=, and =blazor.org= BZ-070's
+    =cut.Find(...).Click()= and =cut.Find("input").Change("value")=.
   - A fluent interface, where each call returns the same builder or a query over the same sequence:
     LINQ, an EF =Include= / =ThenInclude= chain, a builder (the Aspire
     =AddProject(...).WithReference(...).WaitFor(...)= chain =csharp.org= CS-036 asks for), a query
