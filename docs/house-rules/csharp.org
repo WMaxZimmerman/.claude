@@ -391,9 +391,10 @@ that returns a =Task= on every implementation is not in question, so CS-090 appl
   derived not-found type comes with it), an amount-format exception thrown from inside the same
   call, and a response-error exception on an unrelated root — each converted to the feature's
   dependency failure and mapped to 424, covered one fact per type, with the bare-=Exception=
-  residue pinned by a propagate fact. A filtered catch narrowing by type —
-  ~catch (Exception e) when (e is HttpRequestException || e is OperationCanceledException && !ct.IsCancellationRequested)~
-  — lets everything else propagate.
+  residue pinned by a propagate fact. One =catch= arm per type it handles —
+  =catch (HttpRequestException)= and
+  =catch (OperationCanceledException) when (!ct.IsCancellationRequested)=, which leaves the
+  caller's own cancellation unconverted — lets everything else propagate.
 
 ** CS-102 — No handling, message, or arranged test failure for a failure the called code cannot produce
 
