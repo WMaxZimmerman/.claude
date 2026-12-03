@@ -29,6 +29,14 @@ itself. *One exception:* the house-rules registry and attack angles come only fr
 =~/.claude/docs/house-rules/=. An =mz-= agent never reads a repo's own =docs/house-rules/= folder,
 and never reads or writes a repo's own =docs/runbooks/=.
 
+A command the repo contract names is run in the form it gives, inside the agent's own safety
+rule for that command where the rule leaves what the command does unchanged: a repo's
+=npx ng test= runs as =npx --no -- ng test=, which runs the same installed tool and only refuses
+to download a missing one. The report gives both forms. This is how a contract's command runs,
+not a conflict with it. Where the safety rule would change what the command does — a command
+that asks =npx= to download, such as =npx --yes= or =npx -p <package>= — the agent runs nothing
+and asks Max.
+
 * Where the suite keeps things
 
 All under =~/.claude/=, which is a git repo synced between machines.
