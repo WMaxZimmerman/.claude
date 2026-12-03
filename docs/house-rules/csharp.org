@@ -495,12 +495,13 @@ a rule would ask for — a stated rationale — would be a comment, which CM-003
 
 - *Severity:* Smell
 - *Applies to:* new or touched code only
-- *Rule:* Functions doing multiple things or spanning many logical steps. Break into smaller,
-  single-purpose functions.
+- *Rule:* =common.org= CM-016 (a function that does more than one thing, or works at more than one
+  level of detail), in C#: functions doing multiple things or spanning many logical steps. Break
+  into smaller, single-purpose functions.
 - *Not a finding:* an EF projection repeating a sub-expression where extracting it into a method
   would stop the projection translating to SQL — a method call inside the expression tree is not
   translatable. Still flag a repeated sub-expression that could be a named =Expression= declared
-  outside the lambda and composed in.
+  outside the lambda and composed in. The carve-outs of CM-016 apply as well.
 - *Precedent:* the carve-out — an EF projection writing a blank-address check out twice, once for
   the applicant's address and once for the business's. None yet for the named-=Expression= remedy.
 

@@ -369,6 +369,103 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 3 "Functions"; Clean Code, ch. 17 "Smells and heuristics".
 
+* Functions
+
+** CM-016 — A function that does more than one thing, or works at more than one level of detail
+
+- *Severity:* Smell
+- *Applies to:* new or touched code, every stack. =csharp.org= (CS-013) and =python.org= (PY-037)
+  are its stack forms. CS-013 carries a carve-out of its own; PY-037 takes this rule's. Every other
+  stack takes the rule unmodified.
+- *Rule:* A function or method that does more than one thing, or that works at more than one level
+  of detail — high-level steps mixed with the low-level detail of how one of them is done. A
+  function does one thing, at one level of detail. Split it into functions that each do one thing,
+  each placed where the stack's own rules put an extracted function: =csharp.org= CS-014 and
+  CS-018, =blazor.org= BZ-059, =angular.org= NG-028, =python.org= PY-038. This rule names no place
+  of its own.
+- *Not a finding:*
+  - A step a stack rule requires inside the one function: the saving envelope and =Notify()= around
+    a mutating service method (=blazor.org= BZ-034); the =try= / =catch= around a JS unregister in
+    =DisposeAsync= or around a =[JSInvokable]= method's work (=blazor.org= BZ-015, BZ-016); the
+    re-read of the requesting parameter after each await (=blazor.org= BZ-082); the outbox row
+    written in the domain write's transaction (=python.org= PY-058); a service write that refreshes
+    and returns its response schema (=python.org= PY-007, PY-056).
+  - A guard at the top of a function that checks its arguments or a required value before the one
+    thing (=common.org= CM-009, =csharp.org= CS-108).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 3 "Functions".
+
+** CM-017 — A boolean parameter that switches what a function does
+
+- *Severity:* Smell
+- *Applies to:* new or touched code, every stack
+- *Rule:* A function or method that declares a boolean parameter whose value chooses what the
+  function does. A flag argument says the function does two things (CM-016). Split it into one
+  function per behaviour, each named for what it does, and have each caller call the one it means.
+- *Not a finding:*
+  - An input declared in infrastructure or pipeline configuration rather than on a function in
+    code: a Helm values gate (=helm-chart.org= HC-016, HC-017), an Azure Pipelines =type: boolean=
+    template parameter (=pipeline.org= PL-021), a Terraform variable that turns a resource on or
+    off through =count=.
+  - A library's own flag passed at a call site, where the code calls the function and did not
+    declare it: ~check=True~ (=python.org= PY-033), ~exclude_unset=True~ (=python.org= PY-002),
+    =skipif= (=python.org= PY-070), ~Immediate="true"~ (=blazor.org= BZ-029).
+  - A signature a framework or library fixes: an override, or a member of an interface the code
+    implements, such as =Dispose(bool disposing)=.
+  - A boolean the function stores or passes on as data, such as a field of a record it builds,
+    rather than a choice between behaviours.
+  - A component input — a Blazor =[Parameter]=, an Angular =input()= — which is not a function
+    parameter.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 3 "Functions".
+
+** CM-018 — A function that both changes state and answers a question
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched code, every stack
+- *Rule:* A function or method that changes state — a field, a stored record, an argument passed
+  in — and also returns an answer. A function either does something or answers something, never
+  both. Split it into a command that changes state and returns nothing, and a query that answers
+  and changes nothing.
+- *Not a finding:*
+  - The usual idioms: a =TryParse=-style method that reports success and hands back its result
+    (=csharp.org= CS-086 prescribes it); a pop or a dequeue, which removes an item and returns it; a
+    fluent builder step that records a setting and returns the builder.
+  - A mutation a stack rule requires to return a value or to update state its callers read: a
+    create returning the new item's id (=blazor.org= BZ-063); a service write returning its response
+    schema (=python.org= PY-007), refreshed first (=python.org= PY-056); a mutating service method
+    inside the saving envelope (=blazor.org= BZ-034). Where a stack rule requires it, the stack rule
+    wins.
+  - An HTTP endpoint handler or controller action, which answers every request it handles.
+  - An awaitable with no result (=Task=, =ValueTask=, =Promise<void>=), which answers nothing.
+  - A query that fills a cache or sets itself up on first use, leaving the state callers see
+    unchanged.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 3 "Functions".
+
+** CM-019 — A complex condition left unnamed, or a condition stated in the negative
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched code, every stack
+- *Rule:* A condition of several clauses written inline in a branch, where a name would say what it
+  tests; or a predicate or boolean named for the negative case and then tested in its negated
+  form. Name the condition and state it in the positive: =isValid=, not =!isInvalid=. The name goes
+  on a named local, or on a named predicate placed where the stack's own rules put an extracted
+  function (=csharp.org= CS-014 and CS-018, =blazor.org= BZ-059, =angular.org= NG-028,
+  =python.org= PY-038).
+- *Not a finding:*
+  - A single comparison, or a single null, empty, or absence check, negated or not — the discard
+    after an await in =blazor.org= BZ-082 is one.
+  - A guard that tests the failing case and exits: =csharp.org= CS-108; the required-value guard of
+    =common.org= CM-009; the false branch of =TryParse= in =csharp.org= CS-086.
+  - A condition inside a query expression that has to translate to SQL, where naming it would stop
+    the translation (=csharp.org= CS-013).
+  - A negatively named member a library or platform defines, which the code cannot rename.
+  - A test assertion, which is not a branch: a negative assertion is graded by =common.org= CM-008
+    and the stack's own test rules (=angular.org= NG-045, NG-046).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 17 "Smells and heuristics".
+
 * Reporting
 
 ** CM-005 — Pervasive drift is surfaced once at the top, not per file

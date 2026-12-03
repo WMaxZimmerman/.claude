@@ -408,9 +408,10 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 
 - *Severity:* Smell
 - *Applies to:* new or touched code
-- *Rule:* A function doing multiple things or spanning many logical steps. Split into
-  single-purpose functions.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-016 (a function that does more than one thing, or works at more than one
+  level of detail), in Python: a function doing multiple things or spanning many logical steps.
+  Split into single-purpose functions.
+- *Not a finding:* the carve-outs of CM-016.
 - *Precedent:* none yet
 
 ** PY-038 — Non-trivial helpers nested or repeated inline
