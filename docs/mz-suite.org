@@ -293,9 +293,10 @@ existing test still passes, which the next red then uses.
   flags a not-implemented body or an empty component still there after Green. A hard-coded
   answer that the list's next item will force is not a finding; one still there when the list
   is done is. The reviewer grading a part's last cycle checks that every item on its behavior
-  list has a test, or is marked dropped with why. Where the list's last item is dropped, no
-  cycle diff is left for that check, so the main agent hands the finished list to the reviewer
-  for it, with the test writer's hand-offs for the part.
+  list has a test, or is marked dropped with why; an item with neither is a Smell (CM-007).
+  Where the list's last item is dropped, no cycle diff is left for that check, so the main
+  agent hands the finished list to the reviewer for it, with the test writer's hand-offs for
+  the part.
 - On an entry point that closes green rather than red (schema coverage), the signals line is
   still reported in the hand-off as a record; no writer answers it.
 
