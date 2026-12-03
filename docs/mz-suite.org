@@ -203,7 +203,8 @@ against their own conventions.
 
 Inside an agent's run, four things still stop and wait for Max, and nothing else does; this is
 the one list, and an agent file that names the waits points here rather than restating them:
-- the *interview* a builder runs for a new agent or skill;
+- an *interview* an agent's own file says it runs before drafting — a builder's for a new agent
+  or skill, or a manager's or scout's, such as =mz-runbook-manager= creating a runbook;
 - a *Needs Max* verdict from any agent;
 - a *question* the agent's own file says to put to Max, most often under its "When to ask"
   section — for a writer, a call-out its plan halts on, such as a new package or a migration;
