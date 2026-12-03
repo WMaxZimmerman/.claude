@@ -636,9 +636,9 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Applies to:* new or touched code in C#, Razor =@code=, TypeScript, and Python — the stacks whose
   functions throw. A shell script in a Dockerfile, a chart, or a pipeline reports failure through
   its exit status, the way a process tells its runner, and is outside it. =csharp.org= CS-009 and
-  CS-010, =blazor.org= BZ-035, and =python.org= PY-010, PY-021, and PY-024 grade instances of it at
-  their own severity and are cited in place of this rule where they grade the case. Every other
-  stack in scope takes the rule unmodified.
+  CS-010, =blazor.org= BZ-035, and =python.org= PY-021 and PY-024 grade instances of it at their
+  own severity and are cited in place of this rule where they grade the case. Every other stack in
+  scope takes the rule unmodified.
 - *Rule:* A function or method that reports its own failure by returning a value its caller has to
   check — a status or error code, a success flag, an error message or error dict, a =null=, =None=,
   or default that stands for "it failed", or a result type made up to carry the failure — instead
@@ -668,11 +668,11 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     succeeded beside its result, where failing is an ordinary outcome the caller tests
     (=csharp.org= CS-086's =TryParse=; =common.org= CM-018).
   - A failure a stack rule lets the code absorb rather than raise: decorative or optional data that
-    degrades gracefully, and a boundary client adapting to a flaky contract (=csharp.org= CS-010,
-    =python.org= PY-021); =TryParse= with a documented fall-back value (=csharp.org= CS-086); a batch
-    loop that catches, logs, and continues so one bad input does not stop the run (=python.org=
-    PY-033); a guarded JS unregister and a =[JSInvokable]= method's catch (=blazor.org= BZ-015,
-    BZ-016, BZ-020).
+    degrades gracefully (=csharp.org= CS-010, =python.org= PY-021), and a boundary client adapting
+    to a flaky contract (=csharp.org= CS-010); =TryParse= with a documented fall-back value
+    (=csharp.org= CS-086); a batch loop that catches, logs, and continues so one bad input does not
+    stop the run (=python.org= PY-033); a guarded JS unregister and a =[JSInvokable]= method's catch
+    (=blazor.org= BZ-015, BZ-016, BZ-020).
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 3 "Functions".
 
