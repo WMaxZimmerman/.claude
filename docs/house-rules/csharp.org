@@ -105,22 +105,24 @@ falls.
 
 - *Severity:* Bug on =Singleton=; Smell on =Scoped=
 - *Applies to:* all code
-- *Rule:* Mutable shared state (=Dictionary=, =List=, fields) without synchronization on a
-  =Singleton=-registered service.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-028 (mutable data shared across concurrent work without protection, or an
+  order nothing enforces), in C#: mutable shared state (=Dictionary=, =List=, fields) without
+  synchronization on a =Singleton=-registered service.
+- *Not a finding:* the carve-outs of CM-028.
 - *Precedent:* none yet
 
 ** CS-005 — =DbContext= shared across concurrent tasks
 
 - *Severity:* Bug
 - *Applies to:* all code
-- *Rule:* =DbContext= shared across concurrent tasks
+- *Rule:* =common.org= CM-028 (mutable data shared across concurrent work without protection, or an
+  order nothing enforces), for a database context: =DbContext= shared across concurrent tasks
   (~Task.WhenAll(items.Select(i => repo.QueryAsync(i)))~ against the same context) — "a second
   operation was started on this context" / open DataReader. When the collision is a side-effect
   write on a parallel-read path, recommend a transient =IDbContextFactory<TContext>= context for
   the write (fresh connection, save, dispose) so the parallel reads are preserved — don't recommend
   sequentializing the reads.
-- *Not a finding:* none.
+- *Not a finding:* the carve-outs of CM-028.
 - *Precedent:* none yet
 
 ** CS-079 — A non-=async= Task-returning member returns its failures on the task
@@ -207,9 +209,11 @@ that returns a =Task= on every implementation is not in question, so CS-090 appl
 
 - *Severity:* Bug
 - *Applies to:* all code
-- *Rule:* Mutating =DefaultRequestHeaders= on a factory-returned =HttpClient= (the handler is
-  shared across concurrent uses). Set auth on a per-call =HttpRequestMessage=.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-028 (mutable data shared across concurrent work without protection, or an
+  order nothing enforces), for a shared client: mutating =DefaultRequestHeaders= on a
+  factory-returned =HttpClient= (the handler is shared across concurrent uses). Set auth on a
+  per-call =HttpRequestMessage=.
+- *Not a finding:* the carve-outs of CM-028.
 - *Precedent:* none yet
 
 * Error handling
@@ -1139,13 +1143,14 @@ severity on the other two.
 
 - *Severity:* Smell
 - *Applies to:* new or touched code only
-- *Rule:* Production code constructing, with =new=, a type the container registers (a mapper,
-  service, reader, repository, helper) instead of taking its interface through the constructor. It
-  bypasses the registered lifetime (CS-035) and hides the dependency from the consumer's tests
-  (CS-071). Inject the interface.
+- *Rule:* =common.org= CM-027 (a dependency built inside the code that uses it), in C#: production
+  code constructing, with =new=, a type the container registers (a mapper, service, reader,
+  repository, helper) instead of taking its interface through the constructor. It bypasses the
+  registered lifetime (CS-035) and hides the dependency from the consumer's tests (CS-071). Inject
+  the interface.
 - *Not a finding:* =new= of data types (=Dm=, =Dto=, =Model=, options, exceptions) and unregistered
   framework types; factory lambdas inside a =ServiceRegister=; test code constructing the SUT and
-  its real collaborators.
+  its real collaborators. The carve-outs of CM-027 apply as well.
 - *Precedent:* none yet
 
 * AppHost (Aspire) projects
@@ -1158,11 +1163,13 @@ AppHost =Program.cs= is the canonical reference for its conventions.
 
 - *Severity:* Bug
 - *Applies to:* all code
-- *Rule:* Project referenced via =WithReference(...)= but missing =WaitFor(...)= on the same
-  resource when the project consumes it at startup (the API references Postgres but doesn't wait
-  for it) — a race at =dotnet run --project AppHost=. =WithReference= injects connection strings /
-  endpoints; =WaitFor= orders startup; a project that consumes a resource at boot needs both.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-028 (mutable data shared across concurrent work without protection, or an
+  order nothing enforces), for AppHost startup order: a project referenced via =WithReference(...)=
+  but missing =WaitFor(...)= on the same resource when the project consumes it at startup (the API
+  references Postgres but doesn't wait for it) — a race at =dotnet run --project AppHost=.
+  =WithReference= injects connection strings / endpoints; =WaitFor= orders startup; a project that
+  consumes a resource at boot needs both.
+- *Not a finding:* the carve-outs of CM-028.
 - *Precedent:* none yet
 
 ** CS-037 — No unused =WithReference(...)=

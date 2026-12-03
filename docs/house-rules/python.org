@@ -109,9 +109,10 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 
 - *Severity:* Smell
 - *Applies to:* new or touched code in a FastAPI/SQLModel service
-- *Rule:* A router file hosting many unrelated route groups or defining models inline. Split per
+- *Rule:* =common.org= CM-024 (a class or module with more than one reason to change), in a FastAPI
+  router: a router file hosting many unrelated route groups or defining models inline. Split per
   concern into a thin route, a service, and =schemas/<feature>.py=.
-- *Not a finding:* none.
+- *Not a finding:* the carve-outs of CM-024.
 - *Precedent:* none yet
 
 ** PY-012 — Non-trivial logic or an inline query in a handler
@@ -246,9 +247,10 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 
 - *Severity:* Bug
 - *Applies to:* new or touched code
-- *Rule:* Shared mutable state on a module- or app-level singleton mutated per request without
-  synchronization.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-028 (mutable data shared across concurrent work without protection, or an
+  order nothing enforces), in Python: shared mutable state on a module- or app-level singleton
+  mutated per request without synchronization.
+- *Not a finding:* the carve-outs of CM-028.
 - *Precedent:* none yet
 
 * Error handling
@@ -594,9 +596,10 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 
 - *Severity:* Bug
 - *Applies to:* new or touched code in a FastAPI/SQLModel service
-- *Rule:* A session held or reused across an =await= boundary, or shared across concurrent tasks.
-  SQLAlchemy sessions are not concurrency-safe.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-028 (mutable data shared across concurrent work without protection, or an
+  order nothing enforces), for a database session: a session held or reused across an =await=
+  boundary, or shared across concurrent tasks. SQLAlchemy sessions are not concurrency-safe.
+- *Not a finding:* the carve-outs of CM-028.
 - *Precedent:* none yet
 
 ** PY-056 — A mutation returning a stale object without =refresh()=
@@ -637,9 +640,10 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 
 - *Severity:* Smell
 - *Applies to:* new or touched code in a FastAPI/SQLModel service
-- *Rule:* A dependency constructed inline in a handler instead of injected via =Depends(...)= /
+- *Rule:* =common.org= CM-027 (a dependency built inside the code that uses it), in a FastAPI
+  handler: a dependency constructed inline in a handler instead of injected via =Depends(...)= /
   the repo's annotated dependency types — it defeats the override seam tests rely on.
-- *Not a finding:* none.
+- *Not a finding:* the carve-outs of CM-027.
 - *Precedent:* none yet
 
 ** PY-060 — A =Depends= provider with the wrong scope

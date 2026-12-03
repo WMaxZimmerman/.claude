@@ -202,11 +202,14 @@ their paired test projects for structure and coverage. Not a shared plain-.NET c
 
 - *Severity:* Smell
 - *Applies to:* all code
-- *Rule:* Component injecting =IJSRuntime= directly instead of an =IXInterop= wrapper. Match the
-  project's existing interop-wrapper precedent so tests can substitute the interface.
+- *Rule:* =common.org= CM-026 (third-party code used directly outside the one seam the repo keeps
+  for it), for JavaScript interop: a component injecting =IJSRuntime= directly instead of an
+  =IXInterop= wrapper. Match the project's existing interop-wrapper precedent so tests can
+  substitute the interface.
 - *Not a finding:* the interop wrappers themselves injecting =IJSRuntime=, including an auth
   service's localStorage or redirect interop — those are the wrappers; that's the bar, not a
-  license.
+  license. The carve-outs of CM-026 apply as well; its framework carve-out names this rule as the
+  one that wins over it.
 - *Precedent:* none yet
 
 ** BZ-014 — =DotNetObjectReference= is disposed
@@ -620,9 +623,11 @@ is not a finding.
 
 - *Severity:* Bug
 - *Applies to:* all code
-- *Rule:* Stateful per-circuit service (an application-state service, an interop wrapper)
-  registered as =Singleton= — state leaks across circuits.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-028 (mutable data shared across concurrent work without protection, or an
+  order nothing enforces), in Blazor registrations: a stateful per-circuit service (an
+  application-state service, an interop wrapper) registered as =Singleton= — state leaks across
+  circuits.
+- *Not a finding:* the carve-outs of CM-028.
 - *Precedent:* none yet
 
 ** BZ-044 — API typed clients attach the bearer token handler
@@ -843,8 +848,9 @@ reaches the stub handler; neither question reaches or defers the other.
 
 - *Severity:* Smell
 - *Applies to:* all code
-- *Rule:* Page component carrying substantial business logic that belongs in a service.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-024 (a class or module with more than one reason to change), in a Blazor
+  page: a page component carrying substantial business logic that belongs in a service.
+- *Not a finding:* the carve-outs of CM-024.
 - *Precedent:* none yet
 
 ** BZ-059 — CS-014 in =@code= blocks and =Services/= / =Clients/=

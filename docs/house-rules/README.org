@@ -12,7 +12,7 @@ section "The house-rules registry".
 | [[file:angles.org][angles.org]] | Attack angles (A) | 28 |
 | [[file:angular.org][angular.org]] | Angular house rules (NG) | 47 |
 | [[file:blazor.org][blazor.org]] | Blazor house rules (BZ) | 86 |
-| [[file:common.org][common.org]] | Common house rules (CM) | 23 |
+| [[file:common.org][common.org]] | Common house rules (CM) | 28 |
 | [[file:csharp.org][csharp.org]] | C# / .NET house rules (CS) | 109 |
 | [[file:dockerfile.org][dockerfile.org]] | Dockerfile house rules (DK) | 56 |
 | [[file:github-actions.org][github-actions.org]] | GitHub Actions house rules (GA) | 44 |
@@ -20,7 +20,7 @@ section "The house-rules registry".
 | [[file:pipeline.org][pipeline.org]] | Azure Pipelines house rules (PL) | 58 |
 | [[file:python.org][python.org]] | Python house rules (PY) | 84 |
 | [[file:terraform.org][terraform.org]] | Terraform house rules (TF) | 32 |
-| Total | | 644 |
+| Total | | 649 |
 
 Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 
@@ -238,6 +238,11 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:common.org::*CM-021 — A collection returned as null where empty would mean none][CM-021]] — A collection returned as null where empty would mean none
 - [[file:common.org::*CM-022 — Outside data used before a check where it enters, or a check repeated inside][CM-022]] — Outside data used before a check where it enters, or a check repeated inside
 - [[file:common.org::*CM-023 — A resource the code acquires and does not release][CM-023]] — A resource the code acquires and does not release
+- [[file:common.org::*CM-024 — A class or module with more than one reason to change][CM-024]] — A class or module with more than one reason to change
+- [[file:common.org::*CM-025 — A call through one object to reach another, or a decision made for an object from its data][CM-025]] — A call through one object to reach another, or a decision made for an object from its data
+- [[file:common.org::*CM-026 — Third-party code used directly outside the one seam the repo keeps for it][CM-026]] — Third-party code used directly outside the one seam the repo keeps for it
+- [[file:common.org::*CM-027 — A dependency built inside the code that uses it][CM-027]] — A dependency built inside the code that uses it
+- [[file:common.org::*CM-028 — Mutable data shared across concurrent work without protection, or an order nothing enforces][CM-028]] — Mutable data shared across concurrent work without protection, or an order nothing enforces
 - [[file:common.org::*CM-005 — Pervasive drift is surfaced once at the top, not per file][CM-005]] — Pervasive drift is surfaced once at the top, not per file
 
 * C# / .NET house rules (CS)

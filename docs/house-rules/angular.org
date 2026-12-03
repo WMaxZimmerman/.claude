@@ -330,8 +330,9 @@ unless the entry states otherwise.
 
 - *Severity:* Smell
 - *Applies to:* new or touched code
-- *Rule:* Component or service doing several distinct things. Split.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-024 (a class or module with more than one reason to change), in Angular:
+  a component or service doing several distinct things. Split.
+- *Not a finding:* the carve-outs of CM-024.
 - *Precedent:* none yet
 
 ** NG-027 — Name predicts behavior

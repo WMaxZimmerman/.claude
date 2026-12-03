@@ -403,18 +403,22 @@ there. Never review the out-of-tree chart those values feed; review only the val
 
 - *Severity:* Bug
 - *Applies to:* charts that run migrations as a Helm hook-Job
-- *Rule:* Migration Job missing =helm.sh/hook: pre-install,pre-upgrade= — without the hook, the Job
-  races the Deployment rollout.
-- *Not a finding:* a chart that runs no migration hook-Job — no subject (Calibration, HC-032).
+- *Rule:* =common.org= CM-028 (mutable data shared across concurrent work without protection, or an
+  order nothing enforces), for a migration hook-Job: a Migration Job missing
+  =helm.sh/hook: pre-install,pre-upgrade= — without the hook, the Job races the Deployment rollout.
+- *Not a finding:* a chart that runs no migration hook-Job — no subject (Calibration, HC-032). The
+  carve-outs of CM-028 apply as well.
 - *Precedent:* none yet
 
 ** HC-034 — Migration Job has a negative =hook-weight=
 
 - *Severity:* Smell
 - *Applies to:* charts that run migrations as a Helm hook-Job
-- *Rule:* Migration Job missing =hook-weight: "-5"= (or analogous negative weight) when ordering
-  against other pre-install hooks matters.
-- *Not a finding:* a chart that runs no migration hook-Job — no subject (Calibration, HC-032).
+- *Rule:* =common.org= CM-028 (mutable data shared across concurrent work without protection, or an
+  order nothing enforces), for a migration hook-Job: a Migration Job missing =hook-weight: "-5"=
+  (or analogous negative weight) when ordering against other pre-install hooks matters.
+- *Not a finding:* a chart that runs no migration hook-Job — no subject (Calibration, HC-032). The
+  carve-outs of CM-028 apply as well.
 - *Precedent:* none yet
 
 ** HC-035 — Migration Job has =hook-delete-policy: before-hook-creation,hook-succeeded=

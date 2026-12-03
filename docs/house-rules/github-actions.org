@@ -327,11 +327,13 @@ Confirm path-filter findings by globbing the filtered path against the repo befo
 
 - *Severity:* Smell
 - *Applies to:* new or touched deploy workflows and deploy jobs
-- *Rule:* A deploy workflow or job with no =concurrency:= group keyed on its target environment, so
-  two deploys to one environment can overlap. =cancel-in-progress: true= on a deploy stops a deploy
-  midway; set it there only where the repo's deploy workflows established it.
+- *Rule:* =common.org= CM-028 (mutable data shared across concurrent work without protection, or an
+  order nothing enforces), for a deploy: a deploy workflow or job with no =concurrency:= group keyed
+  on its target environment, so two deploys to one environment can overlap.
+  =cancel-in-progress: true= on a deploy stops a deploy midway; set it there only where the repo's
+  deploy workflows established it.
 - *Not a finding:* a verification workflow without =concurrency:=, or one using
-  =cancel-in-progress: true= to drop superseded runs.
+  =cancel-in-progress: true= to drop superseded runs. The carve-outs of CM-028 apply as well.
 - *Precedent:* none yet
 
 ** GA-025 — A local action runs after the checkout that brings it

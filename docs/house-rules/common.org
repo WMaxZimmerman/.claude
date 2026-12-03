@@ -588,6 +588,200 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Precedent:* none yet
 - *Source:* The Pragmatic Programmer, ch. 4 "Pragmatic paranoia", topic 26.
 
+* Objects and boundaries
+
+** CM-024 — A class or module with more than one reason to change
+
+- *Severity:* Smell
+- *Applies to:* new or touched code in C#, Razor, TypeScript, and Python — the stacks whose code is
+  built from classes, components, services, and modules. Configuration in every stack is outside
+  it. =angular.org= (NG-026), =blazor.org= (BZ-058), and =python.org= (PY-011) are its stack forms;
+  each keeps its own severity and takes this rule's carve-outs. C# takes the rule unmodified.
+- *Rule:* A class, component, service, or module that serves more than one concern — work that
+  would change for two different requests, such as a page's layout and a business rule, or two
+  unrelated groups of routes in one file. One sign of it: a group of fields that only some of the
+  methods use, and another group that only the others use. A class has one reason to change, and
+  its methods use most of its fields. Split it along that line, one concern each, and place each
+  part where the stack's own rules put it: business logic out of a page into a service
+  (=blazor.org= BZ-058); an extracted class as =csharp.org= CS-014 and CS-018 and =angular.org=
+  NG-028 say; a router split into a thin route, a service, and a schemas module (=python.org=
+  PY-011).
+- *Not a finding:*
+  - A shape a stack rule requires to hold its parts together: a stateful service holding its state,
+    the methods that change it, and its change notification (=blazor.org= BZ-033, BZ-034); a store
+    holding one domain's state, computed values, and methods (=angular.org= NG-012).
+  - The place a stack rule gathers the program's wiring: a feature's registration (=csharp.org=
+    CS-023), an AppHost (CS-041), an Angular application config (=angular.org= NG-010), a Blazor
+    project's =Program.cs=.
+  - A test class or spec, whose tests each use the fixture fields their own arrange needs
+    (=csharp.org= CS-061, =blazor.org= BZ-066, =angular.org= NG-041).
+  - A data type that holds values and has no behaviour — a record, a =Dto= or =Dm=, a schema model —
+    and a class of static functions over one display or classification concern (=csharp.org=
+    CS-018, =blazor.org= BZ-059). Neither has methods using fields, so the sign does not measure
+    them.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 10 "Classes".
+
+** CM-025 — A call through one object to reach another, or a decision made for an object from its data
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched code in C#, Razor, TypeScript, and Python — the stacks whose code
+  calls behaviour on objects. Configuration and pipeline expressions read paths through data and
+  are outside it. No stack rule is its stack form. =python.org= PY-009 (a route reaching into the
+  context's session or event service) and =blazor.org= BZ-086 (markup re-making a decision its
+  display helper makes) grade instances of it at their own severity and are cited in place of this
+  rule where they grade the case; =csharp.org= CS-020 grades a consumer reading an entity's
+  navigation properties.
+- *Rule:* A method that calls behaviour on an object it reached through another — a call on what a
+  call or a property returned, such as =order.Customer.Address.Update(...)= — or that asks an object
+  for its data and then decides for it what the object could decide itself. A method talks to its
+  neighbours: its own type's members, its arguments, the objects it creates, and its fields. Tell
+  the neighbour what to do and let it pass the request on: give the type that holds the data a
+  public member that does the work or answers the question.
+- *Not a finding:*
+  - A path through plain data, read rather than called: a record, a =Dto= or =Dm=, a schema model,
+    an options or configuration object, a deserialized payload, a Helm values tree
+    (=.Values.a.b.c=), a workflow's step outputs (=github-actions.org= GA-020). Data has no
+    behaviour to tell. A consumer reading an entity's navigation properties outside its repository
+    is =csharp.org= CS-020's subject, not this carve-out's.
+  - A fluent interface, where each call returns the same builder or a query over the same sequence:
+    LINQ, an EF =Include= / =ThenInclude= chain, a builder (the Aspire
+    =AddProject(...).WithReference(...).WaitFor(...)= chain =csharp.org= CS-036 asks for), a query
+    builder, an RxJS =pipe=, and the setup and assertion chains of a mocking or assertion library.
+  - The ambient context a stack rule hands one type to read: an =HttpContext= read inside a
+    =Reader= (=csharp.org= CS-026); the request context a Python service takes (=python.org=
+    PY-008), whose session the service uses and the route does not (PY-009).
+  - Test code reaching through a mock, a substitute, a test host, or a render context to arrange it
+    or to read what it recorded (=csharp.org= CS-095; =blazor.org= BZ-066, BZ-083).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 6 "Objects and data structures"; The Pragmatic Programmer, ch. 5 "Bend
+  or break", topic 28.
+
+** CM-026 — Third-party code used directly outside the one seam the repo keeps for it
+
+- *Severity:* Smell
+- *Applies to:* new or touched code in C#, Razor, TypeScript, and Python — the stacks whose code
+  calls libraries and SDKs. A Terraform provider, a chart dependency, a base image, and a
+  third-party workflow action are outside it; their own stack rules govern them. =blazor.org=
+  (BZ-013) is its stack form for JavaScript interop; it keeps its own severity and carries a
+  carve-out of its own besides this rule's. =csharp.org= CS-094 (an adapter converting every vendor
+  failure), CS-026 (the names a seam takes), and CS-022 (state-changing external calls inside
+  repositories), =angular.org= NG-025 (backend calls through the generated client), and
+  =python.org= PY-031 (one version of a remote API) grade parts of the seam at their own severity.
+  Every other stack takes the rule unmodified.
+- *Rule:* Code that depends directly on a third-party library, SDK, or remote service — calling it,
+  or taking or returning its types — outside the one seam the repo keeps for it, so a change of
+  vendor, version, or platform reaches every caller. Keep each third-party dependency behind one
+  seam of the repo's own — a client, an adapter, an interop wrapper, a repository — whose members
+  speak the repo's own types and failures (=csharp.org= CS-094), and let the rest of the code depend
+  on that seam. The seam takes the form the stack gives one: an injected class with a co-located
+  interface in C# (=csharp.org= CS-017, =blazor.org= BZ-061); in Python, a concrete class, with no
+  =Protocol= or abstract base added over a repository (=python.org= PY-006).
+- *Not a finding:*
+  - The platform framework and the standard library, whose own mechanism is preferred over anything
+    the repo builds (=csharp.org= CS-001, CS-007, CS-032; =blazor.org= BZ-001); the framework and
+    libraries a stack file's Scope names as its stack (FastAPI, Pydantic, and SQLModel in
+    =python.org=); and a library a stack rule names as the way to do the job: the project's state
+    library (=angular.org= NG-012), RxJS for streams (NG-011), =structlog= where the repo uses it
+    (=python.org= PY-046). Where a stack rule requires a seam over a framework service, that rule
+    wins: =blazor.org= BZ-013 over =IJSRuntime=; =angular.org= NG-025 over backend calls made with
+    =HttpClient=.
+  - A UI component library used in markup — the project's one library (=blazor.org= BZ-024),
+    MudBlazor where the project references it (BZ-022, BZ-029), the UI component library an Angular
+    project established (=angular.org= Calibration). Components are not wrapped one by one.
+  - Test frameworks, mocking libraries, and assertion libraries in test code (=csharp.org= CS-060,
+    =blazor.org= BZ-065, =angular.org= NG-039, =python.org= PY-073).
+  - The seam itself calling the vendor, and the startup wiring that registers it, such as an auth
+    library's own registration (=blazor.org= BZ-042).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 8 "Boundaries"; The Pragmatic Programmer, ch. 2 "A pragmatic
+  approach", topic 11.
+
+** CM-027 — A dependency built inside the code that uses it
+
+- *Severity:* Smell
+- *Applies to:* new or touched production code in C#, Razor, TypeScript, and Python — the stacks
+  that build objects at run time. =csharp.org= (CS-080) and =python.org= (PY-059) are its stack
+  forms; each keeps its own severity. CS-080 carries carve-outs of its own besides this rule's;
+  PY-059 takes this rule's. =csharp.org= CS-023 and CS-041, =angular.org= NG-004 and NG-010, and
+  =blazor.org= BZ-042, BZ-043, BZ-044, and BZ-064 say where and how each stack wires and registers.
+  Every other stack takes the rule unmodified.
+- *Rule:* Production code that builds a dependency it uses — a service, repository, client, mapper,
+  or other collaborator with behaviour — inside the code that uses it, instead of receiving it from
+  the place where the program is wired at startup: the dependency-injection container's
+  registrations, or, in a program with no container, its entry point. Building the object graph is
+  the startup code's job; using it is everyone else's. Take the dependency the way the stack injects
+  one (=csharp.org= CS-080, =python.org= PY-059, =angular.org= NG-004), and register it where the
+  stack's wiring lives (=csharp.org= CS-023).
+- *Not a finding:*
+  - A value or data object built where it is used: a record, a =Dto= or =Dm=, a schema model, an
+    options object, an exception, a collection.
+  - A framework type no container registers, whose life is one call or one component: a per-call
+    request message (=csharp.org= CS-008), a =DotNetObjectReference= for the component itself
+    (=blazor.org= BZ-014), a =CancellationTokenSource= the component owns (=common.org= CM-023), a
+    typed form control (=angular.org= NG-018), a signal or computed value (NG-011).
+  - An object made through a factory the container supplies: an =HttpClient= from
+    =IHttpClientFactory= (=csharp.org= CS-007, CS-049), a context from
+    =IDbContextFactory<TContext>= (CS-005, CS-076).
+  - A call to a static function that is a total function of its arguments, which builds nothing
+    (=csharp.org= CS-018).
+  - The wiring itself: a registration and the factory lambda inside it (=csharp.org= CS-080), a
+    FastAPI dependency provider (=python.org= PY-059, PY-060), an Angular application config's
+    providers (=angular.org= NG-010), a program's entry point.
+  - Test code building the system under test and its collaborators, real or substituted
+    (=csharp.org= CS-061, CS-080; =blazor.org= BZ-066, BZ-076).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 11 "Systems".
+
+** CM-028 — Mutable data shared across concurrent work without protection, or an order nothing enforces
+
+- *Severity:* Bug; Smell for the code that protects shared data placed in its callers rather than
+  with the data
+- *Applies to:* new or touched code, every stack. =csharp.org= (CS-004, CS-005, CS-008, CS-036),
+  =blazor.org= (BZ-043), =python.org= (PY-020, PY-055), =helm-chart.org= (HC-033, HC-034), and
+  =github-actions.org= (GA-024) are its stack forms; each keeps its own severity. HC-033, HC-034,
+  and GA-024 carry carve-outs of their own besides this rule's; the rest take this rule's.
+  =blazor.org= BZ-049 applies CS-004 in Blazor; =python.org= PY-054 keeps a service's thread hops
+  in one named helper; =terraform.org= TF-023 says when Terraform states an order; =blazor.org=
+  BZ-010 and BZ-082 grade two Blazor races. Every other stack takes the rule unmodified.
+- *Rule:* Mutable data that concurrent work — two requests, tasks, threads, circuits, or runs — can
+  reach at the same time, with nothing that makes the access safe: a field on a shared instance
+  written per request, a database context or session shared across tasks, a shared client's
+  default headers changed per call, two deploys to one environment free to overlap. Share as little
+  as possible: give each unit of work its own instance, make what is shared immutable, or serialise
+  access to what must be shared. The code that serialises access — a lock, a semaphore, a
+  concurrent collection, a concurrency group — sits with the data it guards, in the type or job
+  that owns it, not repeated in each caller. And where one step must happen before another, make
+  the structure enforce the order rather than leaving it to the order in which lines or resources
+  happen to run: the later step takes the earlier step's result, or, where nothing passes between
+  them, the order is declared — an Aspire =WaitFor= (=csharp.org= CS-036), a Helm hook and its
+  weight (=helm-chart.org= HC-033, HC-034).
+- *Not a finding:*
+  - Shared state a stack rule requires to be one instance: the auth service and its token in a
+    WebAssembly app (=blazor.org= BZ-042), per-circuit state on a =Scoped= service (BZ-033, BZ-043),
+    a project's store for cross-component state (=angular.org= NG-012). Whether such an instance's
+    mutable members are synchronised stays =csharp.org= CS-004's and =blazor.org= BZ-049's question;
+    this carve-out never waives it.
+  - Data nothing writes after startup: a constant, an options object or configuration read once at
+    startup, a =static readonly= value whose contents nothing changes.
+  - Parallel work in which no two tasks share a mutable instance — each task with its own database
+    context where it needs one (=csharp.org= CS-005, CS-076), each request with its own session
+    (=python.org= PY-055).
+  - A test fake that records its calls and is reset per test (=csharp.org= CS-084), where the tests
+    that share it run one after another.
+  - An order the tool already derives from a reference: a Terraform resource that reads another's
+    attribute is created after it, and a rote =depends_on= over that is =terraform.org= TF-023's
+    finding. An Aspire =WithReference= is not such a reference: it orders nothing, and =csharp.org=
+    CS-036 asks for =WaitFor=.
+  - An order the runner or framework guarantees, or one already declared: the steps of one job,
+    which run in the order written; the order a framework documents among its lifecycle hooks; a
+    job's =needs:= (=github-actions.org= GA-017) or a stage's =dependsOn= (=pipeline.org= PL-013).
+    Two runs of one hook overlapping is not an order the framework guarantees (=blazor.org=
+    BZ-082).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 13 "Concurrency"; Clean Code, ch. 17 "Smells and heuristics"; The
+  Pragmatic Programmer, ch. 6 "Concurrency", topics 33 and 34.
+
 * Reporting
 
 ** CM-005 — Pervasive drift is surfaced once at the top, not per file
