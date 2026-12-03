@@ -119,8 +119,8 @@ When the root cause is identified with confidence, stop and explicitly hand off.
 > **Repro:** <input/conditions that trigger> — expected `<X>`, actual `<Y>`.
 >
 > **Recommended next step:**
-> 1. Invoke `mz-python-test-writer` to add a failing test that reproduces this bug — the test should fail against current code with the observable symptom above, and pass once the bug is fixed.
-> 2. Then return to `mz-python-writer` with the test-writer's hand-off. It takes the cycle from there on the path its own file gives for a cycle that starts from a debugger's root cause (`mz-python-writer` § Working mode, step 2); this hand-off adds no step to that path and skips none.
+> 1. Invoke `mz-python-test-writer` with this root cause and repro. The cycle starts with it (`mz-suite.org` § How a gated writer runs, Tests drive the design): the repro is one item on its behavior list, and its test should fail against current code with the observable symptom above, and pass once the bug is fixed.
+> 2. Then `mz-python-writer` takes the test-writer's red-confirmed hand-off through Make it compile, Green, and Refactor, as its own file gives them (`mz-python-writer` § Working mode); this hand-off adds no step to that cycle and skips none.
 
 **Non-product surfaces — route to the matching owner:**
 

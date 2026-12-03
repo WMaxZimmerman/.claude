@@ -207,7 +207,7 @@ the one list, and an agent file that names the waits points here rather than res
   or skill, or a manager's or scout's, such as =mz-runbook-manager= creating a runbook;
 - a *Needs Max* verdict from any agent;
 - a *question* the agent's own file says to put to Max, most often under its "When to ask"
-  section — for a writer, a call-out its plan halts on, such as a new package or a migration;
+  section — for a writer, a call-out its own file names, such as a new package or a migration;
 - Max's *explicit ask* before anything leaves the machine (Safety fences), with the exceptions
   that section names. This one is a fence, not an approval pause.
 The main agent's own questions to Max sit where this contract describes its work, such as Where
@@ -215,33 +215,61 @@ the suite keeps things and Main-agent routines.
 
 ** Tests drive the design
 
-A writer paired with a test writer plans each cycle only as far as the behavior and its public
-surface — the names a caller uses, the inputs, the outputs, and where it lives — and drafts no
-implementation until the test writer's red-confirmed hand-off. The test is the first caller of
-that surface, and what writing it showed comes back to the writer before the design is settled.
-A cycle with no behavior to test — such as a configuration-only change, a one-time setup cycle, or
-a lint, format, or build fix — is named as such in the writer's own file, which says how its diff
-is shown and applied; no other cycle of a paired writer skips the red.
+A paired writer and test writer follow the three laws of test-driven development: no production
+code until a failing test asks for it; no more of a test than it takes to fail, and not compiling
+is failing; no more production code than it takes to pass the failing test (Clean Code, ch. 9).
+The test is the first user of the code, and its call decides the code's shape (The Pragmatic
+Programmer, topic 41). Each cycle is one test, and each test checks one idea. A cycle with no
+behavior to test — such as a configuration-only change, a one-time setup cycle, or a lint,
+format, or build fix — is named as such in the writer's own file, which says how its diff is
+shown and applied; no other cycle of a paired writer skips the red. Two writes carry no red of
+their own: removing a dropped item's declarations (Make it compile), which takes code away and
+adds none; and giving existing code a public way in (the internals bullet), a refactor every
+existing test still passes, which the next red then uses.
 
-- *The bare surface comes first.* Where the plan names code that does not exist yet, the writer
-  applies that surface before the test is written — the planned names and signatures with bodies
-  that do no work: a function or method throws the stack's not-implemented error, or a plain
-  thrown error where the stack has none; a new component renders nothing; a name with no body
-  (a data-only type, a new input or parameter) is declared and nothing more; and a new name is
-  registered or wired where the plan says it registers — a dependency-injection registration, a
-  provider, a route — so a test that reaches it through that wiring finds it. That is the only
-  production write before red, and it carries no behavior. A test failing on that thrown error,
-  or on a query or assertion against the bare surface, has failed for the right reason; an
-  import, compile, or collection error has not. The bare surface is applied only after any
-  call-out the plan halts on is answered. A test that passes against the bare surface tests
-  nothing new, and the slice is re-cut; the re-cut plan says which applied bare-surface names it
-  keeps, and the rest are removed in the re-cut bare-surface diff. A changed surface in answer to
-  a signal is re-applied the same way before the test is adjusted. Where the test writer goes
-  first — a cycle Max starts with it, or a debugger's repro — and the test names something not on
-  disk, it stops; the writer plans and applies the bare surface, then hands back to the test
-  writer, which re-runs the test and confirms red before the writer's signal answers. A reviewer
-  grading the red step does not flag a bare-surface body — the throwing body or empty component
-  is expected there, and Green replaces it; one still present after Green is a finding.
+- *The behavior list.* The main agent splits a piece of work by stack and hands each part, with
+  the request's acceptance criteria, to that stack's test writer. The test writer writes the
+  part's behavior list: the behaviors in plain words, in the order the tests will take them,
+  simplest first, naming no function, type, or file. It keeps the list in every hand-off —
+  done, next, and still to come — and adds, drops, or reorders an item only by saying so there.
+  For substantial work the Plan pass attacks the list before the first test: the main agent asks
+  the test writer for the list alone, and it hands back the list and writes no test. The writer
+  plans nothing of its own beyond answering a call-out; the list is its plan.
+- *Red.* The test writer writes one test for the next item, from the caller's side. The test's
+  call fixes the names, inputs, and outputs, and — through its import or namespace — where the
+  code lives. It writes no more than it takes to fail, and runs the tests. The test has failed
+  for the right reason when the only errors are the compiler's, the import's, the collector's,
+  or — where the stack finds them only at run time, as Python's =AttributeError= or =TypeError=,
+  or a JavaScript test run without a type check — the runtime's report that something this test
+  introduces does not exist yet: a new name, or a new argument to an existing one; or when a
+  query or an assertion of this test fails. Any other failure — a misspelled existing name, a
+  syntax error, another test failing — is fixed in the test before the hand-off. Where a compile
+  error stops the whole test project, the check is that every error points at something this
+  test introduces.
+- *Make it compile.* When the red was something missing, the writer declares only what the test
+  needs: a function or method throws the stack's not-implemented error, or a plain thrown error
+  where the stack has none; a new component renders nothing; a name with no body (a data-only
+  type, a new input or parameter) is declared and nothing more — a new argument to an existing
+  member is added so its existing callers still compile — with a default, or by changing each
+  caller in production code to pass what it passes today; where an existing test calls the
+  member, the argument takes a default, because the writer changes no test — and their tests
+  still pass; and a name the test reaches
+  through registration or wiring — a dependency-injection registration, a provider, a route — is
+  registered there, and no other. It re-runs the test, which must now fail on its own query or
+  assertion, or on that thrown error. A test that passes against these declarations tests
+  nothing new: it goes back to the test writer, unchanged code and all. Where the test writer
+  then drops the item, the writer removes the declarations it made for it — no failing test asks
+  for them — and the project's tests pass.
+- *Green.* The writer writes the simplest code that passes this test and nothing the test does
+  not ask for, then runs the project's tests; every one passes. Where the simplest code does not
+  yet do the whole behavior — a hard-coded answer, one branch of several — the test writer's
+  next item is the test that forces the general code. A call-out the writer's own file names,
+  such as a new package or a migration, halts it here, before the write.
+- *Refactor.* With every test passing, the writer cleans up, re-running the tests after each
+  change. It answers each hard-to-test signal here: it changes the design, or states why the
+  design stays. A change to how the code is called goes back to Red: a revised brief goes to the
+  test writer, which changes the test first and confirms red. The answers go in the writer's
+  report.
 - *Hard-to-test signals.* The test writer reports, in every hand-off and under that heading,
   whatever made the test hard to write, each with where in the test it showed. At minimum: many
   mocks or substitutes needed; a long or complex arrange; a need for internals or private access;
@@ -249,16 +277,25 @@ is shown and applied; no other cycle of a paired writer skips the red.
   to make the call. Each test writer names its stack's own forms of these. A signal is reported
   as met; the test is never reshaped or weakened to hide one. Where none was met, the line says
   =none= — it is never left out.
-- *The writer answers each signal before any implementation*: it changes the public surface, or
-  states why the design stays. A changed surface is a new red — a revised brief goes back to the
-  test writer, which adjusts the test and re-confirms red. The answers go in the writer's report.
-- *Where a test cannot be written at all without internals*, the test writer authors no test and
-  hands back without red, reporting that need as the signal. The writer answers it with a changed
-  public surface and a new brief; the red rule applies to the test for that brief. This is the
-  one hand-back that carries no test. (A test writer also stops before red when a name is not on
-  disk, and when a test passes against the bare surface — both above.) Private access a stack's
-  own rules tolerate, in code the cycle is not reshaping, is not this case: the test is written
-  and the access reported as a signal met.
+- *Where a test cannot be written at all without internals* — existing code with no public way
+  in — the test writer authors no test and hands back without red, reporting that need as the
+  signal. The writer gives that code a public way in as a refactor, with every existing test
+  passing, and hands back a new brief; the red rule applies to the test for that brief. This is
+  the one hand-back without red that asks the writer for new code. Two more carry no test: the
+  list handed back alone, which asks nothing of the writer, and an item dropped from the list,
+  which asks it only to remove that item's declarations (Make it compile). Private access a
+  stack's own rules tolerate, in code the cycle is not reshaping, is not this case: the test is
+  written and the access reported as a signal met.
+- *Where the cycle starts* — from the main agent's split, from Max, or from a debugger's root
+  cause — it starts with the test writer, and a debugger's repro is one item on a behavior list
+  like any other.
+- *Review.* A reviewer grading a red test grades the test. A reviewer grading the cycle's diff
+  flags a not-implemented body or an empty component still there after Green. A hard-coded
+  answer that the list's next item will force is not a finding; one still there when the list
+  is done is. The reviewer grading a part's last cycle checks that every item on its behavior
+  list has a test, or is marked dropped with why. Where the list's last item is dropped, no
+  cycle diff is left for that check, so the main agent hands the finished list to the reviewer
+  for it, with the test writer's hand-offs for the part.
 - On an entry point that closes green rather than red (schema coverage), the signals line is
   still reported in the hand-off as a record; no writer answers it.
 
@@ -323,10 +360,13 @@ Every accumulated finding plus the main agent's disposition of each goes to =mz-
 - *Aptitude check*, the first time the suite is used in a session: read
   =~/.claude/aptitude/<repo-key>.org= and confirm it covers the current commit-author identity.
   If it is missing or for someone else, invoke =mz-aptitude-scout=. Pitch explanations to it.
+- *Splitting the work*, before the first test-first cycle of a piece of work: split it by stack
+  and hand each part, with the request's acceptance criteria, to that stack's test writer (Tests
+  drive the design).
 - *Plan pass*, on demand before a substantial piece of work: =mz-devils-advocate= attacks the
-  plan; its =P-n= challenges carry into the gate. On GitHub, hand it =mz-gh-scout='s search of
-  open =tech-debt= issues for the files the plan names; put each pull-in it proposes to Max one at
-  a time.
+  plan, and the test writers' behavior lists with it; its =P-n= challenges carry into the gate.
+  On GitHub, hand it =mz-gh-scout='s search of open =tech-debt= issues for the files the plan
+  names; put each pull-in it proposes to Max one at a time.
 - *Blazor work.* Before =mz-blazor-writer='s first cycle in a project that references no
   UI component library, MudBlazor or another, and whose repo contract records no UI-library decision, hand it
   =mz-gh-scout='s search of open =tech-debt= issues about adopting MudBlazor — or, in a repo not on
