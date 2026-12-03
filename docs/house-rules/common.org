@@ -147,11 +147,13 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   two copies disagree — the first signal is the two surfaces reporting different answers for the
   same record.
 - *Not a finding:*
-  - Two call sites inside one project. In C# the stack's own rules are =csharp.org= CS-082 (a filter
-    that must translate to SQL) and CS-087 (a composite business match key), and in every stack
-    =common.org= CM-033 grades the same switch over one type's cases written out in two or more
-    places; nothing else — plain duplication inside one project is deliberately ungraded, and an
-    instance worth removing is filed as debt rather than raised as a finding.
+  - Two call sites inside one project. =common.org= CM-033 grades the same switch over one type's
+    cases written out in two or more places, in the stacks it names, and a stack's own rules grade
+    their own cases, such as =blazor.org= BZ-085 and BZ-086. In C#, =csharp.org= CS-082 (a filter
+    that must translate to SQL) and CS-087 (a composite business match key) grade two more, and
+    =csharp.org= grades no general duplication: plain duplication inside one C# project is
+    deliberately ungraded (the decision under that file's Code quality heading), and an instance
+    worth removing is filed as debt rather than raised as a finding.
   - A coincidental shape match that is not one business rule — two independent null guards that
     happen to read alike.
   - The extra clauses one side keeps local next to the shared call; that is the remedy, not a second
@@ -173,10 +175,10 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   form. =blazor.org= BZ-086 (markup re-testing a condition its display helper already tests) and
   =common.org= CM-006 (one business rule copied into two projects or stacks) grade instances of it
   at their own severity and are cited in place of this rule where they grade the case.
-  =csharp.org= grades no general duplication inside one project —
-  the decision recorded under that file's Code quality heading, where each duplication it does
-  grade earned its id on a named harm (CS-082, CS-087). This rule is one more such case, not a
-  general one: it names its own harm, and that decision stands unchanged beside it.
+  =csharp.org= grades no general duplication inside one project — the decision recorded under that
+  file's Code quality heading, where each duplication it does grade earned its id on a named harm
+  (CS-082, CS-087). This rule is one more such case, not a general one: it names its own harm, and
+  that decision stands unchanged beside it.
 - *Rule:* A selection among the cases of one type — a =switch=, a =match=, or an =if= / =else if=
   chain over an enum, a type code, a discriminator, or a type's subtypes — written out again in
   another place that selects among the same cases. When a case is added, each copy has to be found
@@ -196,9 +198,15 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     share no interface, so the remedy above does not apply.
   - A view that renders each state of an async-state result type (=angular.org= NG-013): each view
     shows its own content for each state, so the copies make different decisions.
-  - Copies the compiler checks for exhaustiveness, with no catch-all arm, so that adding a case
-    fails the build at every copy that lacks it: a TypeScript =switch= ending in a =never= check, a
-    Python =match= ending in =assert_never= where the repo runs a type checker.
+  - Copies the compiler checks for exhaustiveness, so that adding a case fails the build at every
+    copy that lacks it: a TypeScript =switch= whose =default:= arm hands the value to a =never=
+    check, and a Python =match= whose =case _:= arm hands it to =assert_never=, where the repo runs
+    a type checker. That arm is a catch-all, and it is what makes the check. A copy does not
+    qualify when its catch-all arm accepts an unknown case — returns a default value, or does
+    nothing — so the compiler has nothing to report; nor when its catch-all throws where the
+    compiler cannot see that every case is handled, as the throwing =_= arm over a closed hierarchy
+    does (=common.org= CM-007), which fails at run time, not at build. That arm stays, as
+    =common.org= CM-032 asks: this rule grades the copy, never the arm.
   - A single type or value test that picks out one case (=x is Foo=, =isinstance=), which selects
     nothing among the type's cases.
   - Test code, whose arrange and assertions name the cases one by one.
@@ -578,8 +586,12 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   - A signature a framework or library fixes: an override, a member of an interface the code
     implements, a callback whose shape the framework sets.
   - A component input — a Blazor =[Parameter]=, an Angular =input()= — which is not a function
-    parameter; and a data type's members, set through an object initializer (=csharp.org= CS-028)
-    or by keyword, which are not a function's parameters.
+    parameter; and a data type's members, set through an object initializer (=csharp.org= CS-028),
+    by keyword, or through a constructor the language or a library generates from the declared
+    fields, such as a Python dataclass's =__init__=, which are not parameters the code declares.
+  - A positional record =csharp.org= CS-028 permits: a new member of an existing
+    =[JsonDerivedType]= hierarchy of positional records carrying =[method: JsonConstructor]=, whose
+    primary-constructor parameters are its members. Where CS-028 permits it, the stack rule wins.
   - A call to a library function that takes many arguments, which the code calls and did not
     declare, such as a structured log call with its fields (=python.org= PY-046).
   - How a parameter list is laid out across lines, which =csharp.org= CS-031 and =blazor.org=
@@ -1049,11 +1061,11 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   and it also lets other code read or change the data that work uses — public fields, public
   setters, or getters that hand out its internal state or a mutable internal collection. In
   Python, which has no private members, an attribute is exposed when code outside the class reads
-  or sets it. Callers then reach past the methods into the data, and the class can no longer change how it keeps its
-  data without changing them. Choose one per type. An object keeps its data private and offers
-  operations that answer in its own terms; a data type — a record, a =Dto= or =Dm=, a schema model —
-  exposes its data and has no behaviour beyond what it derives from its own values. Where a class
-  needs both, split it into a data type and an object that holds it.
+  or sets it. Callers then reach past the methods into the data, and the class can no longer change
+  how it keeps its data without changing them. Choose one per type. An object keeps its data
+  private and offers operations that answer in its own terms; a data type — a record, a =Dto= or
+  =Dm=, a schema model — exposes its data and has no behaviour beyond what it derives from its own
+  values. Where a class needs both, split it into a data type and an object that holds it.
 - *Not a finding:*
   - A shape a stack rule requires to expose state beside behaviour: a stateful service's public
     state, its mutating methods, and its change notification (=blazor.org= BZ-033, BZ-034); a
@@ -1110,7 +1122,7 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     (=blazor.org= BZ-085); a module-level payload constant in a shape-snapshot test (=python.org=
     PY-071).
   - An object a framework has the program declare at module or static level and then manages
-    itself: a FastAPI application or router, a module's logger (=python.org= PY-046).
+    itself: a FastAPI application or router, a module's logger.
   - The wiring itself: the program's entry point, its registrations, and an object they create
     once that only the stack's injection hands out, such as a database engine only the session
     provider reads (=common.org= CM-027).

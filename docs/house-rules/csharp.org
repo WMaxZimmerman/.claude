@@ -833,10 +833,11 @@ rather than left looking like an oversight: a general rule would fire on every f
 copy, and extracting such a pair can mean a shared type across adapters a design deliberately keeps
 apart, which is a design call and not a rule call. CM-006's =Not a finding= points here. If a
 general rule is wanted, the thing to settle first is what harm it names, since that is what set the
-severity on the other two. =common.org= CM-033 grades one more specific duplication here, as in
-every stack — the same switch over one type's cases written out in two or more places — on a harm
-of its own: a new case has to be found and added in every copy, and a missed copy goes unnoticed
-until it runs. It is no general rule, and leaves this decision as it stands.
+severity on the other two. =common.org= CM-033 grades one more specific duplication here, as it
+does in Razor, TypeScript, and Python — the same switch over one type's cases written out in two or
+more places — on a harm of its own: a new case has to be found and added in every copy, and a
+missed copy goes unnoticed until it runs. It is no general rule, and leaves this decision as it
+stands.
 
 ** CS-024 — No =Console.WriteLine= for logging
 
