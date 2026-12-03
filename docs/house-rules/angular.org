@@ -337,9 +337,10 @@ unless the entry states otherwise.
 
 - *Severity:* Smell
 - *Applies to:* new or touched code
-- *Rule:* Functions whose name doesn't predict their behavior, or whose behavior leaks beyond what
-  the name implies. Rename or split.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-012 (a name that does not reveal what the thing is for) and CM-015 (a
+  function that does something its name does not say), in Angular: functions whose name doesn't
+  predict their behavior, or whose behavior leaks beyond what the name implies. Rename or split.
+- *Not a finding:* the carve-outs of CM-012 and CM-015.
 - *Precedent:* none yet
 
 ** NG-028 — Non-trivial private methods become injectable helpers

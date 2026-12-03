@@ -552,8 +552,9 @@ a rule would ask for — a stated rationale — would be a comment, which CM-003
 
 - *Severity:* Smell
 - *Applies to:* new or touched code only
-- *Rule:* A name that doesn't predict what the thing holds or does, or behavior that leaks beyond
-  what the name implies. Methods, local variables, and parameters are all in scope: with CM-003 in
+- *Rule:* =common.org= CM-012 (a name that does not reveal what the thing is for) and CM-015 (a
+  function that does something its name does not say), in C#: a name that doesn't predict what the
+  thing holds or does, or behavior that leaks beyond what the name implies. Methods, local variables, and parameters are all in scope: with CM-003 in
   force the name is the entire explanation a reader gets, so a local that asserts something untrue
   of its own value is the same finding as a misnamed method. A name describing an ordering or
   threshold relation (=...IsBeyond...=, =...IsAbove...=, =...After...=) is checked against the
@@ -567,7 +568,8 @@ a rule would ask for — a stated rationale — would be a comment, which CM-003
 - *Not a finding:* a name that reads awkwardly but is accurate. Loop and lambda throwaways (=i=,
   =x=) in a short body. Pre-existing names in code the change does not touch. Message prose
   generally — wording, tone, punctuation, and how much detail a message carries are all outside
-  this rule; only an entity label that disagrees with the interpolated id's own type is in it.
+  this rule; only an entity label that disagrees with the interpolated id's own type is in it. The
+  carve-outs of CM-012 and CM-015 apply as well.
 - *Precedent:* a local named =stageIsBeyondThePreLoanStages= over a two-value exclusion set one of
   whose members is an ~Unknown = -1~ sitting *below* the first stage, so it was not "beyond"
   anything — renamed to say what the check actually tests.

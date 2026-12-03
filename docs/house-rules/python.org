@@ -426,17 +426,20 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 
 - *Severity:* Smell
 - *Applies to:* new or touched code
-- *Rule:* A function whose name doesn't predict its behavior.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-012 (a name that does not reveal what the thing is for), in Python: a
+  function whose name doesn't predict its behavior.
+- *Not a finding:* the carve-outs of CM-012.
 - *Precedent:* none yet
 
 ** PY-040 — Terse local or parameter abbreviations
 
 - *Severity:* Smell
 - *Applies to:* new or touched code
-- *Rule:* Terse local or parameter abbreviations (=dets=, =gv=, =b=) where a descriptive name would
-  read without surrounding context.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-013 (a name that cannot be said aloud or searched for), in Python: terse
+  local or parameter abbreviations (=dets=, =gv=, =b=) where a descriptive name would read without
+  surrounding context.
+- *Not a finding:* the carve-outs of CM-013, including a single-letter name in a tiny scope such as a
+  loop counter.
 - *Precedent:* none yet
 
 ** PY-041 — A shared helper or a family's type placed in the wrong module

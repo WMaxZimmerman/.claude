@@ -286,6 +286,87 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Precedent:* a change fetched a boundary row by its kind with =.first()= where a primary-key read
   existed.
 
+* Names
+
+** CM-012 — A name that does not reveal what the thing is for
+
+- *Severity:* Smell
+- *Applies to:* new or touched code, every stack. =csharp.org= (CS-016), =python.org= (PY-039), and
+  =angular.org= (NG-027) are its stack forms, carrying their own carve-outs; every other stack takes
+  the rule unmodified.
+- *Rule:* A name — of a type, function, variable, parameter, or field — that does not say why the
+  thing exists, what it holds or does, and how it is used. With CM-003 in force the name is the whole
+  explanation a reader gets: a name that would need a comment to explain it is the wrong name. A
+  class or type is named with a noun, a function or method with a verb. A name uses the words of the
+  business problem the code solves, not a technical stand-in for them. A change that alters what a
+  thing means or does renames it in the same change.
+- *Not a finding:*
+  - A name that reads awkwardly but is accurate.
+  - An event-handler name (such as =OnClick=) or a predicate name (such as =isEmpty= or =has...=),
+    which the noun-and-verb clause does not grade.
+  - The form a stack's own naming-convention rule fixes — =blazor.org= BZ-005, =csharp.org= CS-053,
+    =python.org= PY-064, =angular.org= NG-038, =terraform.org= TF-027 and TF-028, =helm-chart.org=
+    HC-059, =pipeline.org= PL-029, =github-actions.org= GA-031. Those rules govern the form; this
+    rule does not grade it again.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 2 "Meaningful names"; The Pragmatic Programmer, ch. 2 "A pragmatic
+  approach", topic 14; The Pragmatic Programmer, ch. 7 "While you are coding", topic 44.
+
+** CM-013 — A name that cannot be said aloud or searched for
+
+- *Severity:* Smell
+- *Applies to:* new or touched code, every stack. =python.org= (PY-040) is its Python form; every
+  other stack takes the rule unmodified.
+- *Rule:* A made-up abbreviation or a single letter where a spelled-out name would read without its
+  surrounding context. A name is one a reader can say aloud and find with a text search. Spell the
+  words out.
+- *Not a finding:*
+  - A single-letter name in a tiny scope, such as a loop counter or a lambda parameter in a short
+    body (=i=, =x=).
+  - An abbreviation the repo's glossary (=docs/glossary.md=) defines. A repo with no glossary gets
+    no carve-out, and there is none for standard abbreviations outside a glossary.
+  - The form a stack's own naming-convention rule fixes — =blazor.org= BZ-005, =csharp.org= CS-053,
+    =python.org= PY-064, =angular.org= NG-038, =terraform.org= TF-027 and TF-028, =helm-chart.org=
+    HC-059, =pipeline.org= PL-029, =github-actions.org= GA-031.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 2 "Meaningful names".
+
+** CM-014 — Two words for one idea, or one word for two ideas
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched code, every stack
+- *Rule:* A new name that uses a different word for an idea sibling code already names with one word
+  (=fetch= beside =get= beside =retrieve=), or that reuses a word sibling code already gives a
+  different meaning. A new name uses the word sibling code already uses for the same idea.
+- *Not a finding:*
+  - Sibling names that already disagree with each other before the change — drift, surfaced once per
+    CM-005.
+  - The form a stack's own naming-convention rule fixes — =blazor.org= BZ-005, =csharp.org= CS-053,
+    =python.org= PY-064, =angular.org= NG-038, =terraform.org= TF-027 and TF-028, =helm-chart.org=
+    HC-059, =pipeline.org= PL-029, =github-actions.org= GA-031.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 2 "Meaningful names".
+
+** CM-015 — A function that does something its name does not say
+
+- *Severity:* Smell
+- *Applies to:* new or touched code, every stack. =csharp.org= (CS-016) and =angular.org= (NG-027)
+  carry it in their own forms, as the half about behaviour that leaks beyond the name; every other
+  stack takes the rule unmodified.
+- *Rule:* A function or method that changes state its name gives no hint of — a field, a stored
+  record, an argument passed in — or that does not do what a reader would expect from its name. A
+  function does what its name says and nothing else. Rename it to say everything it does, or split
+  the extra work out.
+- *Not a finding:*
+  - A change of state the name announces.
+  - A log write, a cache fill, or lazy set-up on first use, which leaves the state callers see
+    unchanged.
+  - The form a stack's own naming-convention rule fixes — =blazor.org= BZ-005, =csharp.org= CS-053,
+    =python.org= PY-064, =angular.org= NG-038, =terraform.org= TF-027 and TF-028, =helm-chart.org=
+    HC-059, =pipeline.org= PL-029, =github-actions.org= GA-031.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 3 "Functions"; Clean Code, ch. 17 "Smells and heuristics".
+
 * Reporting
 
 ** CM-005 — Pervasive drift is surfaced once at the top, not per file
