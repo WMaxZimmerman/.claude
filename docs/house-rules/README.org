@@ -22,6 +22,8 @@ section "The house-rules registry".
 | [[file:terraform.org][terraform.org]] | Terraform house rules (TF) | 32 |
 | Total | | 636 |
 
+Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
+
 * Agent and skill file house rules (AG)
 
 - [[file:agents.org::*AG-001 — A factual claim written without being checked against disk or a command's output][AG-001]] — A factual claim written without being checked against disk or a command's output

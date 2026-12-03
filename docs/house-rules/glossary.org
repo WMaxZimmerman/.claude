@@ -1,0 +1,84 @@
+#+title: Suite glossary
+
+The abbreviations and encoded name parts that the registry's stack rules require in a name, and the
+standard programming abbreviations in everyday use in the registry's stacks, for every repo the
+suite is used in. Read with =common.org=, whose CM-013 grades abbreviations in names. This file is
+a lookup, not a rule set: it holds no ids and grades nothing. =mz-house-rules-manager= writes it.
+CM-013 does not grade a name, or a part of a name, that a row here defines, in the stacks the row's
+Applies in column names (=common.org= CM-013, Not a finding).
+
+* Scope
+
+Two kinds of term:
+
+- A term a stack rule requires. The Required by column names the rule, and that rule governs the
+  term's form, casing, and place in the name; this file says only what the term stands for.
+- A standard programming abbreviation in everyday use in the stacks the Applies in column names.
+  Its Required by column reads =—=.
+
+A repo's own glossary (=docs/glossary.md=) holds that repo's terms; it is read in that repo and
+never copied here. A single-letter name is listed only where it is a type-parameter convention
+(=T=, =K=, =V=); every other single-letter name is CM-013's to grade.
+
+* How to read
+
+- A term matches in any casing its stack's naming style gives it (=Id=, =id=, =ID=), unless the
+  rule that requires it fixes the casing: =csharp.org= CS-026 allows =Dto=, never =DTO=.
+- A term matches only in the stacks its Applies in column names. "Every stack" means every stack
+  the registry has a file for.
+- A row says what a term stands for and where it is used. A name built from it still answers to
+  CM-012 and CM-014.
+- Terms are sorted by letter, ignoring a leading =_= and case. Where two terms sort the same, the
+  one without a leading =_= comes first, and a plain term comes before its prefix form.
+
+* Terms
+
+| Term | Stands for | Applies in | Required by |
+|-+-+-+-|
+| =_= (prefix) | marks a private field (=_camelCase=) | C#, Blazor | =csharp.org= CS-050; =blazor.org= BZ-066 |
+| =Api= | application programming interface | every stack | — |
+| =App= | application | C#, Angular, Helm chart, Terraform | — |
+| =Args= | arguments | C#, Python | — |
+| =Async= | asynchronous — suffix on a method that returns an awaitable | C#, Blazor | — |
+| =Auth= | authentication or authorization | C#, Blazor, Angular, Python | — |
+| =cicd= | continuous integration and continuous delivery | Azure Pipelines | =pipeline.org= PL-029 |
+| =Config= | configuration | Angular, Python, Helm chart, Terraform | — |
+| =Css= | Cascading Style Sheets | Blazor, Angular | — |
+| =Db= | database | C#, Python, Terraform | — |
+| =Dev= | development — the environment | Dockerfile, Helm chart, Terraform, GitHub Actions, Azure Pipelines | — |
+| =Dm= | domain model — a business type | C#, Blazor | =csharp.org= CS-026; =blazor.org= BZ-051 |
+| =Dto= | data transfer object — a controller response | C#, Blazor | =csharp.org= CS-026; =blazor.org= BZ-051 |
+| =env= | environment | Python, Dockerfile, Helm chart, Terraform, GitHub Actions, Azure Pipelines | =terraform.org= TF-027 |
+| =Guid= | globally unique identifier | C#, Blazor | — |
+| =Html= | HyperText Markup Language | Blazor, Angular | — |
+| =Http= | Hypertext Transfer Protocol | C#, Blazor, Angular, Python, Helm chart | — |
+| =I= (prefix) | interface | C#, Blazor | =csharp.org= CS-050 |
+| =iac= | infrastructure as code | Azure Pipelines | =pipeline.org= PL-029 |
+| =Id= | identifier | every stack | — |
+| =Ip= | Internet Protocol — an address | Helm chart, Terraform | — |
+| =Js= | JavaScript | Blazor | — |
+| =Json= | JavaScript Object Notation | C#, Blazor, Angular, Python, Terraform, GitHub Actions, Azure Pipelines | — |
+| =Jwt= | JSON Web Token | C#, Blazor, Angular, Python | — |
+| =K= | key — the key type parameter | Angular | — |
+| =Kwargs= | keyword arguments | Python | — |
+| =Max= | maximum | every stack | — |
+| =Min= | minimum | every stack | — |
+| =Oidc= | OpenID Connect | Terraform, GitHub Actions, Azure Pipelines | — |
+| =pr= | pull request | GitHub Actions, Azure Pipelines | =pipeline.org= PL-029 |
+| =Prod= | production — the environment | Dockerfile, Helm chart, Terraform, GitHub Actions, Azure Pipelines | — |
+| =Repo= | repository — the feature's data-access class | Python | =python.org= PY-004 |
+| =Sha= | Secure Hash Algorithm — a commit or image digest | Dockerfile, GitHub Actions, Azure Pipelines | — |
+| =Sku= | stock-keeping unit — a cloud pricing tier | Terraform | — |
+| =Sql= | Structured Query Language | C#, Python, Terraform | =python.org= PY-004 |
+| =sut= | system under test — the spec's reference to what it tests | Angular | =angular.org= NG-041 |
+| =_sut= | system under test — the test class's field holding the instance under test | C#, Blazor | =csharp.org= CS-061; =blazor.org= BZ-066 |
+| =T= | type — a type parameter | C#, Blazor, Angular, Python | — |
+| =T= (prefix) | marks a type parameter (=TKey=, =TValue=) | C#, Blazor, Angular | — |
+| =Tls= | Transport Layer Security | Helm chart, Terraform | — |
+| =Ui= | user interface | Blazor, Angular | — |
+| =Uri= | Uniform Resource Identifier | C#, Blazor | — |
+| =Url= | Uniform Resource Locator | every stack | — |
+| =Utc= | Coordinated Universal Time | C#, Blazor, Python | — |
+| =Uuid= | universally unique identifier | Python, Angular | — |
+| =V= | value — the value type parameter | Angular | — |
+| =Vm= | virtual machine | Terraform, Azure Pipelines | — |

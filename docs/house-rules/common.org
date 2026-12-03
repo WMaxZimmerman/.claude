@@ -306,7 +306,8 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   explanation a reader gets: a name that would need a comment to explain it is the wrong name. A
   class or type is named with a noun, a function or method with a verb. A name uses the words of the
   business problem the code solves, not a technical stand-in for them. A change that alters what a
-  thing means or does renames it in the same change.
+  thing means or does renames it in the same change. A name that uses a different word for an idea
+  than the repo's glossary (=docs/glossary.md=) gives it is a finding under this rule.
 - *Not a finding:*
   - A name that reads awkwardly but is accurate.
   - An event-handler name (such as =OnClick=) or a predicate name (such as =isEmpty= or =has...=),
@@ -322,14 +323,16 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Applies to:* new or touched code, every stack. =python.org= (PY-040) is its Python form; every
   other stack takes the rule unmodified.
 - *Rule:* An abbreviation in a name, made up or standard (=Id=, =Http=, =Db=), or a single-letter
-  name. A name is one a reader can say aloud and find with a text search. Spell the words out. An
-  abbreviation stands only where the repo's glossary defines it or a stack rule requires it (Not a
-  finding).
+  name outside a tiny scope. A name is one a reader can say aloud and find with a text search. Spell
+  the words out. An abbreviation, or a single-letter name outside a tiny scope, stands only where a
+  glossary defines it or a stack rule requires it (Not a finding).
 - *Not a finding:*
   - A single-letter name in a tiny scope, such as a loop counter or a lambda parameter in a short
     body (=i=, =x=).
-  - An abbreviation the repo's glossary (=docs/glossary.md=) defines. A repo with no glossary gets
-    no carve-out, and there is none for standard abbreviations outside a glossary.
+  - A name, or a part of a name, that a glossary defines: the suite glossary
+    (=~/.claude/docs/house-rules/glossary.org=), in the stacks its row's Applies in column names; or
+    the repo's glossary (=docs/glossary.md=), in that repo. There is no carve-out for an
+    abbreviation neither glossary defines.
   - A name, or a part of a name, that a stack rule requires — see Calibration.
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 2 "Meaningful names".

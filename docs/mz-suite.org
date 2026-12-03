@@ -37,6 +37,14 @@ not a conflict with it. Where the safety rule would change what the command does
 that asks =npx= to download, such as =npx --yes= or =npx -p <package>= — the agent runs nothing
 and asks Max.
 
+Every stack writer, test writer and stack reviewer also reads two glossaries, after the house rules
+it reads: the suite glossary, =~/.claude/docs/house-rules/glossary.org=, and the repo's own
+=docs/glossary.md= where that file exists. A writer names new code with the words the glossaries
+give for an idea; a new business term the repo's glossary lacks is proposed in the writer's report
+as a glossary entry, which Max approves before anything writes it. A reviewer grades a name that
+contradicts the repo's glossary under =common.org= CM-012. Neither glossary is graded itself, and
+none of these agents writes to the repo's =docs/glossary.md=.
+
 * Where the suite keeps things
 
 All under =~/.claude/=, which is a git repo synced between machines.
@@ -93,6 +101,10 @@ agent's file, where AG-005 does not grade them; any other =mz-= agent hands GTD 
   Azure Pipelines rules; no =mz-= writer or reviewer applies it. The =mz-= pipeline agents cover GitHub Actions
   only; Azure Pipelines work goes to a plugin agent where the session has one, else to the main
   agent.
+- =glossary.org= — the suite glossary: the abbreviations and encoded name parts the suite accepts
+  in a name, each in the stacks its row names, under =common.org= CM-013's glossary carve-out. Each
+  is either required by a stack rule or a standard abbreviation Max approved. A lookup table, not a
+  rule set: no ids, nothing graded. A repo's own terms stay in that repo's =docs/glossary.md=.
 - =angles.org= (ids =A-nn=) — the attack angles =mz-devils-advocate= reports against. An angle
   marked =:agent-files:= applies only when the change touches an agent or skill file; on any
   other change it is reported as =Not applicable — no agent or skill file changed=.
