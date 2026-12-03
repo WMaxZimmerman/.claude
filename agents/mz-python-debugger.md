@@ -120,7 +120,7 @@ When the root cause is identified with confidence, stop and explicitly hand off.
 >
 > **Recommended next step:**
 > 1. Invoke `mz-python-test-writer` to add a failing test that reproduces this bug — the test should fail against current code with the observable symptom above, and pass once the bug is fixed.
-> 2. Then `mz-python-writer` applies the fix to drive the test green; the debugger-triggered cycle ends at green, not a full red-green-refactor into the next behavior.
+> 2. Then return to `mz-python-writer` with the test-writer's hand-off. It takes the cycle from there on the path its own file gives for a cycle that starts from a debugger's root cause (`mz-python-writer` § Working mode, step 2); this hand-off adds no step to that path and skips none.
 
 **Non-product surfaces — route to the matching owner:**
 
