@@ -148,9 +148,10 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   same record.
 - *Not a finding:*
   - Two call sites inside one project. In C# the stack's own rules are =csharp.org= CS-082 (a filter
-    that must translate to SQL) and CS-087 (a composite business match key), and nothing else —
-    plain duplication inside one project is deliberately ungraded, and an instance worth removing is
-    filed as debt rather than raised as a finding.
+    that must translate to SQL) and CS-087 (a composite business match key), and in every stack
+    =common.org= CM-033 grades the same switch over one type's cases written out in two or more
+    places; nothing else — plain duplication inside one project is deliberately ungraded, and an
+    instance worth removing is filed as debt rather than raised as a finding.
   - A coincidental shape match that is not one business rule — two independent null guards that
     happen to read alike.
   - The extra clauses one side keeps local next to the shared call; that is the remedy, not a second
@@ -162,6 +163,50 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   by the API's mapper and by the web client's order-list badge.
 - *Source:* Clean Code, ch. 17 "Smells and heuristics"; The Pragmatic Programmer, ch. 2 "A
   pragmatic approach", topic 9.
+
+** CM-033 — The same switch over one type's cases, written out in two or more places
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched code in C#, Razor, TypeScript, and Python — the stacks whose code
+  selects among a type's cases at run time, Razor markup and Angular templates included. Helm
+  templates, pipeline expressions, and configuration are outside it. No stack rule is its stack
+  form. =blazor.org= BZ-086 (markup re-testing a condition its display helper already tests) and
+  =common.org= CM-006 (one business rule copied into two projects or stacks) grade instances of it
+  at their own severity and are cited in place of this rule where they grade the case.
+  =csharp.org= grades no general duplication inside one project —
+  the decision recorded under that file's Code quality heading, where each duplication it does
+  grade earned its id on a named harm (CS-082, CS-087). This rule is one more such case, not a
+  general one: it names its own harm, and that decision stands unchanged beside it.
+- *Rule:* A selection among the cases of one type — a =switch=, a =match=, or an =if= / =else if=
+  chain over an enum, a type code, a discriminator, or a type's subtypes — written out again in
+  another place that selects among the same cases. When a case is added, each copy has to be found
+  and given its new arm, and a copy that is missed goes unnoticed until it runs. One switch over a
+  type is fine. Make the selection once: make each case a type of its own that carries the member,
+  so a new case brings its own answer; or keep the one switch in one function every caller calls,
+  placed where the stack's own rules put a classification or display function (=csharp.org=
+  CS-018, =blazor.org= BZ-059), or in a factory that builds the right object once.
+- *Not a finding:*
+  - One switch over a type, wherever it sits.
+  - The members of one classification or display class, each answering its own question about the
+    same value (=csharp.org= CS-018, =blazor.org= BZ-059, and the member =blazor.org= BZ-086 asks
+    for). The copies sit side by side in the one class that exists to hold them, so a new case is
+    found by reading that class.
+  - The dispatch of a =Handler= on its discriminator (=csharp.org= CS-026), in each of its members
+    and in every =Handler=. The house shape selects there, over per-system types that deliberately
+    share no interface, so the remedy above does not apply.
+  - A view that renders each state of an async-state result type (=angular.org= NG-013): each view
+    shows its own content for each state, so the copies make different decisions.
+  - Copies the compiler checks for exhaustiveness, with no catch-all arm, so that adding a case
+    fails the build at every copy that lacks it: a TypeScript =switch= ending in a =never= check, a
+    Python =match= ending in =assert_never= where the repo runs a type checker.
+  - A single type or value test that picks out one case (=x is Foo=, =isinstance=), which selects
+    nothing among the type's cases.
+  - Test code, whose arrange and assertions name the cases one by one.
+  - Pre-existing copies the change did not write — drift, surfaced once per CM-005. A targeted edit
+    that adds a new case to each existing copy follows the file's shape and is not a finding
+    (CM-005).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 17 "Smells and heuristics".
 
 * Coverage
 
@@ -506,6 +551,42 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     and the stack's own test rules (=angular.org= NG-045, NG-046).
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 17 "Smells and heuristics".
+
+** CM-035 — A function that declares more than three parameters
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched code in C#, Razor =@code=, TypeScript, and Python — the stacks whose
+  code declares functions. A parameter in configuration — a Terraform variable, a pipeline template
+  parameter, a chart value — is outside it. =python.org= PY-008 (a service taking loose keyword
+  arguments where the request context and the request schema fit) grades an instance of it at its
+  own severity and is cited in place of this rule where it grades the case. No stack rule is its
+  stack form.
+- *Rule:* A function, method, or constructor that declares more than three parameters, not
+  counting the ones Not a finding names. Each parameter is one more thing every caller must supply
+  in the right order and every test must vary; past three, some of them usually travel together and
+  are one idea with no name. Name it: group the parameters that go together into a type of their
+  own — a record, a schema model, an options object — and take that; or split the function where
+  its parameters serve different jobs (=common.org= CM-016). A boolean parameter that chooses what
+  the function does is =common.org= CM-017's subject, however few parameters there are.
+- *Not a finding:*
+  - A =CancellationToken=, which =csharp.org= CS-003 and CS-090 require a method to take and keep;
+    it is not counted.
+  - A parameter the container or framework fills, which no caller passes by hand and which is not
+    counted: a constructor's injected dependencies (=csharp.org= CS-049, CS-080), a FastAPI
+    =Depends= parameter (=python.org= PY-059), a pytest fixture in a test's signature (=python.org=
+    PY-071), a =[Theory]='s data row. Python's =self= and =cls= are not counted either.
+  - A signature a framework or library fixes: an override, a member of an interface the code
+    implements, a callback whose shape the framework sets.
+  - A component input — a Blazor =[Parameter]=, an Angular =input()= — which is not a function
+    parameter; and a data type's members, set through an object initializer (=csharp.org= CS-028)
+    or by keyword, which are not a function's parameters.
+  - A call to a library function that takes many arguments, which the code calls and did not
+    declare, such as a structured log call with its fields (=python.org= PY-046).
+  - How a parameter list is laid out across lines, which =csharp.org= CS-031 and =blazor.org=
+    BZ-056 govern; this rule grades the count.
+  - Generated code, such as an EF migration (=csharp.org= Calibration).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 3 "Functions".
 
 * Errors and resources
 
@@ -917,6 +998,128 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 13 "Concurrency"; Clean Code, ch. 17 "Smells and heuristics"; The
   Pragmatic Programmer, ch. 6 "Concurrency", topics 33 and 34.
+
+** CM-034 — A class that inherits from another of the project's classes to reuse its code
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched production code in C#, Razor, TypeScript, and Python — the stacks
+  whose code declares classes. Test code is outside it: a test class's base and a test fake's base
+  are the stack's test rules' (=csharp.org= CS-064, CS-084; =blazor.org= BZ-066). No stack rule is
+  its stack form. =python.org= PY-006 keeps a repository a concrete class with no =Protocol= or
+  abstract base over it, and wins where it applies.
+- *Rule:* A class that derives from another class the project wrote, to take on its fields, method
+  bodies, or constructor — a base class that shares code among its subclasses, or a subclass that
+  reuses a class by extending it. Each subclass is then tied to the details of its base: a change to
+  the base reaches every subclass, and a subclass cannot be understood without reading up the chain.
+  Prefer composition: hold the shared behaviour in a collaborator the class receives and calls
+  (=common.org= CM-027); and where callers need one type over several implementations, declare an
+  interface each implements, in the form the stack's own rules give one (=csharp.org= CS-017,
+  =blazor.org= BZ-061).
+- *Not a finding:*
+  - A base a framework or library has the code derive from to plug into it: =ComponentBase= and
+    =LayoutComponentBase= in Blazor, =ControllerBase=, =DelegatingHandler= and
+    =AuthorizationMessageHandler= (=csharp.org= CS-026, CS-049), =AuthorizationHandler<T>=,
+    =DbContext=, =BackgroundService=, Pydantic's =BaseModel=, SQLModel's =SQLModel=. A project base
+    placed between such a framework base and its subclasses, to share code among them, is not this
+    carve-out's.
+  - The house input base a request schema subclasses (=python.org= PY-014).
+  - A hierarchy the serializer or the ORM maps: polymorphic records under =[JsonDerivedType]=
+    (=csharp.org= CS-028), Pydantic and SQLModel models that share fields through a base model, an
+    entity hierarchy or a base entity whose columns the ORM maps.
+  - The closed type hierarchy a switch selects over with a throwing catch-all arm (=common.org=
+    CM-007).
+  - An exception type deriving from the language's exception base, or from the feature's own base
+    exception that its error handling catches (=csharp.org= CS-009, CS-086; =python.org= PY-010).
+  - A mixin: a small class that adds one capability and holds no state of its own, mixed into a
+    class — one of the alternatives to inheritance the book itself offers.
+  - Implementing an interface or a protocol, which takes on no code: that is this rule's remedy,
+    not its subject.
+- *Precedent:* none yet
+- *Source:* The Pragmatic Programmer, ch. 5 "Bend or break", topic 31.
+
+** CM-036 — A type that both does work and exposes the data the work uses
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched code in C#, Razor, TypeScript, and Python — the stacks whose code
+  declares classes. No stack rule is its stack form. =csharp.org= CS-052 makes =record= the default
+  for a data-holding type and keeps =class= for real behaviour, which is this rule's split in C#.
+  =common.org= CM-025 grades the caller that asks an object for its data and decides for it; this
+  rule grades the type that invites it.
+- *Rule:* A class that is half object and half data structure: it does work through its methods,
+  and it also lets other code read or change the data that work uses — public fields, public
+  setters, or getters that hand out its internal state or a mutable internal collection. In
+  Python, which has no private members, an attribute is exposed when code outside the class reads
+  or sets it. Callers then reach past the methods into the data, and the class can no longer change how it keeps its
+  data without changing them. Choose one per type. An object keeps its data private and offers
+  operations that answer in its own terms; a data type — a record, a =Dto= or =Dm=, a schema model —
+  exposes its data and has no behaviour beyond what it derives from its own values. Where a class
+  needs both, split it into a data type and an object that holds it.
+- *Not a finding:*
+  - A shape a stack rule requires to expose state beside behaviour: a stateful service's public
+    state, its mutating methods, and its change notification (=blazor.org= BZ-033, BZ-034); a
+    store's state, computed values, and methods (=angular.org= NG-012).
+  - A component's inputs and the state its template reads: a public =[Parameter]= with
+    ={ get; set; }= (=blazor.org= BZ-004), an Angular =input()= or signal (=angular.org= NG-001,
+    NG-011).
+  - A small public read-only property a stack rule asks for so a test can assert state
+    (=csharp.org= CS-046, =blazor.org= BZ-062), and a test fake's public record of the calls it
+    received (=csharp.org= CS-084).
+  - A data type's members that derive a value from its own data, or that its serializer, ORM, or
+    framework runs: a computed property over the type's own fields, equality, a Pydantic validator
+    or computed field, an entity's navigation properties.
+  - A read-only member that answers a question in the object's own terms rather than handing out a
+    field, such as =IsEmpty= or =Count=.
+  - An options or settings type, and an exception type carrying the context its message names
+    (=common.org= CM-020).
+  - Members a framework base declares, which the code inherits and cannot hide.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 6 "Objects and data structures".
+
+** CM-037 — Global state: data the program changes, reached by name instead of passed in or injected
+
+- *Severity:* Smell
+- *Applies to:* new or touched code in C#, Razor, TypeScript, and Python — the stacks whose code
+  keeps state at run time. Configuration in every stack is outside it. No stack rule is its stack
+  form. =python.org= PY-060 (a per-request object cached at module scope) and PY-019 (an
+  environment read or other side effect at import time) grade instances of it at their own
+  severity and are cited in place of this rule where they grade the case. =common.org= CM-028 asks
+  a different question of the same data: it grades shared mutable data that concurrent work can
+  reach without protection, injected or not, as a Bug; this rule grades how code reaches the data,
+  protected or not. One piece of state can draw both findings, and one remedy — a single injected
+  instance, synchronised where it is shared — answers both.
+- *Rule:* State the program changes while it runs, held where code reaches it by name rather than
+  receiving it as an argument or through injection: a mutable =static= field, a module-level
+  variable, list, or dict that code changes, a name rebound through Python's =global=, a hand-made
+  singleton fetched through a static accessor such as =Instance=. Nothing in a function's signature
+  shows that it reads or changes the state; every caller of the class or module shares it and can
+  change it under the others; a test cannot replace it; and tests that share it pass or fail by the
+  order they run in. Hold the state in an instance the program's wiring creates, with the lifetime
+  it needs (=csharp.org= CS-023, CS-035), and inject it where it is used (=common.org= CM-027,
+  =python.org= PY-059, =angular.org= NG-004). In a program with no container, create it at the
+  entry point and pass it as an argument.
+- *Not a finding:*
+  - Shared state that is injected: a service the container registers as =Singleton= or =Scoped=,
+    such as the auth service and its token (=blazor.org= BZ-042) or per-circuit state (BZ-033,
+    BZ-043); a project's store (=angular.org= NG-012); an object a =Depends= provider hands out
+    (=python.org= PY-059, PY-060). Whether its mutable members are synchronised is =common.org=
+    CM-028's question (=csharp.org= CS-004, =blazor.org= BZ-049).
+  - Data nothing changes after startup: a constant; an options object or configuration read once
+    at startup (an import-time read is =python.org= PY-019's); a =static readonly= value whose
+    contents nothing changes (=common.org= CM-004, CM-028); a compiled pattern; the =const= table a
+    display class reads (=csharp.org= CS-018, =blazor.org= BZ-059); a test-constants class
+    (=blazor.org= BZ-085); a module-level payload constant in a shape-snapshot test (=python.org=
+    PY-071).
+  - An object a framework has the program declare at module or static level and then manages
+    itself: a FastAPI application or router, a module's logger (=python.org= PY-046).
+  - The wiring itself: the program's entry point, its registrations, and an object they create
+    once that only the stack's injection hands out, such as a database engine only the session
+    provider reads (=common.org= CM-027).
+  - A cache of a pure function's results, filled on first use, that no caller can observe
+    (=common.org= CM-015's cache fill), such as =functools.cache= on a total function.
+  - A fixture the test framework creates, shares between tests, and tears down — an xUnit class
+    fixture, a pytest fixture with a wider scope.
+- *Precedent:* none yet
+- *Source:* The Pragmatic Programmer, ch. 5 "Bend or break", topic 28.
 
 * Messages
 

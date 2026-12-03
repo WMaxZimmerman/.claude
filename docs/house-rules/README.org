@@ -12,7 +12,7 @@ section "The house-rules registry".
 | [[file:angles.org][angles.org]] | Attack angles (A) | 29 |
 | [[file:angular.org][angular.org]] | Angular house rules (NG) | 47 |
 | [[file:blazor.org][blazor.org]] | Blazor house rules (BZ) | 86 |
-| [[file:common.org][common.org]] | Common house rules (CM) | 32 |
+| [[file:common.org][common.org]] | Common house rules (CM) | 37 |
 | [[file:csharp.org][csharp.org]] | C# / .NET house rules (CS) | 109 |
 | [[file:dockerfile.org][dockerfile.org]] | Dockerfile house rules (DK) | 56 |
 | [[file:github-actions.org][github-actions.org]] | GitHub Actions house rules (GA) | 44 |
@@ -20,7 +20,7 @@ section "The house-rules registry".
 | [[file:pipeline.org][pipeline.org]] | Azure Pipelines house rules (PL) | 58 |
 | [[file:python.org][python.org]] | Python house rules (PY) | 84 |
 | [[file:terraform.org][terraform.org]] | Terraform house rules (TF) | 32 |
-| Total | | 654 |
+| Total | | 659 |
 
 Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 
@@ -222,7 +222,8 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:common.org::*CM-003 — No comments at all, every stack][CM-003]] — No comments at all, every stack
 - [[file:common.org::*CM-004 — Magic numbers and strings carrying business meaning][CM-004]] — Magic numbers and strings carrying business meaning
 - [[file:common.org::*CM-006 — One business rule, one function, when the two copies sit in different projects or stacks][CM-006]] — One business rule, one function, when the two copies sit in different projects or stacks
-- [[file:common.org::*CM-007 — A load-bearing path the change depends on carries a test before the commit][CM-007]] — A load-bearing path the change depends on carries a test before the commit
+- [[file:common.org::*CM-033 — The same switch over one type's cases, written out in two or more places][CM-033]] — The same switch over one type's cases, written out in two or more places
+- [[file:common.org::*CM-007 —A load-bearing path the change depends on carries a test before the commit][CM-007]] — A load-bearing path the change depends on carries a test before the commit
 - [[file:common.org::*CM-008 — No assertion the fixture already satisfies without the behaviour under test][CM-008]] — No assertion the fixture already satisfies without the behaviour under test
 - [[file:common.org::*CM-009 — A config or environment value read with a fallback default][CM-009]] — A config or environment value read with a fallback default
 - [[file:common.org::*CM-010 — A local copy of something the shared layer already provides][CM-010]] — A local copy of something the shared layer already provides
@@ -236,7 +237,8 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:common.org::*CM-017 — A boolean parameter that switches what a function does][CM-017]] — A boolean parameter that switches what a function does
 - [[file:common.org::*CM-018 — A function that both changes state and answers a question][CM-018]] — A function that both changes state and answers a question
 - [[file:common.org::*CM-019 — A complex condition left unnamed, or a condition stated in the negative][CM-019]] — A complex condition left unnamed, or a condition stated in the negative
-- [[file:common.org::*CM-020 — An error that does not say what was attempted and why it failed][CM-020]] — An error that does not say what was attempted and why it failed
+- [[file:common.org::*CM-035 — A function that declares more than three parameters][CM-035]] — A function that declares more than three parameters
+- [[file:common.org::*CM-020 —An error that does not say what was attempted and why it failed][CM-020]] — An error that does not say what was attempted and why it failed
 - [[file:common.org::*CM-021 — A collection returned as null where empty would mean none][CM-021]] — A collection returned as null where empty would mean none
 - [[file:common.org::*CM-022 — Outside data used before a check where it enters, or a check repeated inside][CM-022]] — Outside data used before a check where it enters, or a check repeated inside
 - [[file:common.org::*CM-023 — A resource the code acquires and does not release][CM-023]] — A resource the code acquires and does not release
@@ -247,7 +249,10 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:common.org::*CM-026 — Third-party code used directly outside the one seam the repo keeps for it][CM-026]] — Third-party code used directly outside the one seam the repo keeps for it
 - [[file:common.org::*CM-027 — A dependency built inside the code that uses it][CM-027]] — A dependency built inside the code that uses it
 - [[file:common.org::*CM-028 — Mutable data shared across concurrent work without protection, or an order nothing enforces][CM-028]] — Mutable data shared across concurrent work without protection, or an order nothing enforces
-- [[file:common.org::*CM-029 — A message a user reads, written in the code's words instead of the user's][CM-029]] — A message a user reads, written in the code's words instead of the user's
+- [[file:common.org::*CM-034 — A class that inherits from another of the project's classes to reuse its code][CM-034]] — A class that inherits from another of the project's classes to reuse its code
+- [[file:common.org::*CM-036 — A type that both does work and exposes the data the work uses][CM-036]] — A type that both does work and exposes the data the work uses
+- [[file:common.org::*CM-037 — Global state: data the program changes, reached by name instead of passed in or injected][CM-037]] — Global state: data the program changes, reached by name instead of passed in or injected
+- [[file:common.org::*CM-029 —A message a user reads, written in the code's words instead of the user's][CM-029]] — A message a user reads, written in the code's words instead of the user's
 - [[file:common.org::*CM-005 — Pervasive drift is surfaced once at the top, not per file][CM-005]] — Pervasive drift is surfaced once at the top, not per file
 
 * C# / .NET house rules (CS)
