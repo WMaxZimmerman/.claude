@@ -509,8 +509,8 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   that forgets fails at run time on the routine case. Return an empty collection: =[]=,
   =Array.Empty<T>()=, a new empty list. In Python, build the empty list in the function body; never
   declare it as a parameter's default value, which =python.org= PY-018 forbids as a mutable
-  default. The remedy is for the "none" case only: a failure is raised, never returned as an empty
-  collection or as =null= (=csharp.org= CS-010, =python.org= PY-021).
+  default. The remedy is for the "none" case only; it does not cover a failure, which is handled as
+  the stack's failure rules say, carve-outs included (=csharp.org= CS-010, =python.org= PY-021).
 - *Not a finding:*
   - A =null= that means "not known" rather than "none": a producer that cannot know the value leaves
     it unset, or makes it nullable so callers can tell the two apart (=csharp.org= CS-103).
@@ -558,8 +558,9 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Severity:* Bug
 - *Applies to:* new or touched code, every stack. =csharp.org= (CS-006), =blazor.org= (BZ-003,
   BZ-011, BZ-014), =angular.org= (NG-015), =github-actions.org= (GA-021), =pipeline.org= (PL-016),
-  and =helm-chart.org= (HC-035) are its stack forms; each keeps its own severity and its own
-  carve-outs. Every other stack takes the rule unmodified.
+  and =helm-chart.org= (HC-035) are its stack forms; each keeps its own severity. GA-021 and HC-035
+  carry carve-outs of their own besides this rule's; the rest take this rule's. Every other stack
+  takes the rule unmodified.
 - *Rule:* A resource the code acquires for a while — an open file, stream, or response; a
   connection or session it opened; a subscription, event handler, or callback it registered; a
   timer; a lock; a process, service, or container it started; a temporary credential or a
