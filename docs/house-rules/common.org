@@ -466,6 +466,127 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 17 "Smells and heuristics".
 
+* Errors and resources
+
+** CM-020 — An error that does not say what was attempted and why it failed
+
+- *Severity:* Smell
+- *Applies to:* new or touched code, every stack. =csharp.org= (CS-081) and =python.org= (PY-022,
+  PY-047) are its stack forms for the half that keeps the cause. CS-081 carries a carve-out of its
+  own; PY-022 and PY-047 take this rule's. Every other stack takes the rule unmodified.
+- *Rule:* An error the code throws, raises, returns, logs, or exits with — an exception, an error
+  result, a failure message — that does not say what was being attempted and why it failed: a bare
+  "Error" or "Something went wrong", "Invalid input" with no word on which input or what was wrong
+  with it, an exception thrown with no message where the cause is known. Name the operation, the
+  thing it was working on (the record by its identifier, the file by its path, the setting by its
+  name), and the cause. An error that wraps a caught one keeps the caught one as its cause, so its
+  type and stack survive into the log. Context never carries a credential or other secret — a
+  token, a password, a key, a connection string, or a request body that holds one (=python.org=
+  PY-029, =github-actions.org= GA-001, =pipeline.org= PL-001): name the setting, never its value.
+- *Not a finding:*
+  - A rethrow that passes the caught error on unchanged: =throw;= in C#, a bare =raise= in Python.
+  - A guard whose message the framework or the shell writes, naming the value that failed: an
+    argument guard (=ArgumentNullException.ThrowIfNull=; =csharp.org= CS-079, CS-102); a
+    cancellation check (=ThrowIfCancellationRequested=, =Task.FromCanceled=; =csharp.org= CS-090);
+    the required-value guard of =common.org= CM-009 and its Dockerfile form, =${VAR:?required}=,
+    which the shell reports with the variable's name (=dockerfile.org= DK-035, DK-047).
+  - A message an end user reads, which says what failed in the user's own words and leaves internal
+    names to the log and the error's cause (=python.org= PY-048).
+  - A cause the failing code cannot produce, left out of the message: naming one is =csharp.org=
+    CS-102's finding, and this rule never asks for it.
+  - An exception a test arranges a collaborator to throw, whose message is fixture data.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 7 "Error handling".
+
+** CM-021 — A collection returned as null where empty would mean none
+
+- *Severity:* Smell
+- *Applies to:* new or touched code in C#, Razor =@code=, TypeScript, and Python — the stacks whose
+  functions return collections. Configuration in every stack is outside it (Not a finding).
+- *Rule:* A function, method, or property that returns =null= (=None=, =undefined=) for a
+  collection — a list, array, set, map, or sequence — where an empty one would mean the same thing:
+  no rows found, nothing selected, nothing to show. Every caller then owes a null check, and the one
+  that forgets fails at run time on the routine case. Return an empty collection: =[]=,
+  =Array.Empty<T>()=, a new empty list. In Python, build the empty list in the function body; never
+  declare it as a parameter's default value, which =python.org= PY-018 forbids as a mutable
+  default. The remedy is for the "none" case only: a failure is raised, never returned as an empty
+  collection or as =null= (=csharp.org= CS-010, =python.org= PY-021).
+- *Not a finding:*
+  - A =null= that means "not known" rather than "none": a producer that cannot know the value leaves
+    it unset, or makes it nullable so callers can tell the two apart (=csharp.org= CS-103).
+  - A single value rather than a collection: a lookup that answers =null= for a missing row
+    (=common.org= CM-011's =one_or_none()=; =csharp.org= CS-098's =*OrDefaultAsync= before its
+    throw).
+  - A deserialized payload's member, whose value is whatever the wire carried; =csharp.org= CS-097
+    governs reading it.
+  - Configuration and inputs: a workflow or pipeline input's default (=github-actions.org= GA-029,
+    =pipeline.org= PL-022), a chart values default (=helm-chart.org= HC-041), a configuration or
+    environment read (=common.org= CM-009).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 7 "Error handling".
+
+** CM-022 — Outside data used before a check where it enters, or a check repeated inside
+
+- *Severity:* Smell; Suggestion for a check repeated inside the boundary
+- *Applies to:* new or touched code, every stack. Each stack's own boundary rules say how the check
+  is made there and keep their own severity — among them =csharp.org= CS-086, CS-092, and CS-097;
+  =python.org= PY-013, PY-025, and PY-026; =angular.org= NG-021; =blazor.org= BZ-027;
+  =github-actions.org= GA-009; and =common.org= CM-009 for configuration. Where one of them grades
+  the case, it is cited in place of this rule.
+- *Rule:* Data from outside the code's control — a request, a form, a file, a message, a
+  third-party response, a stored value, an environment or configuration value — used before it is
+  checked at the boundary where it enters the program. Check it there, once: parse it into a typed
+  value or validate it, and stop with an error that says what did not hold (=common.org= CM-020).
+  Inside the boundary, code trusts what the boundary proved. A second check of the same fact on a
+  value the boundary already validated reads as if the value could still be wrong, and sends the
+  next reader after a path that does not exist.
+- *Not a finding:*
+  - An argument guard on a member's own inputs, on any member, public or internal
+    (=ArgumentNullException.ThrowIfNull= and its kin): =csharp.org= CS-079, CS-102, and CS-015 keep
+    it, =common.org= CM-016 does not count it as a second thing, and the null-input tests that
+    =csharp.org= CS-072, =blazor.org= BZ-075, and =angular.org= NG-044 ask for exercise it.
+  - A check a stack rule requires inside the boundary, testing a fact the boundary could not prove:
+    the cancellation check of =csharp.org= CS-090; the re-read of the requesting parameter after
+    each await in =blazor.org= BZ-082.
+  - The same fact checked at two boundaries, each where data enters its own program: a form's
+    validators (=blazor.org= BZ-027) and the API that receives the form.
+- *Precedent:* none yet
+- *Source:* The Pragmatic Programmer, ch. 4 "Pragmatic paranoia", topic 23.
+
+** CM-023 — A resource the code acquires and does not release
+
+- *Severity:* Bug
+- *Applies to:* new or touched code, every stack. =csharp.org= (CS-006), =blazor.org= (BZ-003,
+  BZ-011, BZ-014), =angular.org= (NG-015), =github-actions.org= (GA-021), =pipeline.org= (PL-016),
+  and =helm-chart.org= (HC-035) are its stack forms; each keeps its own severity and its own
+  carve-outs. Every other stack takes the rule unmodified.
+- *Rule:* A resource the code acquires for a while — an open file, stream, or response; a
+  connection or session it opened; a subscription, event handler, or callback it registered; a
+  timer; a lock; a process, service, or container it started; a temporary credential or a
+  temporary cloud or cluster resource it created — that the same code does not release, or
+  releases only when nothing fails. The code that acquires a resource releases it: the same
+  function, or the component, type, job, or chart that holds it, in the place its stack provides —
+  a =using= or =with= block, a =finally=, a disposal method or destroy hook, a cleanup step that
+  runs after a failure too, a delete policy. A failure part-way through still releases it.
+- *Not a finding:*
+  - A resource whose lifetime a container or framework owns and ends: a service the
+    dependency-injection container resolves (=csharp.org= CS-035, CS-080; a =Depends= provider in
+    =python.org= PY-060), an =HttpClient= from =IHttpClientFactory= (=csharp.org= CS-007), a test
+    fixture its test framework tears down. A subscription the code adds to such a service's event
+    is the code's own, and it releases it (=blazor.org= BZ-011).
+  - A resource handed to the caller as the function's result — a function that opens and returns a
+    stream. The caller then holds it and releases it.
+  - Infrastructure the code declares to exist rather than acquires for a while: a resource
+    Terraform or a chart manages, meant to outlive the run, which =terraform.org= TF-010 protects
+    from destroy.
+  - A cache kept on purpose and owned by the tool that mounts it: a BuildKit cache mount
+    (=dockerfile.org= DK-007).
+  - A =CancellationTokenSource= a page does not have: whether a page owes one is the open question
+    under =blazor.org= BZ-082, and its absence is no finding. One the page creates is a resource
+    under this rule.
+- *Precedent:* none yet
+- *Source:* The Pragmatic Programmer, ch. 4 "Pragmatic paranoia", topic 26.
+
 * Reporting
 
 ** CM-005 — Pervasive drift is surfaced once at the top, not per file

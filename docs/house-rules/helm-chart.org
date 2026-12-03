@@ -421,10 +421,11 @@ there. Never review the out-of-tree chart those values feed; review only the val
 
 - *Severity:* Smell
 - *Applies to:* charts that run migrations as a Helm hook-Job
-- *Rule:* Migration Job missing =hook-delete-policy: before-hook-creation,hook-succeeded= — stale
-  completed Jobs accumulate.
+- *Rule:* =common.org= CM-023 (a resource the code acquires and does not release), for a migration
+  hook-Job: a Migration Job missing =hook-delete-policy: before-hook-creation,hook-succeeded= —
+  stale completed Jobs accumulate.
 - *Not a finding:* the policy itself — documented pattern. A chart that runs no migration hook-Job
-  — no subject (Calibration, HC-032).
+  — no subject (Calibration, HC-032). The carve-outs of CM-023 apply as well.
 - *Precedent:* none yet
 
 ** HC-036 — Migration Job fails fast: =backoffLimit: 0=, =restartPolicy: Never=

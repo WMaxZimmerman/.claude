@@ -216,9 +216,11 @@ Smell severity unless the entry states otherwise.
 
 - *Severity:* Smell
 - *Applies to:* all code
-- *Rule:* Cleanup steps (artifact upload of failure output, log copy, container shutdown) that
-  should run with =condition: always()= or =succeededOrFailed()= and don't.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-023 (a resource the code acquires and does not release), in a pipeline,
+  together with the output a failure leaves: cleanup steps (artifact upload of failure output, log
+  copy, container shutdown) that should run with =condition: always()= or =succeededOrFailed()=
+  and don't.
+- *Not a finding:* the carve-outs of CM-023.
 - *Precedent:* none yet
 
 ** PL-017 — Variables are set before use and visible in scope

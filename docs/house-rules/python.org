@@ -268,9 +268,10 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 
 - *Severity:* Smell
 - *Applies to:* new or touched code
-- *Rule:* Catching an exception only to re-raise it with the original lost — no =from=, no
-  structured log.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-020 (an error that does not say what was attempted and why it failed), in
+  Python, the half that keeps the cause: catching an exception only to re-raise it with the
+  original lost — no =from=, no structured log.
+- *Not a finding:* the carve-outs of CM-020.
 - *Precedent:* none yet
 
 ** PY-023 — A client-library exception caught and ignored
@@ -504,9 +505,11 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 
 - *Severity:* Smell
 - *Applies to:* new or touched code
-- *Rule:* An exception logged with ~error=str(exc)~ and / or without ~exc_info=True~. =repr(exc)=
-  keeps the exception class; ~exc_info=True~ attaches the frames.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-020 (an error that does not say what was attempted and why it failed), in
+  Python logging, the half that keeps the cause: an exception logged with ~error=str(exc)~ and / or
+  without ~exc_info=True~. =repr(exc)= keeps the exception class; ~exc_info=True~ attaches the
+  frames.
+- *Not a finding:* the carve-outs of CM-020.
 - *Precedent:* none yet
 
 ** PY-048 — Internal names, jargon, or a stiff tone in user-facing messages

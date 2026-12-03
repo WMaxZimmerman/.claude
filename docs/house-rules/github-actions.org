@@ -292,10 +292,13 @@ Confirm path-filter findings by globbing the filtered path against the repo befo
 
 - *Severity:* Smell
 - *Applies to:* all code
-- *Rule:* A step that collects failure evidence or releases something — uploading test results or
-  logs, stopping a service a step started, deleting a temporary credential or resource — without
-  =if: always()=, so a failure earlier in the job skips it.
-- *Not a finding:* an upload gated on =failure()= that exists only to capture failure output.
+- *Rule:* =common.org= CM-023 (a resource the code acquires and does not release), in a workflow,
+  together with the evidence a failure leaves: a step that collects failure evidence or releases
+  something — uploading test results or logs, stopping a service a step started, deleting a
+  temporary credential or resource — without =if: always()=, so a failure earlier in the job skips
+  it.
+- *Not a finding:* an upload gated on =failure()= that exists only to capture failure output. The
+  carve-outs of CM-023 apply as well.
 - *Precedent:* none yet
 
 ** GA-022 — No =continue-on-error= or =always()= on a gating or deploy step

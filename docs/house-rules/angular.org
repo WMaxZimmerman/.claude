@@ -220,9 +220,10 @@ unless the entry states otherwise.
 
 - *Severity:* Bug
 - *Applies to:* fresh code (a leak is a correctness issue anywhere)
-- *Rule:* Subscribed Observables without =takeUntilDestroyed()= (or equivalent) in fresh code
-  (leak). Prefer signals to avoid the problem entirely.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-023 (a resource the code acquires and does not release), in Angular:
+  subscribed Observables without =takeUntilDestroyed()= (or equivalent) in fresh code (leak).
+  Prefer signals to avoid the problem entirely.
+- *Not a finding:* the carve-outs of CM-023.
 - *Precedent:* none yet
 
 ** NG-016 — =async= pipe or =toSignal()= over manual =subscribe()=

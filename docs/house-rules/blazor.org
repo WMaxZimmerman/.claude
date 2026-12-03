@@ -93,10 +93,11 @@ their paired test projects for structure and coverage. Not a shared plain-.NET c
 
 - *Severity:* Bug
 - *Applies to:* all code
-- *Rule:* Component registering a JS callback or subscribing to a service event but missing
+- *Rule:* =common.org= CM-023 (a resource the code acquires and does not release), in a Blazor
+  component: a component registering a JS callback or subscribing to a service event but missing
   =@implements IAsyncDisposable= — leaks the subscription / =DotNetObjectReference= on every
   navigation.
-- *Not a finding:* none.
+- *Not a finding:* the carve-outs of CM-023.
 - *Precedent:* none yet
 
 ** BZ-004 — =[Parameter]= is =public= with ={ get; set; }=
@@ -179,10 +180,11 @@ their paired test projects for structure and coverage. Not a shared plain-.NET c
 
 - *Severity:* Bug
 - *Applies to:* all code
-- *Rule:* Component subscribing to =service.OnStateChanged= without unsubscribing in
+- *Rule:* =common.org= CM-023 (a resource the code acquires and does not release), in a Blazor
+  component: a component subscribing to =service.OnStateChanged= without unsubscribing in
   =DisposeAsync= — memory leak across navigations. Subscribe in =OnInitializedAsync=, unsubscribe
   in =DisposeAsync=.
-- *Not a finding:* none.
+- *Not a finding:* the carve-outs of CM-023.
 - *Precedent:* none yet
 
 ** BZ-012 — One owner per piece of state
@@ -211,9 +213,10 @@ their paired test projects for structure and coverage. Not a shared plain-.NET c
 
 - *Severity:* Bug
 - *Applies to:* all code
-- *Rule:* =DotNetObjectReference.Create(this)= without a matching =.Dispose()= in =DisposeAsync=
+- *Rule:* =common.org= CM-023 (a resource the code acquires and does not release), in a Blazor
+  component: =DotNetObjectReference.Create(this)= without a matching =.Dispose()= in =DisposeAsync=
   (leak).
-- *Not a finding:* none.
+- *Not a finding:* the carve-outs of CM-023.
 - *Precedent:* none yet
 
 ** BZ-015 — JS unregister in =DisposeAsync= is guarded
