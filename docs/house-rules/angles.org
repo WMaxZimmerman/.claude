@@ -420,3 +420,27 @@ heading, code by file and symbol.
 - *Motivated by:* a conversion of some 1,700 C# files from CRLF to LF, completed as a
   no-fast-forward merge so the rewrite commits kept their hashes and the blame-ignore list stayed
   valid.
+
+** A-29 — Does a new or widened rule grade what another rule prescribes?
+
+- *Ask:* When the change adds or widens a rule — a house rule, a common rule over the stack rules,
+  or an agent instruction that grades or forbids a shape — does it grade or forbid something another
+  rule requires, prescribes as its remedy, permits in a carve-out, or shows as good code in a
+  precedent or example? Code that obeys the other rule then draws a finding from the new one, and
+  neither text says so. A change that adds or widens no rule has nothing here. *Distinct from A-20:*
+  A-20 reads the statements a change touched against each other, and only in agent and skill files;
+  this reads the new rule against every rule it can reach, including the ones it never cites.
+- *Probe:* Three searches; each has found a conflict the others missed. First, grep every section
+  file in =~/.claude/docs/house-rules/= for the literal code shape or wording the new rule grades — a
+  call chain, a compound condition, an empty collection returned — and read the rule around each
+  hit, not only the rules the new text cites. Second, set each absolute word in the new text —
+  =never=, =always=, =every=, =only= — against the =Not a finding= carve-outs of every rule it cites.
+  Third, read the =Rule=, =Not a finding= and =Precedent= fields of the new rule's stack forms and of
+  the rules near the same subject. Name each conflict by both rules' ids. Where the other rule
+  requires or permits the shape, the stack rule wins and the new rule is narrowed to match; where it
+  only shows the shape in a precedent or example, put the conflict to the user.
+- *Motivated by:* three gates in a row held on new common rules. One graded a three-clause exception
+  filter that a stack rule's precedent shows as good code. One said a failure is raised, never
+  returned as an empty collection, against carve-outs in the two stack rules it cited. One graded
+  call chains that two stack rules prescribe as their remedy; those rules were not among the ones it
+  cited, so a sweep of the cited rules alone missed them.

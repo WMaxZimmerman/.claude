@@ -9,7 +9,7 @@ section "The house-rules registry".
 | File | Title | Entries |
 |-+-+-|
 | [[file:agents.org][agents.org]] | Agent and skill file house rules (AG) | 17 |
-| [[file:angles.org][angles.org]] | Attack angles (A) | 28 |
+| [[file:angles.org][angles.org]] | Attack angles (A) | 29 |
 | [[file:angular.org][angular.org]] | Angular house rules (NG) | 47 |
 | [[file:blazor.org][blazor.org]] | Blazor house rules (BZ) | 86 |
 | [[file:common.org][common.org]] | Common house rules (CM) | 29 |
@@ -20,7 +20,7 @@ section "The house-rules registry".
 | [[file:pipeline.org][pipeline.org]] | Azure Pipelines house rules (PL) | 58 |
 | [[file:python.org][python.org]] | Python house rules (PY) | 84 |
 | [[file:terraform.org][terraform.org]] | Terraform house rules (TF) | 32 |
-| Total | | 650 |
+| Total | | 651 |
 
 Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 
@@ -74,6 +74,7 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:angles.org::*A-26 — Will this sentence still name the change it points at, a month after it merges?][A-26]] — Will this sentence still name the change it points at, a month after it merges?
 - [[file:angles.org::*A-27 — Does the setup this procedure mandates disable the action it requires?][A-27]] — Does the setup this procedure mandates disable the action it requires?
 - [[file:angles.org::*A-28 — A whole-tree mechanical rewrite stays mechanical, mergeable and blameable][A-28]] — A whole-tree mechanical rewrite stays mechanical, mergeable and blameable
+- [[file:angles.org::*A-29 — Does a new or widened rule grade what another rule prescribes?][A-29]] — Does a new or widened rule grade what another rule prescribes?
 
 * Angular house rules (NG)
 
