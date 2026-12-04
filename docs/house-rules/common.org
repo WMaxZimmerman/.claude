@@ -410,14 +410,13 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Severity:* Smell
 - *Applies to:* new or touched test code, every stack. No stack rule is its stack form. Stack rules
   grade cases of it at their own severity and are cited in place of this rule where they grade the
-  case: =python.org= PY-068 (a live host or real binary without a mock or marker), PY-069 (an
-  assertion on =print= output), and PY-070 (a test skipped or weakened); =blazor.org= BZ-070
-  (=Thread.Sleep= in a component test) and BZ-075 (a skipped test); =angular.org= NG-044 (an
-  arbitrary =setTimeout=, a skipped test); =csharp.org= CS-072 (a skipped test), CS-074 (a
-  hand-picked id a generated one can collide with), CS-083 (culture set by hand), CS-084 (a fake an
-  integration host shares, not reset per test), and CS-101 (two facts seeding one identifying
-  value). =common.org= CM-008 grades an assertion the fixture already satisfies, and
-  =common.org= CM-037 global state a test cannot replace.
+  case: =python.org= PY-068 (a live host or real binary without a mock or marker) and PY-070 (a
+  test skipped or weakened); =blazor.org= BZ-070 (=Thread.Sleep= in a component test) and BZ-075
+  (a skipped test); =angular.org= NG-044 (an arbitrary =setTimeout=, a skipped test); =csharp.org=
+  CS-072 (a skipped test), CS-074 (a hand-picked id a generated one can collide with), CS-083
+  (culture set by hand), CS-084 (a fake an integration host shares, not reset per test), and
+  CS-101 (two facts seeding one identifying value). =common.org= CM-008 grades an assertion the
+  fixture already satisfies, and =common.org= CM-037 global state a test cannot replace.
 - *Rule:* A test that lacks one of four qualities a test owes every run:
   - *Fast.* A unit test that waits — a sleep, a fixed delay, a real timer — or that reaches a real
     network host or an outside binary. Drive time through a fake clock, wait for convergence
@@ -436,8 +435,8 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     time is fixed, or deleted on the user's per-test decision; it is not skipped (=csharp.org=
     CS-072, =python.org= PY-070, =angular.org= NG-044).
   - *Self-checking.* A test whose pass or fail is not decided by its own assertions: one with no
-    assertion, one that prints or logs a result for a person to read (=python.org= PY-069), or one
-    whose assertion cannot fail (=common.org= CM-008).
+    assertion, one that prints or logs a result for a person to read, or one whose assertion cannot
+    fail (=common.org= CM-008).
   The fifth quality, a test written just before the code it tests, is the test-first cycle
   (=~/.claude/docs/mz-suite.org=, section "Tests drive the design") and the coverage rules
   (=common.org= CM-007, =angular.org= NG-030); this rule does not grade it.
@@ -453,6 +452,12 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   - A test that draws a fresh seed on each run and reports it when it fails (=common.org= CM-048):
     any run is repeatable by passing its seed back in, and a failure on new inputs is a bug found,
     not a flaky test.
+  - Random values the project's test helpers supply, which a stack rule asks for or permits in
+    place of hand-rolled ones and which carry no seed: a random id, a random enum member, a
+    generated fake model from the test base class's helpers or an integration project's own
+    fixture helpers (=csharp.org= CS-064, CS-074). Where such a value decides the result under test
+    and the helper takes no seed, the missing seed is a gap in the helper, as =common.org= CM-048
+    says, and not this rule's finding.
   - A =skipif= with a real environment reason (=python.org= PY-070).
   - Output a test writes for the person debugging it, beside assertions that decide its result,
     such as the seed =common.org= CM-048 asks a failing run to report.
@@ -493,7 +498,7 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 17 "Smells and heuristics".
 
-** CM-048 — A computation tested only on hand-picked inputs, or on generated inputs with no recorded seed or an expected result copied from the code
+** CM-048 — A computation tested only on hand-picked inputs, or on generated inputs with no seed reported on failure or an expected result copied from the code
 
 - *Severity:* Smell for a test that generates its inputs and does not report, when it fails, the
   seed it drew, or that works out its expected result by the code's own steps; Suggestion for a
