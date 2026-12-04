@@ -12,7 +12,7 @@ section "The house-rules registry".
 | [[file:angles.org][angles.org]] | Attack angles (A) | 29 |
 | [[file:angular.org][angular.org]] | Angular house rules (NG) | 47 |
 | [[file:blazor.org][blazor.org]] | Blazor house rules (BZ) | 86 |
-| [[file:common.org][common.org]] | Common house rules (CM) | 42 |
+| [[file:common.org][common.org]] | Common house rules (CM) | 44 |
 | [[file:csharp.org][csharp.org]] | C# / .NET house rules (CS) | 109 |
 | [[file:dockerfile.org][dockerfile.org]] | Dockerfile house rules (DK) | 56 |
 | [[file:github-actions.org][github-actions.org]] | GitHub Actions house rules (GA) | 44 |
@@ -20,7 +20,7 @@ section "The house-rules registry".
 | [[file:pipeline.org][pipeline.org]] | Azure Pipelines house rules (PL) | 58 |
 | [[file:python.org][python.org]] | Python house rules (PY) | 84 |
 | [[file:terraform.org][terraform.org]] | Terraform house rules (TF) | 32 |
-| Total | | 664 |
+| Total | | 666 |
 
 Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 
@@ -227,6 +227,8 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:common.org::*CM-007 — A load-bearing path the change depends on carries a test before the commit][CM-007]] — A load-bearing path the change depends on carries a test before the commit
 - [[file:common.org::*CM-008 — No assertion the fixture already satisfies without the behaviour under test][CM-008]] — No assertion the fixture already satisfies without the behaviour under test
 - [[file:common.org::*CM-009 — A config or environment value read with a fallback default][CM-009]] — A config or environment value read with a fallback default
+- [[file:common.org::*CM-043 — A value that differs between environments or deployments, written into the code][CM-043]] — A value that differs between environments or deployments, written into the code
+- [[file:common.org::*CM-044 — Home-made crypto, outside text run as code, a certificate check off, or a secret exposed][CM-044]] — Home-made crypto, outside text run as code, a certificate check off, or a secret exposed
 - [[file:common.org::*CM-010 — A local copy of something the shared layer already provides][CM-010]] — A local copy of something the shared layer already provides
 - [[file:common.org::*CM-011 — =.first()= on a lookup that can only match one row][CM-011]] — =.first()= on a lookup that can only match one row
 - [[file:common.org::*CM-012 — A name that does not reveal what the thing is for][CM-012]] — A name that does not reveal what the thing is for

@@ -102,7 +102,9 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   be =const= — a =TimeSpan=, a =Uri=, a =DateTime= — becomes a named method-local variable under the
   same default and the same widening rules: =static readonly= or wider only when a second consumer
   already exists. The method-local default applies to production code; test classes follow the
-  carve-out below.
+  carve-out below. A literal whose value differs between environments or deployments is
+  =common.org= CM-043's subject, not this rule's: it goes to configuration at its first use,
+  however many consumers it has.
 - *Not a finding:*
   - Trivial literals — loop bounds, =0= / =1= / =-1=, CSS pixel values.
   - Constant declarations at the top of an Aspire AppHost =Program.cs= for service names, ports,
@@ -381,6 +383,132 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Precedent:* a deploy step that reads a required variable with =${DEPLOY_BRANCH:?DEPLOY_BRANCH is
   required}= rather than defaulting it.
 - *Source:* The Pragmatic Programmer, ch. 4 "Pragmatic paranoia", topic 24.
+
+** CM-043 — A value that differs between environments or deployments, written into the code
+
+- *Severity:* Smell
+- *Applies to:* new or touched production code in C#, Razor, TypeScript, and Python, markup and
+  templates included — the stacks whose code runs the program and reads its settings. Test code is
+  outside it: a fake server's address or a fixture's key is test data. Dockerfiles, charts,
+  Terraform, and pipelines are where a deployment's values are set, and are outside it; their own
+  rules say where such a value goes, among them =terraform.org= TF-016 (sizes, SKUs, and regions
+  passed in as variables), =helm-chart.org= HC-054 (environment names from values), and
+  =github-actions.org= GA-027 and =pipeline.org= PL-020 (reusable workflows and templates take
+  inputs). No stack rule is its stack form. =python.org= PY-030 (base URLs, tenant or space keys,
+  and auth values in a function body) and =csharp.org= CS-075 (a hard-coded =localhost= address in
+  an AppHost) grade cases of it at their own severity and are cited in place of this rule where
+  they grade the case. =common.org= CM-004 grades a literal that is the same everywhere; this rule
+  grades one that is not.
+- *Rule:* A value that differs from one environment or deployment to the next — a base URL, host,
+  or endpoint; the server or database a connection points at; a tenant, space, or account key; a
+  size or limit set per deployment, such as a pool size or a batch size — written as a literal in
+  the code, so that moving the program to another environment means changing and rebuilding the
+  code. Read it from the configuration the program already uses, in the form the stack's rules
+  give it, such as committed =appsettings.{Environment}.json= in a Blazor WebAssembly app
+  (=blazor.org= BZ-046). A required setting fails loudly when it is missing rather than falling
+  back to a default (=common.org= CM-009), is checked where it enters (=common.org= CM-022), and
+  in Python is not read at import time (=python.org= PY-019). A value that is the same in every
+  environment and deployment is not this rule's subject: it stays in the code under =common.org=
+  CM-004's rules, however likely it seems to change, except where =python.org= PY-030 asks a
+  Python base URL, tenant or space key, or auth value to come from configuration. This rule does
+  not ask for a business rule, threshold, or limit to move to configuration because it might
+  change one day; that is the speculative widening CM-004 forbids.
+- *Not a finding:*
+  - A configuration file itself, which is where the value belongs: a committed
+    =appsettings.{Environment}.json= (=blazor.org= BZ-046), an Angular environment file, a settings
+    file the program reads at startup.
+  - An Aspire AppHost, which wires local development and is not a deployment (=csharp.org=
+    Calibration): its constants for service names, ports, image tags, realms, and audiences
+    (=common.org= CM-004, =csharp.org= CS-075), its =WithEnvironment= chains, and the defaults of
+    its parameters (=csharp.org= CS-038). A composed address hard-coded there is =csharp.org=
+    CS-075's finding.
+  - A credential or other secret written into the code, which is =common.org= CM-044's subject,
+    graded there as a Bug and not raised a second time under this rule.
+  - Pre-existing literals the change did not write — drift, surfaced once per CM-005.
+- *Precedent:* none yet
+- *Source:* The Pragmatic Programmer, ch. 5 "Bend or break", topic 32. The suite takes less than
+  the book: the book also moves business rules that may change into configuration, and this rule
+  keeps them in code (=common.org= CM-004).
+
+* Security
+
+** CM-044 — Home-made crypto, outside text run as code, a certificate check off, or a secret exposed
+
+- *Severity:* Bug
+- *Applies to:* new or touched code, every stack. No stack rule is its stack form. The stack rules
+  on security grade their own cases, keep their own severity and carve-outs, and are cited in place
+  of this rule where they grade the case; among them:
+  - keeping secrets out of code, images, values, and logs: =dockerfile.org= DK-001, DK-002, and
+    DK-004; =helm-chart.org= HC-001 to HC-005; =terraform.org= TF-001 to TF-003;
+    =github-actions.org= GA-001 to GA-005; =pipeline.org= PL-001 to PL-003; =csharp.org= CS-038;
+    =python.org= PY-029 and PY-030;
+  - untrusted input: =github-actions.org= GA-008 and GA-009; =python.org= PY-032;
+  - authentication and identity: =csharp.org= CS-033, CS-034, and CS-077; =blazor.org= BZ-044 and
+    BZ-045; =github-actions.org= GA-006; =helm-chart.org= HC-006 to HC-008;
+  - least privilege: =github-actions.org= GA-007; =pipeline.org= PL-004; =terraform.org= TF-004 and
+    TF-005; =dockerfile.org= DK-014, DK-015, and DK-041; =helm-chart.org= HC-014 to HC-017 and
+    HC-049;
+  - network exposure: =terraform.org= TF-006 to TF-009;
+  - pinned versions: =github-actions.org= GA-010; =dockerfile.org= DK-012, DK-013, and DK-050;
+    =helm-chart.org= HC-009 and HC-010; =terraform.org= TF-025; =csharp.org= CS-040 and CS-044.
+  This rule grades the four shapes in its Rule and adds nothing to what those rules grade.
+- *Rule:* Four security faults that no stack rule covers in every stack, each of which opens a
+  hole however well the rest of the code is written:
+  - *Home-made cryptography.* An encryption, hashing, signing, or token scheme the code writes for
+    itself, or a primitive unfit for the job: a fast or unsalted hash such as MD5, SHA-1, or plain
+    SHA-256 used to store a password; MD5 or SHA-1 used for a signature; a random generator not
+    meant for security (=System.Random=, =Math.random()=, Python's =random=) used for a token, key,
+    password, reset code, or session id. Use the platform's vetted library: its password-hashing
+    function, its cryptographic random source (=RandomNumberGenerator=, =crypto.getRandomValues()=,
+    Python's =secrets=), its standard ciphers and token formats.
+  - *Outside text run as code.* Data from outside the code's control (=common.org= CM-022) spliced
+    into the text of a SQL query, a shell command, or code the program evaluates — an interpolated
+    string passed to =FromSqlRaw= or to a Python =execute=, Python's =eval= or =exec=,
+    JavaScript's =eval= or =new Function= — or rendered as markup with the framework's encoding
+    switched off: Blazor's =MarkupString=, Angular's =bypassSecurityTrust...= calls. Pass it as
+    data instead: a parameterised query (=FromSqlInterpolated=, bound parameters), an argument
+    list, the framework's own encoding. =python.org= PY-032 (~shell=True~ with interpolated input)
+    and =github-actions.org= GA-009 (event text in a script) grade their cases.
+  - *A certificate check turned off.* A client that accepts any TLS certificate or host name:
+    ~verify=False~ in Python, a =ServerCertificateCustomValidationCallback= that returns =true=,
+    ~NODE_TLS_REJECT_UNAUTHORIZED=0~, =curl -k= or =--insecure= in a script. Leave the check on;
+    trust a private certificate authority by adding it to the trust store the client reads.
+  - *A secret left in the open in application code.* A credential — a password, token, key, client
+    secret, or a connection string that holds one — written as a literal in C#, Razor, or
+    TypeScript source, or written to a log there, whole or inside a request body. Read it at run
+    time from the secret store or configuration the program uses (=common.org= CM-009), and log
+    the setting's name, not its value (=common.org= CM-020, CM-029). In Python, =python.org= PY-029
+    and PY-030 grade it; in the remaining stacks, the secrets rules listed under Applies to.
+- *Not a finding:*
+  - A hash or random value with no security job: a checksum, a cache key, an ETag, a content or
+    commit digest; random test data from the project's helpers (=csharp.org= CS-064, CS-074), a
+    shuffle, a retry's jitter.
+  - SQL, a command, or markup built only from text the code itself fixes: a constant, an
+    identifier the code picks from a fixed set, hand-written migration SQL (=csharp.org= CS-058,
+    =python.org= PY-083). A shell's =exec=, which replaces the shell with a program and evaluates
+    no text, as in =dockerfile.org= DK-035's precedent. A value passed to a script through a quoted
+    environment variable, the remedy =github-actions.org= GA-003 and GA-009 prescribe.
+  - Test code: a fake credential that opens nothing real, and a test client that trusts the
+    certificate of a server the test itself starts.
+  - An Aspire AppHost parameter's local-development default marked =secret: true=, which
+    =csharp.org= CS-038 governs.
+  - A non-secret identifier written as a literal or held in plain configuration: a client id,
+    tenant id, subscription id, or account id used to log in (=github-actions.org= GA-004), a
+    username or realm name (=csharp.org= CS-038), the public configuration a WebAssembly app
+    commits (=blazor.org= BZ-046). Where a stack rule marks such a value sensitive, as
+    =terraform.org= TF-002 does a tenant id, that rule stands.
+  - A container-hardening setting =helm-chart.org= HC-015 leaves out of house policy —
+    =allowPrivilegeEscalation: false=, =capabilities.drop: ["ALL"]=,
+    =readOnlyRootFilesystem: true=. HC-015 says whether its absence is raised; this rule does not
+    ask for it.
+  - What a stack rule permits within its own subject, which stays permitted: a write scope the
+    job's steps use (=github-actions.org= GA-007), the "Allow Azure services" firewall rule
+    (=terraform.org= TF-008), a root or privileged setting behind its gate (=helm-chart.org=
+    HC-016, HC-017), a pinned =curl ... | sh= install (=dockerfile.org= DK-050), a =USER root= a
+    tool image drops before it ends (=dockerfile.org= Calibration).
+  - Pre-existing code the change did not write — drift, surfaced once per CM-005.
+- *Precedent:* none yet
+- *Source:* The Pragmatic Programmer, ch. 7 "While you are coding", topic 43.
 
 * Reuse and queries
 
