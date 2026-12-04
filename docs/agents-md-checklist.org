@@ -370,6 +370,8 @@ Read by: mz-terraform-writer, mz-terraform-reviewer.
 - The resource naming and tagging conventions.
 - The Terraform linter or scanner the repo runs beyond =terraform validate= (=tflint=, =checkov=,
   or another), with the form it runs in.
+- What runs =terraform fmt= — the build, a CI workflow, or a commit hook — and whether a failed
+  check fails that run. Read by: mz-terraform-reviewer.
 - Which resources carry destroy protection, and that the declarative move and remove blocks are
   the house refactor mechanisms.
 - The boundary between what Terraform owns and what the charts own.
