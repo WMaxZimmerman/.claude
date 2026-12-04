@@ -430,11 +430,11 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     per test (=csharp.org= CS-084) or kept apart by distinct values (=csharp.org= CS-101).
   - *Repeatable.* A test whose result changes from one run, or one machine, to the next with
     nothing in the code changed: it reads the real clock or time zone, the machine's culture
-    (=csharp.org= CS-078, CS-083), the network, or a random value it does not record. Pin each: a
-    fake clock, a fixed or scoped culture, a mock, a recorded seed for generated inputs
-    (=common.org= CM-048). A test that fails some of the time is fixed, or deleted on the user's
-    per-test decision; it is not skipped (=csharp.org= CS-072, =python.org= PY-070, =angular.org=
-    NG-044).
+    (=csharp.org= CS-078, CS-083), the network, or a random value it does not report. Pin each: a
+    fake clock, a fixed or scoped culture, a mock; for generated inputs, a seed the failing run
+    reports and a replay can pass back in (=common.org= CM-048). A test that fails some of the
+    time is fixed, or deleted on the user's per-test decision; it is not skipped (=csharp.org=
+    CS-072, =python.org= PY-070, =angular.org= NG-044).
   - *Self-checking.* A test whose pass or fail is not decided by its own assertions: one with no
     assertion, one that prints or logs a result for a person to read (=python.org= PY-069), or one
     whose assertion cannot fail (=common.org= CM-008).
@@ -450,8 +450,9 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     fixture, a pytest fixture with a wider scope (=common.org= CM-037), an integration host whose
     fakes are reset per test (=csharp.org= CS-084), and each fact's fresh test-class instance
     (=csharp.org= CS-095).
-  - A test that generates its inputs and records its seed (=common.org= CM-048): it is repeatable
-    through the seed.
+  - A test that draws a fresh seed on each run and reports it when it fails (=common.org= CM-048):
+    any run is repeatable by passing its seed back in, and a failure on new inputs is a bug found,
+    not a flaky test.
   - A =skipif= with a real environment reason (=python.org= PY-070).
   - Output a test writes for the person debugging it, beside assertions that decide its result,
     such as the seed =common.org= CM-048 asks a failing run to report.
@@ -494,9 +495,10 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 
 ** CM-048 — A computation tested only on hand-picked inputs, or on generated inputs with no recorded seed or an expected result copied from the code
 
-- *Severity:* Smell for a test that generates its inputs and records no seed, or works out its
-  expected result by the code's own steps; Suggestion for a computation tested only on hand-picked
-  inputs
+- *Severity:* Smell for a test that generates its inputs and does not report, when it fails, the
+  seed it drew, or that works out its expected result by the code's own steps; Suggestion for a
+  computation tested only on hand-picked inputs, inputs generated from a seed fixed in the test
+  included
 - *Applies to:* new or touched test code in C#, Razor =@code=, TypeScript, and Python that tests a
   computation — a function or method whose result is worked out from its inputs: arithmetic, a
   total or other aggregate, a mapping, a conversion, a parse or a format, a sort, a filter. No
@@ -504,25 +506,32 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   and CS-074 (hand-picked ids kept clear of the random-id range) stand beside it and are cited in
   place of this rule where they grade the case.
 - *Rule:* A test of a computation whose inputs are all hand-picked, where the computation holds
-  over a range of inputs; or a test that generates its inputs and either records no seed or works
-  out its expected result by the same steps the code takes. Hand-picked inputs show the code right
-  for the values the author thought of; generated inputs, run on every build, try the ones nobody
-  did, and over enough runs find the edge cases. Generate the inputs the computation works on — the
-  line amounts a total adds up, the dates a schedule spaces out, the list a sort orders — and
-  derive the expected result from those inputs by a simpler route than the code takes: the sum of
-  the generated amounts, the generated list put through the language's own sort, a round trip back
-  to the input. A copy of the code's logic in the test agrees with the code when both are wrong.
-  Inputs meant to produce different outputs are generated distinct (=common.org= CM-008). Seed the
-  generator, create it in the test or its fixture rather than share one across tests (=common.org=
-  CM-037, CM-046), and have a failing run report its seed, in the assertion message or the test's
-  output, so the run can be replayed with it. A failure on a generated input is a bug found, not a
-  flaky test: replay it with the seed, then pin that input as a fixed-value test of its own, which
-  stays once the bug is fixed. Build generated values in the stack's test-data shapes: the test
-  base class's helpers in C# (=csharp.org= CS-064) — where a helper takes no seed, the missing seed
-  is surfaced as a gap in the helper, as CS-064 asks, not worked around with a hand-rolled
-  generator; a factory fixture in Python (=python.org= PY-071); the shared testing library's
-  builders in Angular (=angular.org= NG-033). Use the language's seeded generator or those helpers;
-  a property-based testing library is a new test dependency, asked about and not added
+  over a range of inputs; or a test that generates its inputs and either does not report, when it
+  fails, the seed it drew, or works out its expected result by the same steps the code takes.
+  Hand-picked inputs show the code right for the values the author thought of; inputs generated
+  afresh on every run try the ones nobody did, and over enough runs find the edge cases. Generate
+  the inputs the computation works on — the line amounts a total adds up, the dates a schedule
+  spaces out, the list a sort orders — and derive the expected result from those inputs by a
+  simpler route than the code takes: the sum of the generated amounts, the generated list put
+  through the language's own sort, a round trip back to the input. A copy of the code's logic in
+  the test agrees with the code when both are wrong. Inputs meant to produce different outputs are
+  generated distinct (=common.org= CM-008). Seed the generator with a fresh seed on each run,
+  create it in the test or its fixture rather than share one across tests (=common.org= CM-037,
+  CM-046), and have a failing run report that seed, in the assertion message or the test's
+  output. A run is replayed by passing its seed back in: the test or its fixture reads a seed
+  given from outside the test — an environment variable, or a setting the test runner passes —
+  when the test runs, not when its module loads (=python.org= PY-019), and uses it in place of a
+  fresh one. That seed is optional by design: with none given, the test draws a fresh one, and the
+  read is not a required setting falling back to a default. A seed fixed in the test runs the same
+  inputs on every run and tries nothing new, so its inputs count as hand-picked under this rule. A
+  failure on a generated input is a bug found, not a flaky test: replay it with the seed, then pin
+  that input — the values, not the seed — as a fixed-value test of its own, which stays once the
+  bug is fixed. Build generated values in the stack's test-data shapes: the test base class's
+  helpers in C# (=csharp.org= CS-064) — where a helper takes no seed, the missing seed is surfaced
+  as a gap in the helper, as CS-064 asks, not worked around with a hand-rolled generator; a
+  factory fixture in Python (=python.org= PY-071); the shared testing library's builders in
+  Angular (=angular.org= NG-033). Use the language's seeded generator or those helpers; a
+  property-based testing library is a new test dependency, asked about and not added
   (=csharp.org= CS-060, =blazor.org= BZ-065, =angular.org= NG-039, =python.org= PY-073). A
   generated-input test goes beside the example and boundary tests, not in place of them; this rule
   does not ask for a parameterised test, and whether a stack permits one is that stack's rule
@@ -572,6 +581,9 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     file's Calibration section.
   - A =??= or =||= that is not a config or environment read, such as a test helper's override
     argument.
+  - A test's optional replay seed (=common.org= CM-048), whether or not test code counts as
+    application code here: that rule makes the seed optional, and with none given the test draws a
+    fresh one, which is not a default standing in for a missing setting.
 - *Precedent:* a deploy step that reads a required variable with =${DEPLOY_BRANCH:?DEPLOY_BRANCH is
   required}= rather than defaulting it.
 - *Source:* The Pragmatic Programmer, ch. 4 "Pragmatic paranoia", topic 24.
