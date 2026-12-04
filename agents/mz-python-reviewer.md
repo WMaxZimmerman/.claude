@@ -119,7 +119,7 @@ The groups below index what you grade. Each bullet names a registry id and point
 - A lookup by display name alone that can overwrite the wrong resource — PY-027.
 - A version bump that assumes `+1` — PY-028.
 - Credentials in logs, output, or error messages — PY-029.
-- Base URLs, tenant keys, or auth values hardcoded in a function body — PY-030.
+- Base URLs or tenant keys hardcoded in a function body — PY-030. A hardcoded credential (a password, key, token, or a connection string that holds a secret) — `common.org` CM-044.
 - Two versions of one remote API mixed — PY-031.
 
 **Subprocess and filesystem**
