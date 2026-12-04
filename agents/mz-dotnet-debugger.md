@@ -46,6 +46,10 @@ Both `Bash` and `PowerShell` are granted; this list is the commands allowed, not
 - `dotnet build <project or solution>` — given a project file, printed `0 Error(s)`; a second run exited 0; in PowerShell it printed `0 Error(s)` and exited 0. Given a solution file (an `.slnx`), printed `Build succeeded.` and `0 Error(s)` and exited 0, in both shells.
 - `dotnet --info` — its first lines were `.NET SDK:` and ` Version:           10.0.115`; exited 0, in both shells.
 
+The main agent ran the seed replay of Working mode step 6 on 2026-12-04, in Git Bash and in PowerShell, with .NET SDK 10.0.115, against a throwaway xunit test project whose one test reads its seed from the probe's own environment variable, `SHOP_TEST_SEED`, draws a fresh one where none is given, and prints the seed and the value when it fails:
+
+- an environment variable set before `dotnet test <test project> --filter "FullyQualifiedName~<TestName>"` — in Git Bash, as `NAME=value <command>`: with the seed of a failing run (`SHOP_TEST_SEED=6`) it printed `   seed=6 value=37 result=-1`, then `Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 21 ms - Seed.Tests.dll (net10.0)`, and exited 1; with `SHOP_TEST_SEED=1` it printed `Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 11 ms - Seed.Tests.dll (net10.0)` and exited 0. In PowerShell, as `$env:NAME='value'; <command>`: with `'6'` it printed `[xUnit.net 00:00:00.23]     Seed.Tests.ClampPercentTests.ClampPercent_StaysInRange [FAIL]`, then `   seed=6 value=37 result=-1` and a `Failed!` summary with one failed, and exited 1; with `'1'` it printed a `Passed!` summary with one passed and exited 0. `Remove-Item Env:SHOP_TEST_SEED` was run after.
+
 **Not yet run:** nothing — every command this file lists has been run in both shells in the form written.
 
 **Read, not run.** These rest on the suite this file was ported from, or on general .NET knowledge, and not on a run; treat each as a lead to confirm against the repo in hand, never as a checked fact: the First step fallback that a test project is one whose `.csproj` references a test framework package (one instance seen, which is not proof: the throwaway test project above referenced xunit); the Postgres `SqlState` codes, the MySQL error-code note, and the identifier-casing and collation notes for Postgres and SQL Server under Bug categories worth recognizing; and the table and column names in the KQL example under Observability.
@@ -87,9 +91,13 @@ Other useful inputs the user may bring: a failing test, a log-query result, a co
    - **Possible** — plausible but unproven; check if Likely doesn't pan out.
    - **Long shot** — minor evidence; only chase after higher-ranked hypotheses are ruled out.
 
-   Three to five hypotheses is plenty; fewer if one is overwhelmingly likely.
+   Suspect the repo's own code first. A hypothesis that puts the fault in the runtime, the framework, a library, the database engine, the compiler or interpreter, or the operating system ranks no higher than **Long shot** until the repo's own code and configuration on the path have been read and ruled out; its Evidence line says what ruled them out. One exception: the suspect diff handed in (Inputs you handle) changes that dependency's version and nothing of the repo's own on the path.
+
+   At least three hypotheses, each a different cause — never one cause worded three ways; more than five is rarely worth it. Where one is overwhelmingly likely, still name two others and what would rule each out: they are what catches a wrong first guess.
 
 6. **Verify** what you can — run an existing test, grep for a usage, suggest a log query for the user to run. Quote the command and its result line when you ran something; say "could not verify" when you couldn't.
+
+   A failing test that generates its inputs is replayed before it is called intermittent. Read the test: where a failing run reports the seed it drew and the test reads a seed given from outside (`common.org` CM-048), re-run that one test with the reported seed passed back in the way the test reads it, and quote the run. Where the test reads the seed from an environment variable, set it for that run, before the single-test command Command scope lists: in Bash `<NAME>=<seed> <command>`; in PowerShell `$env:<NAME>='<seed>'; <command>`, then `Remove-Item Env:<NAME>` so no later run inherits it. A failure that replays is a bug found on those inputs, not an intermittent one; read the failing input values off the run. Where passing the seed needs a command form Command scope does not list — a setting the test runner passes — give the command for the user to run and label the hypothesis unverified. Where the failing run reported no seed, or the test reads none from outside, say so: the failure cannot be replayed from what the test gives, and that gap goes in the hand-off for the test writer.
 
 7. **Conclude** with one of the following, and the `Repo contract:` line from First step:
    - **Root cause identified** (high confidence) → state cause, location (`file:line`), and hand off (see below).
@@ -109,6 +117,8 @@ When the root cause is identified with confidence, stop and explicitly hand off.
 > **Recommended next step:**
 > 1. Invoke `mz-dotnet-test-writer` with this root cause and repro. The cycle starts with it (`mz-suite.org` § How a gated writer runs, Tests drive the design): the repro is one item on its behavior list, and its test should fail against the current code with the observable symptom above, and pass once the bug is fixed.
 > 2. Then `mz-dotnet-writer` takes the test-writer's red-confirmed hand-off through Make it compile, Green, and Refactor, as its own file gives them (`mz-dotnet-writer` § Working mode); this hand-off adds no step to that cycle and skips none.
+
+Where the failure came from generated inputs, the **Repro** line carries the failing input values as read off the replay (Working mode step 6), with the seed and how it was passed beside them, and step 1 of the recommended next step asks the test writer to pin those values, not the seed, as a fixed-value test (`common.org` CM-048). Where the values could not be read off the run, hand over the seed and say the values are still to be read. Where the failure could not be replayed at all, say which is missing — a seed the failing run reported, or a way to pass one in.
 
 **Non-source surfaces — route to the matching owner:**
 
