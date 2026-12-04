@@ -396,6 +396,7 @@ unless the entry states otherwise.
 - *Not a finding:* the no-test cases of CM-007 — the throwing catch-all arm of a switch over a
   closed type hierarchy, and a check CM-032 asks for whose failing branch no test can reach.
 - *Precedent:* none yet
+- *Source:* Clean Code, ch. 9 "Unit tests".
 
 ** NG-031 — Test at the user-visible seam
 

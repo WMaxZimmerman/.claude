@@ -42,6 +42,12 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   and CS-062; =python.org= PY-004, PY-064, and PY-075; =angular.org= NG-038 and NG-041;
   =terraform.org= TF-027 and TF-028; =helm-chart.org= HC-059; =pipeline.org= PL-029, PL-031, and
   PL-052; =github-actions.org= GA-031 and GA-038.
+- *Test code is code.* Every rule in this file reaches test code unless its Applies to limits it
+  to production code, as CM-027, CM-032, CM-034, and CM-043 do (Clean Code, ch. 9 "Unit tests").
+  Reaching test code is not grading it the same way: a rule's Rule or Not a finding may treat test
+  code differently, as CM-004 does for a test class's fixture constants and CM-033, CM-044, and
+  CM-029 do for the test code they name. A stack file says the same for its own rules, as
+  =csharp.org= does for CS-014, which reaches production code only.
 
 * Comments and dead code
 
@@ -359,6 +365,192 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   fixtures that never carried those digits; with the guard deleted the page rendered the label with
   nothing after it and both still passed. The remedy asserted the absence of the label itself, which
   the page emits only inside the guarded branch, and the mutation proof confirmed it now fails.
+
+* Tests
+
+** CM-045 — A test that checks more than one idea
+
+- *Severity:* Smell
+- *Applies to:* new or touched test code, every stack. =angular.org= (NG-032) is its Angular form;
+  it keeps its own Applies to and takes this rule's carve-outs. Every other stack takes the rule
+  unmodified. Stack rules grade cases of it, or the same question from the other side, at their
+  own severity and are cited in place of this rule where they grade the case: =csharp.org= CS-063,
+  =blazor.org= BZ-073, =angular.org= NG-043, and =python.org= PY-072 (a parameterised test whose
+  cases diverge in arrange or assert); =csharp.org= CS-088 (separate facts that differ in nothing
+  an assertion reads) and CS-096 (an assertion inside one fact that cannot fail apart from
+  another).
+- *Rule:* A test that checks more than one idea: two or more behaviours that can fail for unrelated
+  reasons, run through in one test — one act and its outcome, then a second act with an outcome of
+  its own, or assertions on effects that do not follow from the one act. When it fails, its name
+  cannot say which behaviour broke, and the first failing assertion hides whether the rest still
+  hold. A test checks one idea: one act, and the outcome that act is meant to produce. Split a test
+  that checks two ideas into two tests, each named for its own.
+- *Not a finding:*
+  - Several assertions on the related effects of one act, which the stack's naming rules let one
+    test name together (=csharp.org= CS-062, =angular.org= NG-042), and the conditions of one
+    =ShouldSatisfyAllConditions= (=csharp.org= CS-096).
+  - Assertions a stack rule asks for together in one test: a guard that a value the system under
+    test produced is there before an assertion reads it (=csharp.org= CS-096), and the
+    =ShouldNotBeNull()= on a captured argument (CS-095); the expected fake's arguments beside
+    =ShouldBeNull()= on its sibling, and the assertion that a path did not reach the fake
+    (=csharp.org= CS-084); the status and the body of one response in an integration test
+    (=csharp.org= CS-068); the assertion on the label =common.org= CM-008 asks for.
+  - The arrange an act needs, however many steps it takes, including a request that creates the
+    record the act reads; a read-back of what the act wrote; and the steps of one user interaction
+    that make up one act, such as filling in a form and submitting it.
+  - A parameterised test over one varying input where the stack's rule permits it (=csharp.org=
+    CS-063, =blazor.org= BZ-073, =angular.org= NG-043, =python.org= PY-072), and a test that runs
+    one act over inputs it generates (=common.org= CM-048): each checks one idea over many inputs.
+  - Pre-existing tests the change did not write or touch — drift, surfaced once per CM-005.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 9 "Unit tests".
+
+** CM-046 — A test that is slow, depends on another test, changes result from run to run, or needs a person to read its result
+
+- *Severity:* Smell
+- *Applies to:* new or touched test code, every stack. No stack rule is its stack form. Stack rules
+  grade cases of it at their own severity and are cited in place of this rule where they grade the
+  case: =python.org= PY-068 (a live host or real binary without a mock or marker), PY-069 (an
+  assertion on =print= output), and PY-070 (a test skipped or weakened); =blazor.org= BZ-070
+  (=Thread.Sleep= in a component test) and BZ-075 (a skipped test); =angular.org= NG-044 (an
+  arbitrary =setTimeout=, a skipped test); =csharp.org= CS-072 (a skipped test), CS-074 (a
+  hand-picked id a generated one can collide with), CS-083 (culture set by hand), CS-084 (a fake an
+  integration host shares, not reset per test), and CS-101 (two facts seeding one identifying
+  value). =common.org= CM-008 grades an assertion the fixture already satisfies, and
+  =common.org= CM-037 global state a test cannot replace.
+- *Rule:* A test that lacks one of four qualities a test owes every run:
+  - *Fast.* A unit test that waits — a sleep, a fixed delay, a real timer — or that reaches a real
+    network host or an outside binary. Drive time through a fake clock, wait for convergence
+    through the framework's own wait (=blazor.org= BZ-070, =angular.org= NG-044), and mock what
+    lies outside the process (=python.org= PY-068).
+  - *Independent.* A test that passes or fails by which tests ran before it or beside it: one that
+    reads state another test left — a row, a file, a static or module-level value, a shared fake's
+    record — or that leaves such state behind for the next. Each test arranges what it reads,
+    itself or through a fixture the framework sets up for it; state shared between tests is reset
+    per test (=csharp.org= CS-084) or kept apart by distinct values (=csharp.org= CS-101).
+  - *Repeatable.* A test whose result changes from one run, or one machine, to the next with
+    nothing in the code changed: it reads the real clock or time zone, the machine's culture
+    (=csharp.org= CS-078, CS-083), the network, or a random value it does not record. Pin each: a
+    fake clock, a fixed or scoped culture, a mock, a recorded seed for generated inputs
+    (=common.org= CM-048). A test that fails some of the time is fixed, or deleted on the user's
+    per-test decision; it is not skipped (=csharp.org= CS-072, =python.org= PY-070, =angular.org=
+    NG-044).
+  - *Self-checking.* A test whose pass or fail is not decided by its own assertions: one with no
+    assertion, one that prints or logs a result for a person to read (=python.org= PY-069), or one
+    whose assertion cannot fail (=common.org= CM-008).
+  The fifth quality, a test written just before the code it tests, is the test-first cycle
+  (=~/.claude/docs/mz-suite.org=, section "Tests drive the design") and the coverage rules
+  (=common.org= CM-007, =angular.org= NG-030); this rule does not grade it.
+- *Not a finding:*
+  - A test that runs a real database, container, host, or binary where the stack's rules place it:
+    the repo's integration project or integration marker (=csharp.org= CS-065, =python.org=
+    PY-068), the in-memory database of the data-test base (=csharp.org= CS-065, CS-066), the test's
+    own rollback session (=python.org= PY-078). Its speed is its tier's, not this rule's.
+  - State the test framework shares between tests and resets or tears down: an xUnit class
+    fixture, a pytest fixture with a wider scope (=common.org= CM-037), an integration host whose
+    fakes are reset per test (=csharp.org= CS-084), and each fact's fresh test-class instance
+    (=csharp.org= CS-095).
+  - A test that generates its inputs and records its seed (=common.org= CM-048): it is repeatable
+    through the seed.
+  - A =skipif= with a real environment reason (=python.org= PY-070).
+  - Output a test writes for the person debugging it, beside assertions that decide its result,
+    such as the seed =common.org= CM-048 asks a failing run to report.
+  - Pre-existing tests the change did not write or touch — drift, surfaced once per CM-005.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 9 "Unit tests". The suite grades four of the book's five qualities
+  here: the fifth, a test written in time, is the test-first cycle the suite contract runs, not a
+  shape a reviewer can see in a diff.
+
+** CM-047 — A boundary in the code with no test at it
+
+- *Severity:* Smell
+- *Applies to:* new or touched code, every stack, and the tests that cover it. No stack rule is its
+  stack form. =common.org= CM-007 grades any branch, edge case, or invariant the change depends on
+  with no test; this rule names the edges to check first. =csharp.org= CS-072, =blazor.org= BZ-075,
+  and =angular.org= NG-044 grade the null, undefined, and empty inputs at their own severity and
+  are cited in place of this rule where they grade the case.
+- *Rule:* A boundary in the code the change wrote — a value at which its behaviour changes — with
+  no test at that value: a comparison against a limit or threshold, a range's first and last value,
+  an empty collection and one with a single item, zero and negative numbers where the code accepts
+  them, the largest value the code accepts where it sets a maximum, a date at the turn of a day,
+  month, or year, and a null or missing value where the code accepts one. Bugs gather at
+  boundaries — an off-by-one, a =<= that should be ~<=~, an empty list nobody tried — and a test
+  away from the edge passes either way. Test at the boundary and on each side of it: the last value
+  that takes one branch and the first that takes the other. A boundary value is chosen by hand, not
+  generated (=common.org= CM-048).
+- *Not a finding:*
+  - A value the code cannot receive: one its parameter's type rules out in code the compiler
+    checks, or one the boundary where data enters has already rejected (=common.org= CM-022). This
+    never waives the null-input test a stack rule asks for (=csharp.org= CS-072, =blazor.org=
+    BZ-075, =angular.org= NG-044). A test that arranges a collaborator to fail in a way it cannot is
+    =csharp.org= CS-102's finding, and this rule never asks for one.
+  - The no-test cases of =common.org= CM-007: the throwing catch-all arm of a switch over a closed
+    type hierarchy, and a check =common.org= CM-032 asks for whose failing branch no test can reach.
+  - A limit a framework, library, or database enforces, which the code passes through without
+    comparing against it.
+  - Pre-existing code and tests the change did not write — drift, surfaced once per CM-005.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 17 "Smells and heuristics".
+
+** CM-048 — A computation tested only on hand-picked inputs, or on generated inputs with no recorded seed or an expected result copied from the code
+
+- *Severity:* Smell for a test that generates its inputs and records no seed, or works out its
+  expected result by the code's own steps; Suggestion for a computation tested only on hand-picked
+  inputs
+- *Applies to:* new or touched test code in C#, Razor =@code=, TypeScript, and Python that tests a
+  computation — a function or method whose result is worked out from its inputs: arithmetic, a
+  total or other aggregate, a mapping, a conversion, a parse or a format, a sort, a filter. No
+  stack rule is its stack form. =csharp.org= CS-064 (test data from the test base class's helpers)
+  and CS-074 (hand-picked ids kept clear of the random-id range) stand beside it and are cited in
+  place of this rule where they grade the case.
+- *Rule:* A test of a computation whose inputs are all hand-picked, where the computation holds
+  over a range of inputs; or a test that generates its inputs and either records no seed or works
+  out its expected result by the same steps the code takes. Hand-picked inputs show the code right
+  for the values the author thought of; generated inputs, run on every build, try the ones nobody
+  did, and over enough runs find the edge cases. Generate the inputs the computation works on — the
+  line amounts a total adds up, the dates a schedule spaces out, the list a sort orders — and
+  derive the expected result from those inputs by a simpler route than the code takes: the sum of
+  the generated amounts, the generated list put through the language's own sort, a round trip back
+  to the input. A copy of the code's logic in the test agrees with the code when both are wrong.
+  Inputs meant to produce different outputs are generated distinct (=common.org= CM-008). Seed the
+  generator, create it in the test or its fixture rather than share one across tests (=common.org=
+  CM-037, CM-046), and have a failing run report its seed, in the assertion message or the test's
+  output, so the run can be replayed with it. A failure on a generated input is a bug found, not a
+  flaky test: replay it with the seed, then pin that input as a fixed-value test of its own, which
+  stays once the bug is fixed. Build generated values in the stack's test-data shapes: the test
+  base class's helpers in C# (=csharp.org= CS-064) — where a helper takes no seed, the missing seed
+  is surfaced as a gap in the helper, as CS-064 asks, not worked around with a hand-rolled
+  generator; a factory fixture in Python (=python.org= PY-071); the shared testing library's
+  builders in Angular (=angular.org= NG-033). Use the language's seeded generator or those helpers;
+  a property-based testing library is a new test dependency, asked about and not added
+  (=csharp.org= CS-060, =blazor.org= BZ-065, =angular.org= NG-039, =python.org= PY-073). A
+  generated-input test goes beside the example and boundary tests, not in place of them; this rule
+  does not ask for a parameterised test, and whether a stack permits one is that stack's rule
+  (=csharp.org= CS-063, =blazor.org= BZ-073, =angular.org= NG-043, =python.org= PY-072).
+- *Not a finding:*
+  - Values a test picks by hand for a reason: a boundary and the values on each side of it
+    (=common.org= CM-047); a fixed-value test pinned from a generated input that once failed; a
+    worked example a specification or the issue states; the null, undefined, and empty inputs the
+    stack rules ask for (=csharp.org= CS-072, =blazor.org= BZ-075, =angular.org= NG-044).
+  - Values that identify a record rather than feed the computation: an identifying value from a
+    running sequence (=csharp.org= CS-101), a hand-picked id clear of the random-id range
+    (=csharp.org= CS-074), a test class's fixture constants (=common.org= CM-004).
+  - A body a test must take from the real server — captured, or transcribed from an integration
+    test (=blazor.org= BZ-078) — and a payload constant that freezes a wire format in a
+    shape-snapshot test (=python.org= PY-071). Their values are the contract under test.
+  - Random filler in fields the computation does not read, such as generated fake models
+    (=csharp.org= CS-064), which this rule neither asks for nor grades.
+  - A test whose subject is not a computation: that a call was made, that a route or policy was
+    reached (=csharp.org= CS-070), that a fixed label rendered (=blazor.org= BZ-085), that an error
+    was raised.
+  - A property-based testing library the project already uses, which records and replays its own
+    seeds — matching the project.
+  - Pre-existing tests the change did not write or touch — drift, surfaced once per CM-005.
+- *Precedent:* none yet
+- *Source:* The Pragmatic Programmer, ch. 7 "While you are coding", topic 42. The suite takes a
+  narrower form than the book: generated inputs with an expected result derived from them, through
+  the language's seeded generator or the project's own helpers, and no property-based testing
+  library added for it.
 
 * Configuration
 
