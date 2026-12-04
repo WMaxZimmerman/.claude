@@ -394,11 +394,11 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   rules say where such a value goes, among them =terraform.org= TF-016 (sizes, SKUs, and regions
   passed in as variables), =helm-chart.org= HC-054 (environment names from values), and
   =github-actions.org= GA-027 and =pipeline.org= PL-020 (reusable workflows and templates take
-  inputs). No stack rule is its stack form. =python.org= PY-030 (base URLs, tenant or space keys,
-  and auth values in a function body) and =csharp.org= CS-075 (a hard-coded =localhost= address in
-  an AppHost) grade cases of it at their own severity and are cited in place of this rule where
-  they grade the case. =common.org= CM-004 grades a literal that is the same everywhere; this rule
-  grades one that is not.
+  inputs). No stack rule is its stack form. =python.org= PY-030 (base URLs and tenant or space keys
+  in a function body) and =csharp.org= CS-075 (a hard-coded =localhost= address in an AppHost)
+  grade cases of it at their own severity and are cited in place of this rule where they grade the
+  case. =common.org= CM-004 grades a literal that is the same everywhere; this rule grades one that
+  is not.
 - *Rule:* A value that differs from one environment or deployment to the next — a base URL, host,
   or endpoint; the server or database a connection points at; a tenant, space, or account key; a
   size or limit set per deployment, such as a pool size or a batch size — written as a literal in
@@ -410,9 +410,9 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   in Python is not read at import time (=python.org= PY-019). A value that is the same in every
   environment and deployment is not this rule's subject: it stays in the code under =common.org=
   CM-004's rules, however likely it seems to change, except where =python.org= PY-030 asks a
-  Python base URL, tenant or space key, or auth value to come from configuration. This rule does
-  not ask for a business rule, threshold, or limit to move to configuration because it might
-  change one day; that is the speculative widening CM-004 forbids.
+  Python base URL, or tenant or space key, to come from configuration. This rule does not ask for a
+  business rule, threshold, or limit to move to configuration because it might change one day; that
+  is the speculative widening CM-004 forbids.
 - *Not a finding:*
   - A configuration file itself, which is where the value belongs: a committed
     =appsettings.{Environment}.json= (=blazor.org= BZ-046), an Angular environment file, a settings
@@ -441,7 +441,7 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   - keeping secrets out of code, images, values, and logs: =dockerfile.org= DK-001, DK-002, and
     DK-004; =helm-chart.org= HC-001 to HC-005; =terraform.org= TF-001 to TF-003;
     =github-actions.org= GA-001 to GA-005; =pipeline.org= PL-001 to PL-003; =csharp.org= CS-038;
-    =python.org= PY-029 and PY-030;
+    =python.org= PY-029;
   - untrusted input: =github-actions.org= GA-008 and GA-009; =python.org= PY-032;
   - authentication and identity: =csharp.org= CS-033, CS-034, and CS-077; =blazor.org= BZ-044 and
     BZ-045; =github-actions.org= GA-006; =helm-chart.org= HC-006 to HC-008;
@@ -474,11 +474,12 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     ~NODE_TLS_REJECT_UNAUTHORIZED=0~, =curl -k= or =--insecure= in a script. Leave the check on;
     trust a private certificate authority by adding it to the trust store the client reads.
   - *A secret left in the open in application code.* A credential — a password, token, key, client
-    secret, or a connection string that holds one — written as a literal in C#, Razor, or
-    TypeScript source, or written to a log there, whole or inside a request body. Read it at run
-    time from the secret store or configuration the program uses (=common.org= CM-009), and log
-    the setting's name, not its value (=common.org= CM-020, CM-029). In Python, =python.org= PY-029
-    and PY-030 grade it; in the remaining stacks, the secrets rules listed under Applies to.
+    secret, or a connection string that holds one — written as a literal in C#, Razor, TypeScript,
+    or Python source, or written to a log in C#, Razor, or TypeScript, whole or inside a request
+    body. Read it at run time from the secret store or configuration the program uses (=common.org=
+    CM-009), and log the setting's name, not its value (=common.org= CM-020, CM-029). A Python log
+    is =python.org= PY-029's; in the remaining stacks, the secrets rules listed under Applies to
+    grade it.
 - *Not a finding:*
   - A hash or random value with no security job: a checksum, a cache key, an ETag, a content or
     commit digest; random test data from the project's helpers (=csharp.org= CS-064, CS-074), a

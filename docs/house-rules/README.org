@@ -636,7 +636,7 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:python.org::*PY-027 — A lookup by display name alone that can overwrite the wrong resource][PY-027]] — A lookup by display name alone that can overwrite the wrong resource
 - [[file:python.org::*PY-028 — A version bump that assumes =+1=][PY-028]] — A version bump that assumes =+1=
 - [[file:python.org::*PY-029 — Credentials in logs, output, or error messages][PY-029]] — Credentials in logs, output, or error messages
-- [[file:python.org::*PY-030 — Base URLs, tenant keys, or auth values hardcoded in a function body][PY-030]] — Base URLs, tenant keys, or auth values hardcoded in a function body
+- [[file:python.org::*PY-030 — Base URLs or tenant keys hardcoded in a function body][PY-030]] — Base URLs or tenant keys hardcoded in a function body
 - [[file:python.org::*PY-031 — Two versions of one remote API mixed][PY-031]] — Two versions of one remote API mixed
 - [[file:python.org::*PY-032 — ~shell=True~ with interpolated input][PY-032]] — ~shell=True~ with interpolated input
 - [[file:python.org::*PY-033 — ~check=True~ inside a batch loop][PY-033]] — ~check=True~ inside a batch loop

@@ -342,13 +342,14 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 - *Not a finding:* none.
 - *Precedent:* none yet
 
-** PY-030 — Base URLs, tenant keys, or auth values hardcoded in a function body
+** PY-030 — Base URLs or tenant keys hardcoded in a function body
 
 - *Severity:* Smell
 - *Applies to:* new or touched code
-- *Rule:* Base URLs, tenant or space keys, or auth values hardcoded in function bodies instead of
-  config.
-- *Not a finding:* none.
+- *Rule:* Base URLs, or tenant or space keys, hardcoded in function bodies instead of config.
+- *Not a finding:* a hardcoded credential — a password, key, token, or a connection string that
+  holds a secret — which is =common.org= CM-044's subject, graded there as a Bug and not raised a
+  second time under this rule.
 - *Precedent:* none yet
 
 ** PY-031 — Two versions of one remote API mixed
