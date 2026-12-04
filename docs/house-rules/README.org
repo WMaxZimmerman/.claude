@@ -9,7 +9,7 @@ section "The house-rules registry".
 | File | Title | Entries |
 |-+-+-|
 | [[file:agents.org][agents.org]] | Agent and skill file house rules (AG) | 17 |
-| [[file:angles.org][angles.org]] | Attack angles (A) | 29 |
+| [[file:angles.org][angles.org]] | Attack angles (A) | 31 |
 | [[file:angular.org][angular.org]] | Angular house rules (NG) | 47 |
 | [[file:blazor.org][blazor.org]] | Blazor house rules (BZ) | 86 |
 | [[file:common.org][common.org]] | Common house rules (CM) | 48 |
@@ -20,7 +20,7 @@ section "The house-rules registry".
 | [[file:pipeline.org][pipeline.org]] | Azure Pipelines house rules (PL) | 58 |
 | [[file:python.org][python.org]] | Python house rules (PY) | 84 |
 | [[file:terraform.org][terraform.org]] | Terraform house rules (TF) | 32 |
-| Total | | 670 |
+| Total | | 672 |
 
 Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 
@@ -56,7 +56,7 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:angles.org::*A-08 — Silent-failure visibility][A-08]] — Silent-failure visibility
 - [[file:angles.org::*A-09 — Non-interactive principals still reach their endpoints][A-09]] — Non-interactive principals still reach their endpoints
 - [[file:angles.org::*A-10 — Proof the changed surface works and shows up][A-10]] — Proof the changed surface works and shows up
-- [[file:angles.org::*A-11 — Upstream cost per user action][A-11]] — Upstream cost per user action
+- [[file:angles.org::*A-11 — Cost per user action: upstream calls, and work that grows with the data][A-11]] — Cost per user action: upstream calls, and work that grows with the data
 - [[file:angles.org::*A-12 — A failure that arrives looking like a success][A-12]] — A failure that arrives looking like a success
 - [[file:angles.org::*A-13 — A loosened policy admits callers who must not see each other's data][A-13]] — A loosened policy admits callers who must not see each other's data
 - [[file:angles.org::*A-14 — A decision that moves between layers takes its tests with it][A-14]] — A decision that moves between layers takes its tests with it
@@ -75,6 +75,8 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:angles.org::*A-27 — Does the setup this procedure mandates disable the action it requires?][A-27]] — Does the setup this procedure mandates disable the action it requires?
 - [[file:angles.org::*A-28 — A whole-tree mechanical rewrite stays mechanical, mergeable and blameable][A-28]] — A whole-tree mechanical rewrite stays mechanical, mergeable and blameable
 - [[file:angles.org::*A-29 — Does a new or widened rule grade what another rule prescribes?][A-29]] — Does a new or widened rule grade what another rule prescribes?
+- [[file:angles.org::*A-30 — A change that reaches into areas unrelated to its aim][A-30]] — A change that reaches into areas unrelated to its aim
+- [[file:angles.org::*A-31 — A prototype shipped as the product][A-31]] — A prototype shipped as the product
 
 * Angular house rules (NG)
 

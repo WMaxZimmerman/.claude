@@ -146,16 +146,36 @@ heading, code by file and symbol.
   command and its output does not answer this angle.
 - *Motivated by:* a contract rewrite that carried five false "undocumented" claims and two false
   sentences caught only on re-check, plus stale contract and variable-list citations.
+- *Source:* The Pragmatic Programmer, ch. 9 "Pragmatic projects", topic 52. The suite takes a
+  narrower form than the book: the book asks what success looks like to the user; this angle asks
+  for evidence, made after the last edit, that the changed surface works where the user or operator
+  sees it.
 
-** A-11 — Upstream cost per user action
+** A-11 — Cost per user action: upstream calls, and work that grows with the data
 
 - *Ask:* How many third-party round trips does one user request cost? Does anything called a "cache"
-  survive past the request scope, and is a bulk fetch standing in for a keyed read?
+  survive past the request scope, and is a bulk fetch standing in for a keyed read? And how does the
+  work one request does grow as the data grows — a query or upstream call per item in a list, a
+  loop over one growing collection inside a loop over another, a sort or full scan on every call
+  over rows that grow with users or time? Name what it grows with, the rough order — constant,
+  linear, n log n, quadratic or worse — and the size at which it starts to hurt.
 - *Probe:* Follow the request path and count the calls to external clients per request. Check the
   lifetime of any cache (=csharp.org= CS-035). Flag full-list fetches filtered in memory where the
-  upstream offers a keyed read.
+  upstream offers a keyed read. For each loop, query, and scan on the path, name the input it grows
+  with and estimate the order. Where the estimate is quadratic or worse, or a call or query runs once
+  per item, on data that grows in production (A-01), measure it: run the path at a realistic size
+  and report the command, the size, and the time; where only production holds such a size, label
+  =suspected= and give the user the size to test with. The measurement is a run made for the gate,
+  not a timing test committed to the suite, which =common.org= CM-046 grades as slow and not
+  repeatable. Not this angle: a fixed number of queries per request a stack rule asks for, such as
+  one per =Include= under =csharp.org= CS-051's =AsSplitQuery()=; a filter over a collection already
+  cached or loaded (=csharp.org= CS-087); a second keyed read of a row already loaded, which
+  =csharp.org= leaves ungraded as a trade (the open question after CS-098).
 - *Motivated by:* a plan whose request path fetched a full upstream list and filtered it in memory
   on every call; the angle bit that plan twice.
+- *Source:* The Pragmatic Programmer, ch. 7 "While you are coding", topic 39. The suite takes the
+  book's estimate-then-test to the request path, and measures for the gate rather than in a
+  committed test.
 
 ** A-12 — A failure that arrives looking like a success
 
@@ -438,9 +458,63 @@ heading, code by file and symbol.
   Third, read the =Rule=, =Not a finding= and =Precedent= fields of the new rule's stack forms and of
   the rules near the same subject. Name each conflict by both rules' ids. Where the other rule
   requires or permits the shape, the stack rule wins and the new rule is narrowed to match; where it
-  only shows the shape in a precedent or example, put the conflict to the user.
+  only shows the shape in a precedent or example, put the conflict to the user. Any other pair of
+  rules that pull apart — not a stack rule against a new common rule — is settled by the order in
+  =common.org= Calibration.
 - *Motivated by:* three gates in a row held on new common rules. One graded a three-clause exception
   filter that a stack rule's precedent shows as good code. One said a failure is raised, never
   returned as an empty collection, against carve-outs in the two stack rules it cited. One graded
   call chains that two stack rules prescribe as their remedy; those rules were not among the ones it
   cited, so a sweep of the cited rules alone missed them.
+
+** A-30 — A change that reaches into areas unrelated to its aim
+
+- *Ask:* Does this change force an edit in a part of the system unrelated to what it set out to
+  do — a fix to one feature that needs a matching edit in another feature, in a shared type, in
+  configuration, or in a pipeline? Would the next change of the same kind need the same spread? Two
+  things that must change together, with no reason they share, are coupled: change one and the
+  other breaks or drifts. *Distinct from A-06:* A-06 asks what the callers of the changed thing
+  assumed; this asks why the change had to touch things that are neither its subject nor its
+  callers.
+- *Probe:* Group the files the diff touches by the reason each changed. For each group the change's
+  stated aim does not explain, name what forced the edit: one piece of knowledge kept in two places
+  (=common.org= CM-006, CM-033), a class or module with two reasons to change (CM-024), a call
+  through one object to reach another (CM-025), global state (CM-037). Cite that rule where it
+  grades the case rather than raising the coupling again; where a rule's =Not a finding= excludes
+  the case — as =common.org= CM-006 and =csharp.org= do for two copies inside one C# project, or
+  CM-024 does for a shape a stack rule requires to hold its parts together — it is not a finding
+  here either. Then ask whether the next change of the same kind would touch the same set. Edits a
+  rule or the suite contract asks to ride with the change are not spread: the change's own tests
+  (CM-007); the shared home a rule's remedy moves code into — a library both sides reference
+  (CM-006), the one switch every caller calls (CM-033), the parts of a split class (CM-024); wiring
+  a stack rule keeps in one place (=csharp.org= CS-023, =angular.org= NG-010); a rename carried to
+  every use (CM-012); code or an import the change left unused, removed (CM-038, =csharp.org=
+  CS-099); a small pre-existing fix the gate asks for in a file the change touches
+  (=~/.claude/docs/mz-suite.org= The =mz-devils-advocate= gate); a registry index, glossary row, or
+  checklist line that rides with its change (A-21). A version bump riding an unrelated change is
+  =terraform.org= TF-026's where it applies.
+- *Motivated by:* none yet
+- *Source:* The Pragmatic Programmer, ch. 2 "A pragmatic approach", topic 10; The Pragmatic
+  Programmer, ch. 5 "Bend or break", topic 28.
+
+** A-31 — A prototype shipped as the product
+
+- *Ask:* Is any part of this change, or of the plan, code first written to answer a question — a
+  spike, a demo, a proof of concept — now heading to production without the user's decision to
+  rebuild it or to ship it as is? Signs in production code: data or settings hard-coded in place of
+  a real source, a happy path with its failure handling left out, a dependency added to try
+  something. Signs in the plan, the issue, or a commit message: words saying it works for now.
+- *Probe:* Read the plan, the issue, the behavior lists, the commit messages, and the code and its
+  comments for =prototype=, =spike=, =POC=, =proof of concept=, =demo=, =for now=, and =temporary=,
+  and ask where each new part came from. For each part that began as one, find the user's decision
+  to ship it as is, or report none; a part with none is the finding, and whether to rebuild or ship
+  is the user's call. Cite a rule where it grades a sign (=common.org= CM-004, CM-043, CM-044,
+  CM-001) rather than raising it again. Not this angle: test code — fixtures, fake servers, stub
+  handlers — which is test data (=common.org= CM-043); an Aspire AppHost's constants and wiring
+  (=common.org= CM-004, CM-043); and the test-first cycle's own steps — a not-implemented body, a
+  hard-coded answer, or one branch of several that the behavior list's next item will force, and
+  red-step scaffolding (=csharp.org= CS-107) — which the reviewers grade under
+  =~/.claude/docs/mz-suite.org= Tests drive the design, the Review bullet.
+- *Motivated by:* a pattern the user has seen repeatedly: a prototype shipped in place of the
+  approved, properly built version.
+- *Source:* The Pragmatic Programmer, ch. 2 "A pragmatic approach", topic 13.

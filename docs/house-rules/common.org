@@ -48,6 +48,20 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   code differently, as CM-004 does for a test class's fixture constants and CM-033, CM-044, and
   CM-029 do for the test code they name. A stack file says the same for its own rules, as
   =csharp.org= does for CS-014, which reaches production code only.
+- *When two rules pull opposite ways on one piece of code, this order settles which the code
+  follows.* First, the rules' own text: a carve-out, a stack form, or a line naming which wins —
+  such as a stack rule that requires or permits a shape winning over a common rule (=angles.org=
+  A-29) — settles it, and nothing below overrides it. Where no text settles it, the code follows, in
+  order: the tests pass; one piece of knowledge has one home, as =common.org= CM-006 and CM-033 grade
+  it; the code says what it means; it has no more parts than those three ask for. Where that still
+  ties, take the option that is easier to change later. The order ranks two rules a change cannot
+  both obey; it raises no finding of its own, so a shape no rule grades — such as plain duplication
+  inside one C# project, which =csharp.org= leaves ungraded — stays ungraded, and "no more parts"
+  never outweighs a rule that asks for a part, such as =csharp.org= CS-014 or =common.org= CM-024. A
+  pair no rule's text settles is also a registry gap, collected for the follow-up issue
+  (=~/.claude/docs/mz-suite.org= Tracking — tech debt and follow-ups); where a design consequence
+  rides on the choice, it goes to the user (Clean Code, ch. 12 "Emergence"; The Pragmatic
+  Programmer, ch. 2 "A pragmatic approach", topic 8).
 
 * Comments and dead code
 
