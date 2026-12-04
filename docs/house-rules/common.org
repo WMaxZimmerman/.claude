@@ -86,7 +86,8 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   reviewer flags.
 - *Not a finding:* none at the common level. The carve-outs that survive are stack-local: the
   one-line data-mutation comment and generated migration content in =csharp.org= (CS-027, inherited
-  by =blazor.org= BZ-052), tooling directives and Alembic-generated migration content in
+  by =blazor.org= BZ-052), a comment carrying a fact recorded nowhere else, until the fact is
+  moved, in =blazor.org= (BZ-052), tooling directives and Alembic-generated migration content in
   =python.org= (PY-003), tool directives in =angular.org= (NG-048), parser and tool directives in
   =dockerfile.org= (DK-056), tool directives in =helm-chart.org= (HC-060, held for =values.yaml= by
   HC-042), tool directives in =github-actions.org= (GA-041), tool directives in =terraform.org=
