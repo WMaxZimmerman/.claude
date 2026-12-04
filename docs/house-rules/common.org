@@ -154,10 +154,10 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   ahead of it.
 - *Not a finding:*
   - A check on a state the code's own logic rules out, which =common.org= CM-032 asks for; the
-    throwing catch-all arm over a closed type hierarchy (=common.org= CM-007); and the arm that hands
-    a value to a =never= check or to =assert_never= (=common.org= CM-033). Each exists to fail loudly
-    if the belief behind it is ever wrong: that it never runs is its purpose, not a sign that it is
-    dead.
+    throwing catch-all arm over a closed type hierarchy (=common.org= CM-007); and the arm that
+    hands a value to a =never= check or to =assert_never= (=common.org= CM-033). Each exists to fail
+    loudly if the belief behind it is ever wrong: that it never runs is its purpose, not a sign
+    that it is dead.
   - A check on data from outside the code's control, which is never unreachable however its
     producer behaves today (=common.org= CM-022, =csharp.org= CS-102).
   - Commented-out code, which is =common.org= CM-002's subject.
@@ -185,12 +185,12 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     made only to compile, or a function whose only caller so far is its test. Still unused when the
     list is done, it is this rule's finding.
   - Untouched code the change left unused or unreachable, where a stack rule's carve-out leaves it
-    alone: an unused =using= in a file the change did not touch (=csharp.org= CS-099), handling the
-    change does not touch (=csharp.org= CS-102), and an unreachable style rule in a stylesheet the
-    change does not touch (=blazor.org= BZ-081). Those carve-outs govern, and the change is not
+    alone: an unused =using= in a file the change did not touch (=csharp.org= CS-099), and handling
+    the change does not touch (=csharp.org= CS-102). Those carve-outs govern, and the change is not
     asked to sweep them. A function, method, helper, field, or type the change left dead stays this
     rule's finding though its lines are untouched.
-  - Pre-existing dead code the change neither wrote nor left dead — drift, surfaced once per CM-005.
+  - Pre-existing dead code the change neither wrote nor left dead — drift, surfaced once per
+    CM-005.
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 17 "Smells and heuristics".
 
@@ -666,9 +666,9 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 ** CM-039 — A function that returns from more than one place
 
 - *Severity:* Smell
-- *Applies to:* new or touched code in C#, Razor =@code=, TypeScript, and Python — the stacks whose
-  code declares functions. A shell script in a Dockerfile, a chart, or a pipeline is outside it.
-  =csharp.org= (CS-015) and =blazor.org= (BZ-060) are its stack forms; each takes this rule's
+- *Applies to:* new or touched code in C#, Razor =@code=, TypeScript, and Python — the stacks
+  whose code declares functions. A shell script in a Dockerfile, a chart, or a pipeline is outside
+  it. =csharp.org= (CS-015) and =blazor.org= (BZ-060) are its stack forms; each takes this rule's
   carve-outs besides its own. Every other stack in scope takes the rule unmodified.
 - *Rule:* A function or method with more than one =return= statement, so a reader has to find every
   exit to know what it returns. One =return= at the end: build the result in a local and return it
