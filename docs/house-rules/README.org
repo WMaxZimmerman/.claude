@@ -649,8 +649,8 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:python.org::*PY-036 — Unguarded tree walks and string-built paths][PY-036]] — Unguarded tree walks and string-built paths
 - [[file:python.org::*PY-037 — Functions doing multiple things][PY-037]] — Functions doing multiple things
 - [[file:python.org::*PY-038 — Non-trivial helpers nested or repeated inline][PY-038]] — Non-trivial helpers nested or repeated inline
-- [[file:python.org::*PY-039 — A function name that doesn't predict behavior][PY-039]] — A function name that doesn't predict behavior
-- [[file:python.org::*PY-040 — Terse local or parameter abbreviations][PY-040]] — Terse local or parameter abbreviations
+- [[file:python.org::*PY-039 — A name that does not say what the thing is for][PY-039]] — A name that does not say what the thing is for
+- [[file:python.org::*PY-040 — An abbreviated name, or a single-letter name outside a tiny scope][PY-040]] — An abbreviated name, or a single-letter name outside a tiny scope
 - [[file:python.org::*PY-041 — A shared helper or a family's type placed in the wrong module][PY-041]] — A shared helper or a family's type placed in the wrong module
 - [[file:python.org::*PY-042 — Missing or over-broad type hints in a hinted module][PY-042]] — Missing or over-broad type hints in a hinted module
 - [[file:python.org::*PY-043 — A closed set of string constants where a =StrEnum= fits][PY-043]] — A closed set of string constants where a =StrEnum= fits

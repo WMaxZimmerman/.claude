@@ -25,6 +25,11 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
   route/service shape of its own. Where the service's canonical route/service pair or its existing
   features established another shape, grade against that one: a change that follows it is not a
   finding, and a change that departs from it is, at the entry's severity.
+- Where the repo configures and runs a formatter or linter that fixes a layout point (=common.org=
+  CM-042 says when), that tool is the authority on the point: the one-line act of PY-076 grades
+  only what no configured tool fixes. A lint or type-check report is graded under PY-049, which
+  CM-042 cites in place of itself; one that conflicts with a stack rule is put to the user, not
+  graded, and the stack rule stands.
 
 * Layering
 
@@ -413,8 +418,10 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 - *Severity:* Smell
 - *Applies to:* new or touched code
 - *Rule:* =common.org= CM-016 (a function that does more than one thing, or works at more than one
-  level of detail), in Python: a function doing multiple things or spanning many logical steps.
-  Split into single-purpose functions.
+  level of detail), in Python: a function doing more than one thing, or mixing high-level steps
+  with the low-level detail of one of them. Split into functions that each do one thing, placed as
+  the stack's rules say: at module level rather than nested (PY-038), a query on the feature's
+  repository (PY-004, PY-012), a shared helper in the shared package (PY-041).
 - *Not a finding:* the carve-outs of CM-016.
 - *Precedent:* none yet
 
@@ -427,24 +434,25 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 - *Not a finding:* none.
 - *Precedent:* none yet
 
-** PY-039 — A function name that doesn't predict behavior
+** PY-039 — A name that does not say what the thing is for
 
 - *Severity:* Smell
 - *Applies to:* new or touched code
 - *Rule:* =common.org= CM-012 (a name that does not reveal what the thing is for), in Python: a
-  function whose name doesn't predict its behavior.
+  name — of a class, function, method, variable, parameter, or attribute — that does not say what
+  the thing is for, such as a function whose name does not predict its behavior.
 - *Not a finding:* the carve-outs of CM-012.
 - *Precedent:* none yet
 
-** PY-040 — Terse local or parameter abbreviations
+** PY-040 — An abbreviated name, or a single-letter name outside a tiny scope
 
 - *Severity:* Smell
 - *Applies to:* new or touched code
-- *Rule:* =common.org= CM-013 (a name that cannot be said aloud or searched for), in Python: terse
-  local or parameter abbreviations (=dets=, =gv=, =b=) where a descriptive name would read without
-  surrounding context.
-- *Not a finding:* the carve-outs of CM-013, including a single-letter name in a tiny scope such as a
-  loop counter.
+- *Rule:* =common.org= CM-013 (a name that cannot be said aloud or searched for), in Python: an
+  abbreviation in a name, made up (=dets=, =gv=) or standard, or a single-letter name (=b=) outside
+  a tiny scope. Spell the words out.
+- *Not a finding:* the carve-outs of CM-013: a single-letter name in a tiny scope such as a loop
+  counter, a name or part of a name a glossary defines, and one a stack rule requires.
 - *Precedent:* none yet
 
 ** PY-041 — A shared helper or a family's type placed in the wrong module
@@ -536,7 +544,9 @@ Pydantic, SQLModel), a shared Python package, or a plain Python tool or CLI (=*.
 - *Not a finding:* a type-check rule in a repo that configures no type checker. A
   =# type: ignore[...]= or =# noqa= suppressing a known false positive from SQLModel or the repo's
   type checker (=.is_(True)= on a column) that matches the surrounding file — only a suppression
-  hiding a real type bug is a finding.
+  hiding a real type bug is a finding. A lint or type-check report that asks for what a stack rule
+  forbids, or forbids what a stack rule requires or permits — a docstring rule against PY-003 — is
+  put to the user, not graded; the stack rule stands (=common.org= CM-042).
 - *Precedent:* none yet
 
 * Async and threading
