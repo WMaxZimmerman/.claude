@@ -63,6 +63,9 @@ there. Never review the out-of-tree chart those values feed; review only the val
 - When in doubt whether a values key is consumed: glob the chart's =values.yaml= keys against its
   templates — mismatches between values defaults and template references are a recurring bug
   source.
+- Where the repo configures and runs a formatter or linter that fixes a layout point (=common.org=
+  CM-042 says when), that tool is the authority on the point: HC-052 and HC-055 grade only what no
+  configured tool fixes. A lint or analyzer failure stays a finding.
 - Rules lifted from the Helm chart writer's house conventions with no reviewer rule yet carry Smell
   severity unless the entry states otherwise.
 

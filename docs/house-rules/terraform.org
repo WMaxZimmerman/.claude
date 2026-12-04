@@ -67,6 +67,10 @@ through TF-012, TF-017, TF-019, TF-020, TF-024, TF-027, TF-030 and TF-031 carry 
 their own fields. It is separate from the fresh-vs-legacy calibration above, which stands as
 written.
 
+*Formatter and linter.* Where the repo configures and runs a formatter or linter that fixes a
+layout point (=common.org= CM-042 says when), that tool is the authority on the point: TF-029
+grades only what no configured tool fixes. A lint or analyzer failure stays a finding.
+
 Rules lifted from =mz-terraform-writer='s house conventions with no reviewer rule yet carry Smell
 severity unless the entry states otherwise.
 

@@ -74,6 +74,10 @@ pattern for async state — flag only misuse (NG-013). NgRx SignalStore, Vitest,
 =@testing-library/angular= in a project that has established no other state library or test stack
 (the established-stack paragraph above), and =inject()= in modern code — all house defaults.
 
+*Formatter and linter.* Where the repo configures and runs a formatter or linter that fixes a
+layout point (=common.org= CM-042 says when), that tool is the authority on the point: NG-047
+grades only what no configured tool fixes. A lint or analyzer failure stays a finding.
+
 Rules lifted from =mz-angular-writer= conventions with no reviewer rule yet carry Smell severity
 unless the entry states otherwise.
 

@@ -84,6 +84,10 @@ Confirm pipeline-contract findings (a secret id rename, an =EXPOSE= mismatch, an
 globbing the pipeline and chart directories for the actual consumer before flagging — a "broken
 contract" finding that matches a paired update elsewhere is noise.
 
+*Formatter and linter.* Where the repo configures and runs a formatter or linter that fixes a
+layout point (=common.org= CM-042 says when), that tool is the authority on the point: DK-052 and
+DK-053 grade only what no configured tool fixes. A lint or analyzer failure stays a finding.
+
 Rules lifted from the Dockerfile writer's house conventions with no reviewer rule yet carry Smell
 severity unless the entry states otherwise.
 

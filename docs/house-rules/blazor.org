@@ -59,6 +59,10 @@ their paired test projects for structure and coverage. Not a shared plain-.NET c
   contract names them, calibrate against those; a canonical file that itself carries drift under
   another rule (a separate-file interface under CS-017, for instance) is not part of the shape to
   copy.
+- Where the repo configures and runs a formatter or linter that fixes a layout point (=common.org=
+  CM-042 says when), that tool is the authority on the point: BZ-002, BZ-054, BZ-055, BZ-056,
+  BZ-074 and BZ-077 grade only what no configured tool fixes, as the CS layout rules do
+  (=csharp.org= Calibration). A lint or analyzer failure stays a finding.
 - Rules lifted from =mz-blazor-writer= house conventions with no reviewer rule yet carry Smell
   severity unless the entry states otherwise.
 
