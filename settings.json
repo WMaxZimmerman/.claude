@@ -1,6 +1,9 @@
 {
   "permissions": {
     "defaultMode": "auto",
+    "allow": [
+      "Bash(gh issue create:*)"
+    ],
     "additionalDirectories": [
       "~/gtd"
     ]
