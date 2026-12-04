@@ -14,6 +14,10 @@ folder), and the lines of =~/.claude/docs/agents-md-checklist.org= that ride wit
 change. =mz-agent-auditor= grades agent files and those checklist lines; =mz-skill-auditor=
 grades skill files. Each rule's own text says whether it reaches a skill file.
 
+A change to =mz-suite.org= is reviewed by =mz-agent-auditor= (=mz-suite.org= § Roster and
+delegation rule). It brings into scope the agent-file and skill-file lines that restate the
+contract text it edited, touched or not, as AG-007's =Applies to= says.
+
 A repo's own agent files — those in its =.claude/agents/= — are in scope too, when Max points
 =mz-agent-auditor= at that repo or =mz-agent-builder= writes one there. Every rule here reaches
 them except where its own text limits it to suite files or suite agents, as AG-005 does.
@@ -29,7 +33,8 @@ The rules for code in the repo being worked on are in =common.org= and the stack
   than per file.
 - *Reading =Applies to=.* The files in scope are markdown prose with YAML frontmatter, so
   =Applies to= reads =new or touched lines only=, =new or touched files only=, or =all files=,
-  and "line" means any line written in them, prose or frontmatter.
+  and "line" means any line written in them, prose or frontmatter. AG-007 adds one reach to
+  these, for a change to =mz-suite.org=, stated in its own field.
 - *Citations.* The citation convention is stated once, in =mz-suite.org= § Review scope, the
   citations bullet. This file keeps no copy; AG-008 grades it.
 
@@ -153,12 +158,20 @@ The rules for code in the repo being worked on are in =common.org= and the stack
 ** AG-007 — A rule restated in a second place instead of cross-referenced
 
 - *Severity:* Smell
-- *Applies to:* new or touched lines only
+- *Applies to:* new or touched lines only; and, when the change edits =mz-suite.org=, every
+  agent-file and skill-file line that restates the contract text the change edited, touched or not
 - *Rule:* A rule stated in one agent file or skill file is not restated in another agent file or
   skill file, nor in =agents-md-checklist.org=; the second place points at the first. Where a
   skill file is the one copy of a text, an agent that loads it states none of it — the =skills:=
-  line is the pointer. When an agent starts or stops expecting a fact from a repo's =AGENTS.md=,
-  the matching checklist line rides in the same diff rather than arriving later.
+  line is the pointer. Two sibling agents for different stacks — two stack debuggers, two stack
+  writers — are two places: a working-mode text they share, outside the restatements this
+  entry's =Not a finding= names, lives once, in a reference skill each lists under =skills:=, and
+  each agent keeps only its own stack's parts, such as its commands and its test runner. When a
+  change edits =mz-suite.org=, an agent-file or skill-file line that restates the edited text and
+  now differs from it is the finding, whether or not the change touched that line; fix the copy
+  to match, or replace it with a pointer. When an agent starts or stops expecting a fact from a
+  repo's =AGENTS.md=, the matching checklist line rides in the same diff rather than arriving
+  later.
 - *Not a finding:* The severity ladder in =mz-suite.org= § Severity ladder, restated by design
   because agents recognise no severity word outside it. A writer and its paired reviewer each
   stating its own side of one contract. A fence restated from =mz-suite.org= § Safety fences,
@@ -172,8 +185,11 @@ The rules for code in the repo being worked on are in =common.org= and the stack
   restatements. What an agent does with a skill's text — when it applies it, what it reports —
   stated in the agent's own body. A repo's own agent that starts or stops expecting a fact from its
   repo's contract with no checklist line in the diff — the checklist lists what suite agents
-  expect, so the checklist clause binds suite agents only.
-- *Precedent:* none yet
+  expect, so the checklist clause binds suite agents only. A copy that already differed from the
+  contract text before the change edited it — pre-existing, file it.
+- *Precedent:* a contract change that gave the behaviour list's simplest-first order an exception
+  for one thin path through every layer, leaving five agent files that restated the order as plain
+  simplest first; and two stack debuggers each carrying the same working-mode paragraph.
 
 ** AG-008 — A durable citation that carries a line number instead of a section heading or symbol
 
