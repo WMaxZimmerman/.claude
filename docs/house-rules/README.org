@@ -657,7 +657,7 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:python.org::*PY-044 — A =str= field whose valid values live in a comment][PY-044]] — A =str= field whose valid values live in a comment
 - [[file:python.org::*PY-045 — =print= for logging][PY-045]] — =print= for logging
 - [[file:python.org::*PY-046 — Unstructured logging where the repo uses =structlog=][PY-046]] — Unstructured logging where the repo uses =structlog=
-- [[file:python.org::*PY-047 — An exception logged as ~str(exc)~ or without =exc_info=][PY-047]] — An exception logged as ~str(exc)~ or without =exc_info=
+- [[file:python.org::*PY-047 — An exception logged as ~str(exception)~ or without =exc_info=][PY-047]] — An exception logged as ~str(exception)~ or without =exc_info=
 - [[file:python.org::*PY-048 — Internal names, jargon, or a stiff tone in user-facing messages][PY-048]] — Internal names, jargon, or a stiff tone in user-facing messages
 - [[file:python.org::*PY-049 — Lint or type-check violations visible on inspection][PY-049]] — Lint or type-check violations visible on inspection
 - [[file:python.org::*PY-050 — Blocking I/O inside =async def=][PY-050]] — Blocking I/O inside =async def=
