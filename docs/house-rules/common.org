@@ -131,6 +131,62 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   locals; a logger call whose message template stays inline at the call.
 - *Source:* Clean Code, ch. 17 "Smells and heuristics".
 
+** CM-038 — Code the change left unused or unreachable
+
+- *Severity:* Smell
+- *Applies to:* new or touched code, every stack, and code elsewhere that the change left with
+  nothing using it or no way to reach it: a function whose last caller the change removed is the
+  change's finding, though its own lines are untouched. No stack rule is its stack form. Stack rules
+  grade cases of it at their own severity and are cited in place of this rule where they grade the
+  case: =csharp.org= CS-099 (a =using= the change left unused) and =dockerfile.org= DK-024 (an
+  unused =# syntax= directive), both Suggestion; =csharp.org= CS-037 (an unused =WithReference=)
+  and CS-102 (a =catch= arm for a failure the called code cannot produce), =blazor.org= BZ-081 (a
+  style rule no markup matches), =helm-chart.org= HC-039 (an unreferenced values key),
+  =python.org= PY-049 (an unused import the repo's linter reports), and =terraform.org= TF-013 (an
+  =import= block left after the import is done).
+- *Rule:* Code that nothing uses or nothing can reach, written by the change or left so by it: a
+  function, method, type, field, constant, variable, parameter, import, configuration key, or
+  template that nothing reads or calls any more; a branch whose condition can never hold;
+  statements after a =return= or a =throw=. Every reader pays to work out that it does nothing, and
+  a later reader cannot tell code waiting for a caller from code whose caller is gone. Delete it in
+  the same change; git is the history. Code meant for work still to come lands with that work, not
+  ahead of it.
+- *Not a finding:*
+  - A check on a state the code's own logic rules out, which =common.org= CM-032 asks for; the
+    throwing catch-all arm over a closed type hierarchy (=common.org= CM-007); and the arm that hands
+    a value to a =never= check or to =assert_never= (=common.org= CM-033). Each exists to fail loudly
+    if the belief behind it is ever wrong: that it never runs is its purpose, not a sign that it is
+    dead.
+  - A check on data from outside the code's control, which is never unreachable however its
+    producer behaves today (=common.org= CM-022, =csharp.org= CS-102).
+  - Commented-out code, which is =common.org= CM-002's subject.
+  - A parameter the body does not read, where a stack rule or a fixed signature requires it: the
+    =CancellationToken= a method keeps and cannot pass on (=csharp.org= CS-090); a parameter of an
+    override, of an interface member the code implements, or of a callback whose shape the framework
+    sets; a discard the language provides (=_=).
+  - Code a framework, serializer, or tool reaches by name or convention rather than through a call a
+    text search finds: a member a template binds, a =[JSInvokable]= method, a controller action or
+    route handler, a test framework's fixture, a type the container resolves, a property the
+    serializer reads.
+  - Code something outside the repo depends on: an entry-point invocation other repos depend on
+    (=python.org= PY-062), a published package's public members, a name a module exports for other
+    code to import.
+  - A build =ARG= the pipeline or workflow passes, kept while it is passed (=dockerfile.org= DK-036,
+    =github-actions.org= GA-044), whether or not the Dockerfile reads it yet.
+  - A values key that feeds per-cluster settings to a runner or workflow and appears nowhere else in
+    the chart (=helm-chart.org= Calibration).
+  - A =moved {}= or =removed {}= block, which =terraform.org= TF-012 keeps as a state-management
+    contract after it has run.
+  - A type or member marked =[Obsolete]= and kept on purpose until its callers retire (=csharp.org=
+    CS-093): its callers still use it.
+  - Code a test-first cycle declared for its test while the behavior list still holds the item that
+    puts it to use (=~/.claude/docs/mz-suite.org=, section "Tests drive the design"): a declaration
+    made only to compile, or a function whose only caller so far is its test. Still unused when the
+    list is done, it is this rule's finding.
+  - Pre-existing dead code the change neither wrote nor left dead — drift, surfaced once per CM-005.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 17 "Smells and heuristics".
+
 * Duplication
 
 ** CM-006 — One business rule, one function, when the two copies sit in different projects or stacks
@@ -599,6 +655,43 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   - Generated code, such as an EF migration (=csharp.org= Calibration).
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 3 "Functions".
+
+** CM-039 — A function that returns from more than one place
+
+- *Severity:* Smell
+- *Applies to:* new or touched code in C#, Razor =@code=, TypeScript, and Python — the stacks whose
+  code declares functions. A shell script in a Dockerfile, a chart, or a pipeline is outside it. =csharp.org= (CS-015) and =blazor.org= (BZ-060) are its stack forms; each
+  takes this rule's carve-outs besides its own. Every other stack in scope takes the rule
+  unmodified.
+- *Rule:* A function or method with more than one =return= statement, so a reader has to find every
+  exit to know what it returns. One =return= at the end: build the result in a local and return it
+  once; use a conditional or switch expression, or, in Python, a =match= statement that sets the
+  local in each arm; or move a branch into a function of its own, placed where the stack's own rules
+  put an extracted function (=csharp.org= CS-014 and CS-018, =blazor.org= BZ-059, =angular.org=
+  NG-028, =python.org= PY-038). One =return= is the target, and an exception is explained and
+  defended: where the single-return form is clearly harder to read, the early =return= may stay, and
+  the reason is given where a reviewer reads it — the writer names the kept =return= and why in its
+  cycle report, and a reviewer who waives the finding says why in the review. The reason never goes
+  in a comment (=common.org= CM-003).
+- *Not a finding:*
+  - A guard at the top of the function that exits before its main work begins, and a run of such
+    guards one after another: =if (cond) return x;= in C#, whose shape =csharp.org= CS-108 governs;
+    =if not items: return []= in Python; =if (!order) return;= in TypeScript. This rule governs how
+    the function returns its main result, not its guards.
+  - A =throw= or =raise=, wherever it sits — an argument guard, the required-value guard of
+    =common.org= CM-009, the check =common.org= CM-032 asks for, the throwing catch-all arm of
+    =common.org= CM-007 — and a =continue= or =break= inside a loop. None of them is a =return=.
+  - A =return= a stack rule requires or permits beside the main one: the discard of a stale result
+    after an await (=blazor.org= BZ-082); in a non-=async= Task-returning member, the failure handed
+    back on the task from a =catch= (=csharp.org= CS-079) and the cancelled task returned before a
+    call the token cannot reach (=csharp.org= CS-090). Where one applies, the stack rule wins.
+  - A =return= inside a nested function, a lambda, or a callback, which belongs to that function and
+    not to the one around it.
+  - Generated code, such as an EF migration (=csharp.org= Calibration).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 3 "Functions". The suite goes further than the book: the book holds
+  that one exit matters little in a small function and allows early returns there; this rule keeps
+  one =return= as the target in every function and asks each exception to be defended.
 
 * Errors and resources
 

@@ -12,7 +12,7 @@ section "The house-rules registry".
 | [[file:angles.org][angles.org]] | Attack angles (A) | 29 |
 | [[file:angular.org][angular.org]] | Angular house rules (NG) | 47 |
 | [[file:blazor.org][blazor.org]] | Blazor house rules (BZ) | 86 |
-| [[file:common.org][common.org]] | Common house rules (CM) | 37 |
+| [[file:common.org][common.org]] | Common house rules (CM) | 39 |
 | [[file:csharp.org][csharp.org]] | C# / .NET house rules (CS) | 109 |
 | [[file:dockerfile.org][dockerfile.org]] | Dockerfile house rules (DK) | 56 |
 | [[file:github-actions.org][github-actions.org]] | GitHub Actions house rules (GA) | 44 |
@@ -20,7 +20,7 @@ section "The house-rules registry".
 | [[file:pipeline.org][pipeline.org]] | Azure Pipelines house rules (PL) | 58 |
 | [[file:python.org][python.org]] | Python house rules (PY) | 84 |
 | [[file:terraform.org][terraform.org]] | Terraform house rules (TF) | 32 |
-| Total | | 659 |
+| Total | | 661 |
 
 Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 
@@ -221,6 +221,7 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:common.org::*CM-002 — No commented-out code or markup][CM-002]] — No commented-out code or markup
 - [[file:common.org::*CM-003 — No comments at all, every stack][CM-003]] — No comments at all, every stack
 - [[file:common.org::*CM-004 — Magic numbers and strings carrying business meaning][CM-004]] — Magic numbers and strings carrying business meaning
+- [[file:common.org::*CM-038 — Code the change left unused or unreachable][CM-038]] — Code the change left unused or unreachable
 - [[file:common.org::*CM-006 — One business rule, one function, when the two copies sit in different projects or stacks][CM-006]] — One business rule, one function, when the two copies sit in different projects or stacks
 - [[file:common.org::*CM-033 — The same switch over one type's cases, written out in two or more places][CM-033]] — The same switch over one type's cases, written out in two or more places
 - [[file:common.org::*CM-007 — A load-bearing path the change depends on carries a test before the commit][CM-007]] — A load-bearing path the change depends on carries a test before the commit
@@ -238,6 +239,7 @@ Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 - [[file:common.org::*CM-018 — A function that both changes state and answers a question][CM-018]] — A function that both changes state and answers a question
 - [[file:common.org::*CM-019 — A complex condition left unnamed, or a condition stated in the negative][CM-019]] — A complex condition left unnamed, or a condition stated in the negative
 - [[file:common.org::*CM-035 — A function that declares more than three parameters][CM-035]] — A function that declares more than three parameters
+- [[file:common.org::*CM-039 — A function that returns from more than one place][CM-039]] — A function that returns from more than one place
 - [[file:common.org::*CM-020 — An error that does not say what was attempted and why it failed][CM-020]] — An error that does not say what was attempted and why it failed
 - [[file:common.org::*CM-021 — A collection returned as null where empty would mean none][CM-021]] — A collection returned as null where empty would mean none
 - [[file:common.org::*CM-022 — Outside data used before a check where it enters, or a check repeated inside][CM-022]] — Outside data used before a check where it enters, or a check repeated inside

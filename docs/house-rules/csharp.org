@@ -547,13 +547,15 @@ a rule would ask for — a stated rationale — would be a comment, which CM-003
 
 - *Severity:* Smell
 - *Applies to:* new or touched code only
-- *Rule:* Multiple =return= statements in a new or touched method. One =return= at the end: build
-  the result in a local, use a conditional / switch expression, or extract the branch into an
-  injected helper (CS-014). Waive only when the single-return form is clearly less readable, and
-  say why in the finding (writers name the kept early return in the cycle report).
+- *Rule:* =common.org= CM-039 (a function that returns from more than one place), in C#: multiple
+  =return= statements in a new or touched method. One =return= at the end: build the result in a
+  local, use a conditional / switch expression, or extract the branch into an injected helper
+  (CS-014). Waive only when the single-return form is clearly less readable, and say why in the
+  finding (writers name the kept early return in the cycle report).
 - *Not a finding:* argument-validation =throw= statements at the top are not returns. An early-exit
   guard clause at the top of a method — =if (cond) return x;= — is not a second =return=: this rule
-  governs how the method's main result is returned, and CS-108 governs the guard's shape.
+  governs how the method's main result is returned, and CS-108 governs the guard's shape. The
+  carve-outs of CM-039 apply as well.
 - *Precedent:* none yet
 
 ** CS-016 — Name predicts behavior — methods, locals, and parameters alike
