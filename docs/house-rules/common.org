@@ -790,7 +790,8 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 
 ** CM-042 — Layout that departs from the one format the repo keeps
 
-- *Severity:* Suggestion
+- *Severity:* Smell where the configured tool's check fails the build, the CI, or a commit hook;
+  Suggestion otherwise
 - *Applies to:* new or touched code, every stack. No stack rule is its stack form. =python.org=
   PY-049 grades a Python lint or type-check violation at its own severity and is cited in place of
   this rule there. The stack layout rules grade a point no configured tool fixes: =csharp.org=
