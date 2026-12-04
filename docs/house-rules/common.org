@@ -136,9 +136,10 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Severity:* Smell
 - *Applies to:* new or touched code, every stack, and code elsewhere that the change left with
   nothing using it or no way to reach it: a function whose last caller the change removed is the
-  change's finding, though its own lines are untouched. No stack rule is its stack form. Stack rules
-  grade cases of it at their own severity and are cited in place of this rule where they grade the
-  case: =csharp.org= CS-099 (a =using= the change left unused) and =dockerfile.org= DK-024 (an
+  change's finding, though its own lines are untouched. That reach stops where a stack rule's
+  carve-out leaves untouched code alone (see Not a finding). No stack rule is its stack form. Stack
+  rules grade cases of it at their own severity and are cited in place of this rule where they grade
+  the case: =csharp.org= CS-099 (a =using= the change left unused) and =dockerfile.org= DK-024 (an
   unused =# syntax= directive), both Suggestion; =csharp.org= CS-037 (an unused =WithReference=)
   and CS-102 (a =catch= arm for a failure the called code cannot produce), =blazor.org= BZ-081 (a
   style rule no markup matches), =helm-chart.org= HC-039 (an unreferenced values key),
@@ -183,6 +184,12 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     puts it to use (=~/.claude/docs/mz-suite.org=, section "Tests drive the design"): a declaration
     made only to compile, or a function whose only caller so far is its test. Still unused when the
     list is done, it is this rule's finding.
+  - Untouched code the change left unused or unreachable, where a stack rule's carve-out leaves it
+    alone: an unused =using= in a file the change did not touch (=csharp.org= CS-099), handling the
+    change does not touch (=csharp.org= CS-102), and an unreachable style rule in a stylesheet the
+    change does not touch (=blazor.org= BZ-081). Those carve-outs govern, and the change is not
+    asked to sweep them. A function, method, helper, field, or type the change left dead stays this
+    rule's finding though its lines are untouched.
   - Pre-existing dead code the change neither wrote nor left dead — drift, surfaced once per CM-005.
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 17 "Smells and heuristics".
@@ -660,9 +667,9 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 
 - *Severity:* Smell
 - *Applies to:* new or touched code in C#, Razor =@code=, TypeScript, and Python — the stacks whose
-  code declares functions. A shell script in a Dockerfile, a chart, or a pipeline is outside it. =csharp.org= (CS-015) and =blazor.org= (BZ-060) are its stack forms; each
-  takes this rule's carve-outs besides its own. Every other stack in scope takes the rule
-  unmodified.
+  code declares functions. A shell script in a Dockerfile, a chart, or a pipeline is outside it.
+  =csharp.org= (CS-015) and =blazor.org= (BZ-060) are its stack forms; each takes this rule's
+  carve-outs besides its own. Every other stack in scope takes the rule unmodified.
 - *Rule:* A function or method with more than one =return= statement, so a reader has to find every
   exit to know what it returns. One =return= at the end: build the result in a local and return it
   once; use a conditional or switch expression, or, in Python, a =match= statement that sets the
