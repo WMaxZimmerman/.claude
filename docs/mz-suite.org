@@ -250,7 +250,10 @@ existing test still passes, which the next red then uses.
 - *The behavior list.* The main agent splits a piece of work by stack and hands each part, with
   the request's acceptance criteria, to that stack's test writer. The test writer writes the
   part's behavior list: the behaviors in plain words, in the order the tests will take them,
-  simplest first, naming no function, type, or file. It keeps the list in every hand-off —
+  simplest first, naming no function, type, or file. Where the work spans more than one stack,
+  the first item of each list is that stack's share of one thin path a user or caller can
+  exercise through every layer the work touches, the path the main agent names when it splits
+  the work; after that item, the list goes simplest first. It keeps the list in every hand-off —
   done, next, and still to come — and adds, drops, or reorders an item only by saying so there.
   For substantial work the Plan pass attacks the list before the first test: the main agent asks
   the test writer for the list alone, and it hands back the list and writes no test. The writer
@@ -382,11 +385,18 @@ Every accumulated finding plus the main agent's disposition of each goes to =mz-
   =~/.claude/aptitude/<repo-key>.org= and confirm it covers the current commit-author identity.
   If it is missing or for someone else, invoke =mz-aptitude-scout=. Pitch explanations to it.
 - *Splitting the work*, before the first test-first cycle of a piece of work: split it by stack
-  and hand each part, with the request's acceptance criteria, to that stack's test writer (Tests
-  drive the design).
+  and hand each part, with the request's acceptance criteria — what will be true when the work
+  is done, and where it stops — to that stack's test writer (Tests drive the design). Where the
+  request states no acceptance criteria, ask Max what done means before the split. Where the
+  work spans more than one stack, name to each test writer the one thin path through every
+  layer that its list's first item is its share of.
 - *Plan pass*, on demand before a substantial piece of work: =mz-devils-advocate= attacks the
   plan, and the test writers' behavior lists with it; its =P-n= challenges carry into the gate.
-  On GitHub, hand it =mz-gh-scout='s search of open =tech-debt= issues for the files the plan
+  Hand it the acceptance criteria settled when the work was split (Splitting the work), and the
+  thin path named there where the work spans more than one stack; where no split ran, hand it
+  the request's acceptance criteria, asking Max what done means first where the request states
+  none. Hand it too the constraints the plan works under, each with where it comes from. On
+  GitHub, hand it =mz-gh-scout='s search of open =tech-debt= issues for the files the plan
   names; put each pull-in it proposes to Max one at a time.
 - *Blazor work.* Before =mz-blazor-writer='s first cycle in a project that references no
   UI component library, MudBlazor or another, and whose repo contract records no UI-library decision, hand it
