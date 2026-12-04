@@ -353,6 +353,16 @@ Every accumulated finding plus the main agent's disposition of each goes to =mz-
   integration branch without a =Gate: CLEAR= ruling.
 - A suspicion no agent could trace to a path and a reachable trigger is not a finding: it goes
   under =### Could not trace=, with no gate weight, and is never fixed, filed, or put to Max.
+- A ruling the gate cannot make because a text it needs is not in hand — the wording of an =AG=
+  rule, which only the auditor that reviewed the file it is about may quote, or =common.org=
+  itself — is *Held for input*. It blocks the gate but is not a wait for Max: the main agent
+  fetches the quote, or has =common.org= restored, and the gate re-checks. To keep it rare, when the main agent's disposition sets
+  an =AG= rule against another rule — rejecting a finding under an =AG= rule, or rejecting another
+  finding by citing one — it first asks that auditor for the =AG= rule's text, pasted whole, and
+  hands the quote to the gate with the disposition. Asked for one =AG= rule by id, the auditor
+  reads =agents.org= from disk on that run and returns its =Repo contract:= line, then that rule's
+  entry whole and verbatim — heading line through =Precedent= field — in one fenced block, and
+  nothing else; where the file or the rule is missing, it says so in one line.
 
 * Review scope
 
