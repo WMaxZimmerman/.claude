@@ -159,13 +159,13 @@ These are not yours to write — hand off and resume on consuming code:
 With the repo's request-context dependency in place of `RequestContext`:
 
 ```python
-def do_foo(ctx: RequestContext, body: FooRequest) -> FooResponse: ...
+def do_foo(context: RequestContext, body: FooRequest) -> FooResponse: ...
 
 
 @router.post("/", response_model=FooResponse)
-def foo(body: FooRequest, ctx: RequestContextDep) -> FooResponse:
+def foo(body: FooRequest, context: RequestContextDependency) -> FooResponse:
     try:
-        return foo_service.do_foo(ctx, body)
+        return foo_service.do_foo(context, body)
     except FooConflict as exception:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exception)) from exception
 ```
