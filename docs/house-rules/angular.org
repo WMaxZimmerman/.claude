@@ -346,8 +346,9 @@ unless the entry states otherwise.
 - *Severity:* Smell
 - *Applies to:* new or touched code
 - *Rule:* =common.org= CM-012 (a name that does not reveal what the thing is for) and CM-015 (a
-  function that does something its name does not say), in Angular: functions whose name doesn't
-  predict their behavior, or whose behavior leaks beyond what the name implies. Rename or split.
+  function that does something its name does not say), in Angular: a name — of a class, function,
+  method, variable, parameter, input, output, or signal — that does not say what the thing is for;
+  or a function whose behavior leaks beyond what its name implies. Rename or split.
 - *Not a finding:* the carve-outs of CM-012 and CM-015.
 - *Precedent:* none yet
 
@@ -412,10 +413,11 @@ unless the entry states otherwise.
 
 - *Severity:* Smell
 - *Applies to:* all test code, including a legacy subtree
-- *Rule:* A single =it= covering multiple unrelated behaviors (one test that types into a field
-  AND clicks submit AND asserts navigation AND asserts an error message for a separate condition).
-  Split.
-- *Not a finding:* none.
+- *Rule:* =common.org= CM-045 (a test that checks more than one idea), in Angular: a single =it=
+  covering unrelated behaviors (one test that submits a valid form and asserts navigation, then
+  submits an invalid one and asserts an error message). Split, each =it= named for its own behavior
+  (NG-042).
+- *Not a finding:* the carve-outs of CM-045.
 - *Precedent:* none yet
 
 ** NG-033 — Builders over =as Type= fabrication in tests
