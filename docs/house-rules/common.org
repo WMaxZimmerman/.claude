@@ -700,6 +700,127 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   that one exit matters little in a small function and allows early returns there; this rule keeps
   one =return= as the target in every function and asks each exception to be defended.
 
+** CM-040 — A function placed above its caller, so the file does not read top to bottom
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched code in C#, Razor =@code=, TypeScript, and Python — the stacks
+  whose code declares functions. Configuration, markup, and the scripts in a Dockerfile, a chart,
+  or a pipeline are outside it: the order of their steps and blocks is what they do, or a stack
+  rule sets it (=dockerfile.org= DK-006, =helm-chart.org= HC-055, =pipeline.org= PL-055,
+  =terraform.org= TF-029). The rule orders what each stack keeps in the file. In C# a class keeps
+  no private methods (=csharp.org= CS-014, =blazor.org= BZ-059), so in a C# file this rule orders
+  what the file does keep: its public members, where one calls another. CS-014 stays a C#-only rule
+  and is not this rule's stack form; no stack rule is. Where an extracted function goes — another
+  class, an injectable helper, module level — is the stack's own rules' to say (=common.org=
+  CM-016); this rule says only where in its file it sits, and never asks for a private method so
+  that a file can read top to bottom.
+- *Rule:* A function or method placed above the function that calls it, or well below it after
+  code it has nothing to do with, so a reader meets a detail before the step that needs it and has
+  to jump around the file to follow one call. A file reads top to bottom, from the most general
+  step down to the detail: each function is followed by the functions it calls, one level of detail
+  lower. Put a new function just below the first function that calls it. A function several others
+  call sits below the first of them, or after all of them.
+- *Not a finding:*
+  - An order the language requires, where a name used while the file loads is defined above that
+    use: in Python, a decorator, a base class, a default argument value, or a type a model's field
+    names, where it is evaluated when the class or function is defined; in TypeScript, a =const=
+    function or a class that module-level code uses while the module loads; in C#, type
+    declarations, which the compiler puts after top-level statements.
+  - An order a stack rule sets for what a file holds: a single-implementation interface above its
+    implementation (=csharp.org= CS-017, =blazor.org= BZ-061); a Razor file's directives, then its
+    markup, then =@code= at the bottom (=blazor.org= BZ-002).
+  - Members that are not functions — fields, constants, properties, injected dependencies,
+    constructors — which sit where the stack's conventions put them, as a test class's fields and
+    constructor do before its tests (=csharp.org= CS-061, =blazor.org= BZ-066) and a spec's
+    =beforeEach= before its tests (=angular.org= NG-041). This rule orders functions and methods
+    only; a private computed property =csharp.org= CS-014 permits is a property.
+  - An order the repo's configured linter or analyzer enforces, such as public members before
+    private ones (=common.org= CM-042).
+  - A function no code in the file calls — an entry point, a route handler, a lifecycle hook, an
+    event handler bound in markup, a test — whose place among its peers this rule does not set.
+  - A nested function, a lambda, or a callback, which sits where it is used.
+  - Pre-existing functions the change did not add or move — drift, surfaced once per CM-005. A
+    targeted edit that follows the file's existing order is not a finding (CM-005).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 3 "Functions".
+
+* Formatting
+
+** CM-041 — A variable declared far from its use, or ideas run together with no blank line between
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched code in C#, Razor =@code=, TypeScript, and Python — the stacks
+  whose functions run statements one after another. Configuration, markup, and the scripts in a
+  Dockerfile, a chart, or a pipeline are outside it; where their blocks go is their own stack
+  rules' to say (=helm-chart.org= HC-055, =pipeline.org= PL-055, =terraform.org= TF-029 and
+  TF-031). No stack rule is its stack form. =common.org= CM-004's method-local default is this
+  rule's case for a constant and is cited in place of this rule there. Whether a caller sits just
+  above what it calls is =common.org= CM-040's subject, not this rule's.
+- *Rule:* Code that belongs together kept apart, or code that does not belong together run into
+  one block: a local variable declared well above its first use, with statements between that do
+  not touch it, so a reader carries it across lines that have nothing to do with it; a function's
+  steps run together with no blank line where one idea ends and the next begins; or the lines of
+  one idea split by blank lines. Declare a variable just above the line that first uses it. Keep
+  the lines of one idea together, and set each idea apart from the next with one blank line.
+- *Not a finding:*
+  - A variable declared before a block so the code after the block can read it — assigned in each
+    branch, in a loop, or in a =try= — such as the local =common.org= CM-039 builds and returns
+    once.
+  - A test's arrange, act, and assert, where =expected= is set in the arrange and read in the
+    assertion (=csharp.org= CS-061, =angular.org= NG-041, =python.org= PY-076).
+  - A declaration a stack rule or the language puts at the top of a file or a type, away from its
+    use: imports and =using= directives (=csharp.org= CS-048, =blazor.org= BZ-074 and BZ-077,
+    =angular.org= NG-047, =python.org= PY-049); a Razor file's =@inject= directives (=blazor.org=
+    BZ-002); fields, injected dependencies, and component inputs, and a test class's mocks and
+    system under test (=csharp.org= CS-049 and CS-061, =blazor.org= BZ-066, =angular.org= NG-041).
+  - A constant =common.org= CM-004 lets sit away from its use: a test class's fixture constants at
+    class level, the constants at the top of an Aspire AppHost =Program.cs=, and a constant widened
+    once a second consumer exists. A screen string kept once in the shared test-constants class
+    (=blazor.org= BZ-085); a pytest fixture kept in =conftest.py=, and the module-level payload
+    constant of a shape-snapshot test (=python.org= PY-071).
+  - The blank lines a stack rule sets: consecutive guards grouped with no blank line between them
+    (=csharp.org= CS-108); a Razor file's =@using= block with no blank line inside it (=blazor.org=
+    BZ-077). The blank lines a configured formatter adds or removes (=common.org= CM-042).
+  - Pre-existing code the change did not write — drift, surfaced once per CM-005.
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 5 "Formatting".
+
+** CM-042 — Layout that departs from the one format the repo keeps
+
+- *Severity:* Suggestion
+- *Applies to:* new or touched code, every stack. No stack rule is its stack form. =python.org=
+  PY-049 grades a Python lint or type-check violation at its own severity and is cited in place of
+  this rule there. The stack layout rules grade a point no configured tool fixes: =csharp.org=
+  CS-029, CS-030, CS-031, CS-048, and CS-108, and the no-line-length-cap line of its Calibration;
+  =blazor.org= BZ-002, BZ-054, BZ-055, BZ-056, BZ-074, and BZ-077; =angular.org= NG-047;
+  =helm-chart.org= HC-052 and HC-055; =terraform.org= TF-029; =dockerfile.org= DK-052 and DK-053;
+  =pipeline.org= PL-055.
+- *Rule:* Code the change wrote in a layout other than the one format the repo keeps. Formatting
+  is the team's rule, not each author's, and a tool applies it. Where the repo configures a
+  formatter or linter and runs it — the repo contract names the command, or the build, the CI, or
+  a commit hook runs it — that tool is the authority on what it checks. Code the formatter would
+  rewrite, or the linter reports, is the finding: run the tool before review and keep what it
+  writes. A lint failure stays a finding. What the tool fixes on its own — the formatter's output,
+  the linter's automatic fixes — a reviewer does not grade by hand: it never asks for a layout the
+  tool would undo, and never flags one the tool produced, even where a stack layout rule (Applies
+  to) asks for another. Where the repo runs no such tool, or its tool leaves a point alone, the
+  stack layout rules grade that point; where none of them speaks, new code follows the layout of
+  the file around it.
+- *Not a finding:*
+  - A repo that runs no formatter or linter, for lacking one. This rule never asks for one to be
+    added.
+  - Lines the change did not write that the tool would change: they are not reformatted in
+    passing. A reformat of a whole file or tree is a change of its own (=angles.org= A-28).
+  - A directive that tells the tool to skip a line — =// prettier-ignore=, =# noqa=,
+    =# type: ignore[...]=, =# tflint-ignore= — which the stack's comment rule does not count as a
+    comment; whether the warning it suppresses was justified is graded on its own (=python.org=
+    PY-003 and PY-049, =angular.org= NG-048, =terraform.org= TF-032, =helm-chart.org= HC-060,
+    =github-actions.org= GA-041, =dockerfile.org= DK-056).
+  - Generated code the stack keeps as its tool writes it: EF migration content (=csharp.org=
+    Calibration) and Alembic's generated content (=python.org= PY-003).
+- *Precedent:* none yet
+- *Source:* Clean Code, ch. 5 "Formatting".
+
 * Errors and resources
 
 ** CM-020 — An error that does not say what was attempted and why it failed
