@@ -420,7 +420,10 @@ that returns a =Task= on every implementation is not in question, so CS-090 appl
   exist, and an arranged impossible failure is the only thing keeping such a message alive. Remove
   the arm or the clause; delete the test, or rearrange it to a failure the real collaborator can
   produce. CS-094 is the opposite question at the same boundary: that rule grades failures the
-  terminus *can* throw and nothing converts, this one grades handling for failures it *cannot*.
+  terminus *can* throw and nothing converts, this one grades handling for failures it *cannot*. A
+  case of =common.org= CM-038 (code nothing can reach), graded at this rule's severity. It never
+  removes a check =common.org= CM-032 asks for on a state the code's own logic rules out; such a
+  check handles no failure.
 - *Not a finding:* a check on outside data — a vendor response, a stored value, a request, a
   configuration value — which is never impossible however the producer is written today: the
   outside party can send anything. A failure the called code can produce on some path, however
@@ -509,8 +512,9 @@ a rule would ask for — a stated rationale — would be a comment, which CM-003
 - *Severity:* Smell
 - *Applies to:* new or touched code only
 - *Rule:* =common.org= CM-016 (a function that does more than one thing, or works at more than one
-  level of detail), in C#: functions doing multiple things or spanning many logical steps. Break
-  into smaller, single-purpose functions.
+  level of detail), in C#: a method doing more than one thing, or mixing high-level steps with the
+  low-level detail of one of them. Split into methods that each do one thing, placed as CS-014 and
+  CS-018 say.
 - *Not a finding:* an EF projection repeating a sub-expression where extracting it into a method
   would stop the projection translating to SQL — a method call inside the expression tree is not
   translatable. Still flag a repeated sub-expression that could be a named =Expression= declared
@@ -555,9 +559,10 @@ a rule would ask for — a stated rationale — would be a comment, which CM-003
 - *Applies to:* new or touched code only
 - *Rule:* =common.org= CM-039 (a function that returns from more than one place), in C#: multiple
   =return= statements in a new or touched method. One =return= at the end: build the result in a
-  local, use a conditional / switch expression, or extract the branch into an injected helper
-  (CS-014). Waive only when the single-return form is clearly less readable, and say why in the
-  finding (writers name the kept early return in the cycle report).
+  local, use a conditional / switch expression, or extract the branch to where CS-014 and CS-018
+  place an extracted method — an injected helper, or a =public static= class for a total function
+  of its arguments. Waive only when the single-return form is clearly less readable, and say why
+  in the finding (writers name the kept early return in the cycle report).
 - *Not a finding:* argument-validation =throw= statements at the top are not returns. An early-exit
   guard clause at the top of a method — =if (cond) return x;= — is not a second =return=: this rule
   governs how the method's main result is returned, and CS-108 governs the guard's shape. The
@@ -570,9 +575,10 @@ a rule would ask for — a stated rationale — would be a comment, which CM-003
 - *Applies to:* new or touched code only
 - *Rule:* =common.org= CM-012 (a name that does not reveal what the thing is for) and CM-015 (a
   function that does something its name does not say), in C#: a name that doesn't predict what the
-  thing holds or does, or behavior that leaks beyond what the name implies. Methods, local variables, and parameters are all in scope: with CM-003 in
-  force the name is the entire explanation a reader gets, so a local that asserts something untrue
-  of its own value is the same finding as a misnamed method. A name describing an ordering or
+  thing holds or does, or behavior that leaks beyond what the name implies. Methods, local
+  variables, and parameters are all in scope: with CM-003 in force the name is the entire
+  explanation a reader gets, so a local that asserts something untrue of its own value is the same
+  finding as a misnamed method. A name describing an ordering or
   threshold relation (=...IsBeyond...=, =...IsAbove...=, =...After...=) is checked against the
   underlying values rather than against the reader's intuition. One bounded case extends past code
   elements to prose: a diagnostic or exception message that *interpolates an identifier and labels
