@@ -22,7 +22,7 @@ section "The house-rules registry".
 | [[file:terraform.org][terraform.org]] | Terraform house rules (TF) | 32 |
 | Total | | 670 |
 
-Glossary: [[file:glossary.org][glossary.org]] — 48 terms.
+Glossary: [[file:glossary.org][glossary.org]] — 47 terms.
 
 * Agent and skill file house rules (AG)
 

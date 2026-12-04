@@ -49,7 +49,6 @@ never copied here. A single-letter name is listed only where it is a type-parame
 | =Dm= | domain model — a business type | C#, Blazor | =csharp.org= CS-026; =blazor.org= BZ-051 |
 | =Dto= | data transfer object — a controller response | C#, Blazor | =csharp.org= CS-026; =blazor.org= BZ-051 |
 | =env= | environment | Python, Dockerfile, Helm chart, Terraform, GitHub Actions, Azure Pipelines | =terraform.org= TF-027 |
-| =exc= | exception — the exception object an =except ... as exc= clause binds | Python | — |
 | =Guid= | globally unique identifier | C#, Blazor | — |
 | =Html= | HyperText Markup Language | Blazor, Angular | — |
 | =Http= | Hypertext Transfer Protocol | C#, Blazor, Angular, Python, Helm chart | — |
