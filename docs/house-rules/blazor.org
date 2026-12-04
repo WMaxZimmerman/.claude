@@ -62,7 +62,9 @@ their paired test projects for structure and coverage. Not a shared plain-.NET c
 - Where the repo configures and runs a formatter or linter that fixes a layout point (=common.org=
   CM-042 says when), that tool is the authority on the point: BZ-002, BZ-054, BZ-055, BZ-056,
   BZ-074 and BZ-077 grade only what no configured tool fixes, as the CS layout rules do
-  (=csharp.org= Calibration). A lint or analyzer failure stays a finding.
+  (=csharp.org= Calibration). A lint or analyzer report on anything but layout is not graded under
+  CM-042; one that conflicts with a stack rule is put to the user, not graded, and the stack rule
+  stands.
 - Rules lifted from =mz-blazor-writer= house conventions with no reviewer rule yet carry Smell
   severity unless the entry states otherwise.
 

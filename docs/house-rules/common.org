@@ -707,13 +707,14 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   whose code declares functions. Configuration, markup, and the scripts in a Dockerfile, a chart,
   or a pipeline are outside it: the order of their steps and blocks is what they do, or a stack
   rule sets it (=dockerfile.org= DK-006, =helm-chart.org= HC-055, =pipeline.org= PL-055,
-  =terraform.org= TF-029). The rule orders what each stack keeps in the file. In C# a class keeps
-  no private methods (=csharp.org= CS-014, =blazor.org= BZ-059), so in a C# file this rule orders
-  what the file does keep: its public members, where one calls another. CS-014 stays a C#-only rule
-  and is not this rule's stack form; no stack rule is. Where an extracted function goes — another
-  class, an injectable helper, module level — is the stack's own rules' to say (=common.org=
-  CM-016); this rule says only where in its file it sits, and never asks for a private method so
-  that a file can read top to bottom.
+  =terraform.org= TF-029). The rule orders what each stack keeps in the file. Production C# keeps
+  no private methods beyond those =csharp.org= CS-014 and =blazor.org= BZ-059 permit, so in a C#
+  file this rule orders the methods the file does keep: its public members, where one calls
+  another, and the private methods those rules permit, test helpers included. CS-014 stays a
+  C#-only rule and is not this rule's stack form; no stack rule is. Where an extracted function
+  goes — another class, an injectable helper, module level — is the stack's own rules' to say
+  (=common.org= CM-016); this rule says only where in its file it sits, and never asks for a
+  private method so that a file can read top to bottom.
 - *Rule:* A function or method placed above the function that calls it, or well below it after
   code it has nothing to do with, so a reader meets a detail before the step that needs it and has
   to jump around the file to follow one call. A file reads top to bottom, from the most general
@@ -732,8 +733,8 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
   - Members that are not functions — fields, constants, properties, injected dependencies,
     constructors — which sit where the stack's conventions put them, as a test class's fields and
     constructor do before its tests (=csharp.org= CS-061, =blazor.org= BZ-066) and a spec's
-    =beforeEach= before its tests (=angular.org= NG-041). This rule orders functions and methods
-    only; a private computed property =csharp.org= CS-014 permits is a property.
+    =beforeEach= before its tests. This rule orders functions and methods only; a private computed
+    property =csharp.org= CS-014 permits is a property.
   - An order the repo's configured linter or analyzer enforces, such as public members before
     private ones (=common.org= CM-042).
   - A function no code in the file calls — an entry point, a route handler, a lifecycle hook, an
@@ -780,7 +781,9 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
     constant of a shape-snapshot test (=python.org= PY-071).
   - The blank lines a stack rule sets: consecutive guards grouped with no blank line between them
     (=csharp.org= CS-108); a Razor file's =@using= block with no blank line inside it (=blazor.org=
-    BZ-077). The blank lines a configured formatter adds or removes (=common.org= CM-042).
+    BZ-077); the blank line between import groups (=csharp.org= CS-048, =blazor.org= BZ-074,
+    =angular.org= NG-047). The blank lines a configured formatter adds or removes (=common.org=
+    CM-042).
   - Pre-existing code the change did not write — drift, surfaced once per CM-005.
 - *Precedent:* none yet
 - *Source:* Clean Code, ch. 5 "Formatting".
@@ -791,31 +794,40 @@ Python, HCL, CI pipeline YAML, Helm templates and values, Dockerfiles and entryp
 - *Applies to:* new or touched code, every stack. No stack rule is its stack form. =python.org=
   PY-049 grades a Python lint or type-check violation at its own severity and is cited in place of
   this rule there. The stack layout rules grade a point no configured tool fixes: =csharp.org=
-  CS-029, CS-030, CS-031, CS-048, and CS-108, and the no-line-length-cap line of its Calibration;
-  =blazor.org= BZ-002, BZ-054, BZ-055, BZ-056, BZ-074, and BZ-077; =angular.org= NG-047;
+  CS-029, CS-030, CS-031, CS-048, and CS-108, the one-line act of CS-061, and the
+  no-line-length-cap line of its Calibration; =blazor.org= BZ-002, BZ-054, BZ-055, BZ-056, BZ-074,
+  and BZ-077; =angular.org= NG-047; the one-line act of =python.org= PY-076;
   =helm-chart.org= HC-052 and HC-055; =terraform.org= TF-029; =dockerfile.org= DK-052 and DK-053;
   =pipeline.org= PL-055.
 - *Rule:* Code the change wrote in a layout other than the one format the repo keeps. Formatting
   is the team's rule, not each author's, and a tool applies it. Where the repo configures a
   formatter or linter and runs it — the repo contract names the command, or the build, the CI, or
-  a commit hook runs it — that tool is the authority on what it checks. Code the formatter would
-  rewrite, or the linter reports, is the finding: run the tool before review and keep what it
-  writes. A lint failure stays a finding. What the tool fixes on its own — the formatter's output,
-  the linter's automatic fixes — a reviewer does not grade by hand: it never asks for a layout the
-  tool would undo, and never flags one the tool produced, even where a stack layout rule (Applies
-  to) asks for another. Where the repo runs no such tool, or its tool leaves a point alone, the
-  stack layout rules grade that point; where none of them speaks, new code follows the layout of
-  the file around it.
+  a commit hook runs it — that tool is the authority on layout. Code the formatter would rewrite,
+  or the linter reports as a layout fault, is the finding: run the tool before review and keep
+  what it writes. What the tool fixes on its own — the formatter's output, the linter's automatic
+  layout fixes — a reviewer does not grade by hand: it never asks for a layout the tool would
+  undo, and never flags one the tool produced, even where a stack layout rule (Applies to) asks
+  for another. Where the repo runs no such tool, or its tool leaves a point alone, the stack
+  layout rules grade that point; where none of them speaks, new code follows the layout of the
+  file around it. A lint report on anything but layout is not graded under this rule. A lint
+  report that asks for what a stack rule forbids, or forbids what a stack rule requires or
+  permits — a rule demanding doc comments against =csharp.org= CS-027, =blazor.org= BZ-052, or
+  =angular.org= NG-048; a rule against an underscore field prefix against =csharp.org= CS-050; a
+  rule of one type per file against =csharp.org= CS-017 — is put to the user, not graded; the stack
+  rule stands.
 - *Not a finding:*
   - A repo that runs no formatter or linter, for lacking one. This rule never asks for one to be
     added.
   - Lines the change did not write that the tool would change: they are not reformatted in
     passing. A reformat of a whole file or tree is a change of its own (=angles.org= A-28).
   - A directive that tells the tool to skip a line — =// prettier-ignore=, =# noqa=,
-    =# type: ignore[...]=, =# tflint-ignore= — which the stack's comment rule does not count as a
-    comment; whether the warning it suppresses was justified is graded on its own (=python.org=
-    PY-003 and PY-049, =angular.org= NG-048, =terraform.org= TF-032, =helm-chart.org= HC-060,
-    =github-actions.org= GA-041, =dockerfile.org= DK-056).
+    =# type: ignore[...]=, =# tflint-ignore= — in a stack whose comment rule does not count a tool
+    directive as a comment (=python.org= PY-003, =angular.org= NG-048, =terraform.org= TF-032,
+    =helm-chart.org= HC-060, =github-actions.org= GA-041, =dockerfile.org= DK-056); whether the
+    warning it suppresses was justified is graded on its own (=python.org= PY-049). In C#, Blazor,
+    and Azure Pipelines the comment rule counts a directive written as a comment, such as
+    =// csharpier-ignore=, as a comment and still grades it (=csharp.org= CS-027, =blazor.org=
+    BZ-052, =common.org= CM-003, which =pipeline.org= takes unmodified).
   - Generated code the stack keeps as its tool writes it: EF migration content (=csharp.org=
     Calibration) and Alembic's generated content (=python.org= PY-003).
 - *Precedent:* none yet

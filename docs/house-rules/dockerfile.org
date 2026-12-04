@@ -86,7 +86,9 @@ contract" finding that matches a paired update elsewhere is noise.
 
 *Formatter and linter.* Where the repo configures and runs a formatter or linter that fixes a
 layout point (=common.org= CM-042 says when), that tool is the authority on the point: DK-052 and
-DK-053 grade only what no configured tool fixes. A lint or analyzer failure stays a finding.
+DK-053 grade only what no configured tool fixes. A lint or analyzer report on anything but layout
+is not graded under CM-042; one that conflicts with a stack rule is put to the user, not graded,
+and the stack rule stands.
 
 Rules lifted from the Dockerfile writer's house conventions with no reviewer rule yet carry Smell
 severity unless the entry states otherwise.

@@ -34,8 +34,10 @@ falls.
   line-length cap).
 - Where the repo configures and runs a formatter or linter that fixes a layout point (=common.org=
   CM-042 says when), that tool is the authority on the point: CS-029, CS-030, CS-031, CS-048 and
-  CS-108, and the no-line-length-cap line above, grade only what no configured tool fixes. A lint or
-  analyzer failure stays a finding.
+  CS-108, the one-line act of CS-061, and the no-line-length-cap line above, grade only what no
+  configured tool fixes. A lint or analyzer report on anything but layout is not graded under
+  CM-042; one that conflicts with a stack rule is put to the user, not graded, and the stack rule
+  stands.
 - An Aspire AppHost (=*.AppHost/Program.cs= and its =.csproj=) is local-dev orchestration only;
   production runs through whatever deployment the repo uses (Helm, a pipeline, a platform service).
   Don't flag AppHost ports or image tags against production values. A cross-cutting
