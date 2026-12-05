@@ -46,6 +46,8 @@ does the same job, use that one instead, and follow the repo's
 `mz-` agent only for a job nothing else in the session covers.
 Before handing work to an `mz-` agent, read `~/.claude/docs/mz-suite.org`
 and follow it for that work.
+When I say I'm starting a new project or repository, run the new-repo
+check in `~/.claude/docs/mz-suite.org` § Main-agent routines.
 
 I sync `~/.claude/` itself across machines as a separate git repo — so
 new central agents, settings, and hooks travel via that repo. Don't
