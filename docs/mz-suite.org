@@ -41,7 +41,7 @@ Every stack writer, test writer and stack reviewer also reads two glossaries, af
 it reads: the suite glossary, =~/.claude/docs/house-rules/glossary.org=, and the repo's own
 =docs/glossary.md= where that file exists. A writer names new code with the words the glossaries
 give for an idea; a new business term the repo's glossary lacks is proposed in the writer's report
-as a glossary entry, which Max approves before anything writes it. A reviewer grades a name that
+as a glossary entry, which Max approves; =mz-docs-writer= then writes it. A reviewer grades a name that
 contradicts the repo's glossary under =common.org= CM-012. Neither glossary is graded itself, and
 none of these agents writes to the repo's =docs/glossary.md=.
 
@@ -145,6 +145,13 @@ When the main agent is working through the suite, it does not edit these surface
   relevant =git diff= and the rename list from =git diff --name-status -M=, handed over by the
   main agent; the manager holds no shell.
 - *=docs/runbooks/=* → =mz-runbook-manager=.
+- *A repo's documentation pages* — the =.md= and =.org= files in the docs folder its contract
+  names, else =docs/=, and its glossary file and decision records wherever the contract puts them
+  — → =mz-docs-writer=. Not =*ERD*.md= (=mz-erd-writer= for an EF Core =DbContext=, else the main
+  agent), not the repo's own =docs/house-rules/= or =docs/runbooks/= (Reading order), and not
+  =~/.claude/docs/= itself, whose
+  writers are in Where the suite keeps things. A decision record only at Max's ask; a glossary
+  entry only after his approval.
 - *Code in the repo being worked on* → the stack writer for that path, gated by its paired
   reviewer. The pairing is named in each writer's own file. A path no stack agent covers is
   worked by the main agent directly, unless the repo's contract routes it elsewhere.
@@ -218,7 +225,7 @@ review returns no Bug and no Smell the change wrote; otherwise the findings go b
 A fix round is reviewed the same way before it is committed, however small.
 
 Writers with no paired reviewer — =mz-aptitude-scout=, =mz-runbook-manager=,
-=mz-house-rules-manager=, =mz-gh-issue-writer=, =mz-gh-pr-operator=, =mz-erd-writer=, =mz-gtd-assistant= — self-verify
+=mz-house-rules-manager=, =mz-gh-issue-writer=, =mz-gh-pr-operator=, =mz-erd-writer=, =mz-gtd-assistant=, =mz-docs-writer= — self-verify
 against their own conventions.
 
 Inside an agent's run, four things still stop and wait for Max, and nothing else does; this is

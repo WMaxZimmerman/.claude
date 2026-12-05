@@ -29,7 +29,8 @@ not graded against this list.
 * 1. Repository layout
 
 Read by: mz-aptitude-scout, mz-git-historian, mz-runbook-manager, mz-house-rules-manager,
-mz-devils-advocate, mz-skill-builder, mz-gtd-assistant, every stack writer and reviewer.
+mz-devils-advocate, mz-skill-builder, mz-gtd-assistant, mz-docs-writer, every stack writer and
+reviewer.
 
 - The top-level areas of the repo and what each holds. These are the paths =mz-aptitude-scout=
   scores.
@@ -155,7 +156,7 @@ Read by: mz-devils-advocate, every writer and test-writer.
 * 7. Registries and conventions on disk
 
 Read by: mz-runbook-manager, mz-house-rules-manager, mz-devils-advocate, mz-aptitude-scout,
-mz-skill-builder, and every reviewer.
+mz-skill-builder, mz-docs-writer, and every reviewer.
 
 The suite keeps its own registries under =~/.claude/=, not in the repo (=mz-suite.org= § Where the
 suite keeps things): the house-rules registry, the runbooks, and the per-repo aptitude file. A
@@ -168,6 +169,9 @@ repo's contract names none of them, and an =mz-= agent never reads a repo's own
   rule excludes does not reach a commit; =mz-skill-builder='s hand-off has the main agent check
   each file it wrote with =git check-ignore -v <path>=.
 - =handoffs/= for design hand-offs, if the repo uses them. /Optional./
+- Where the repo keeps its documentation pages, its decision records, and its glossary, the
+  naming of its decision-record files, and the format (markdown or org) a new page takes.
+  /Optional — defaults: =mz-docs-writer= § First step on any task./ Read by: mz-docs-writer.
 
 * 8. Main-agent routines the mz agents rely on
 
