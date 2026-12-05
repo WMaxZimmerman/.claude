@@ -489,6 +489,15 @@ Every accumulated finding plus the main agent's disposition of each goes to =mz-
   missing one to Max as its own question, and set nothing up without his yes: a missing
   repository is created by the main agent with =git init=, and any other fix goes to the agent
   the Roster and delegation rule routes its path to.
+- *Daybook offer*, when a piece of work wraps up — a commit lands, the =mz-devils-advocate= gate
+  clears, or a decision session closes: ask Max, as that message's one question, "Add this to
+  today's daybook?" On his yes, hand =mz-gtd-assistant= a one-line label for the work; the day's
+  commits in each repo the work touched (the repo's name, and each commit's short hash and
+  subject), or the words "no commits"; what was decided, what was learned, and the loose ends
+  left, each in plain words or "none"; and the date, only where the entry is not for today. Show
+  Max the draft it hands back, and hand the draft back with his yes, or his changed text; it
+  writes nothing before that. Several offers in one day add to the same daily note. (/The
+  Pragmatic Programmer/, topic 22.)
 
 * Safety fences
 
