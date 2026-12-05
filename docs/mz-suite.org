@@ -204,8 +204,8 @@ When the main agent is working through the suite, it does not edit these surface
   fix round, a later commit — it runs again before the next gate, on those files only.
 - *Tech debt and follow-ups* → GitHub issues, filed by =mz-gh-issue-writer=; see Tracking.
 - *This file and =~/.claude/CLAUDE.md=* → Max, or the main agent at his explicit direction. A
-  change to this file is reviewed by =mz-agent-auditor= in change review before it is committed,
-  as a change to an agent file is.
+  change to this file or to =~/.claude/CLAUDE.md= is reviewed by =mz-agent-auditor= in change
+  review before it is committed, as a change to an agent file is.
 
 Read-only research is fine directly from the main agent. Local-git history beyond the change
 boundary — who introduced a line, bracketing a regression, what changed between two refs —
