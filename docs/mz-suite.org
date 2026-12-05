@@ -116,6 +116,12 @@ the transport (SSH or HTTPS); two differing paths with no origin are put to Max 
 not — and never decided by the agent; when Max answers "same repo", the main agent adds the second
 path to the =- Repo:= line, so the question is not asked again.
 
+In a folder that is not a git repository there is no =<repo-name>= and no =<repo-key>=: the
+aptitude check and every repo-notes read and write wait until the folder is one. Meanwhile the
+main agent hands on that no repo-notes line is recorded, and keeps any answer Max gives that
+would be recorded, hands it on as that line from then on, and writes it once the folder is a
+repository.
+
 Max's GTD workspace, =~/gtd= (=github.com:WMaxZimmerman/gtd=), is the subject of
 =mz-gtd-assistant= and outside =~/.claude/=. Its path and its layout are suite facts in that one
 agent's file, where AG-005 does not grade them; any other =mz-= agent hands GTD work to
