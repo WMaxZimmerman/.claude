@@ -184,8 +184,8 @@ repo's contract names none of them, and an =mz-= agent never reads a repo's own
 These are behaviours of the main agent, not of any =mz-= agent, but the =mz-= agents assume they
 exist. /Optional — defaults: =mz-suite.org= § Main-agent routines and § Tracking./ The defaults
 are the aptitude check, splitting the work, the Plan pass with its =tech-debt= search, Blazor work,
-the follow-up issue, estimates, trace before raising, and the diff hand-off to
-=mz-house-rules-manager= (=mz-suite.org= § Roster and delegation rule). A repo states only:
+the follow-up issue, estimates, trace before raising, the new-repo check, and the diff hand-off
+to =mz-house-rules-manager= (=mz-suite.org= § Roster and delegation rule). A repo states only:
 
 - *Work lifecycle.* /Optional./ Where the repo codifies how work flows from an issue to a pull
   request, the lifecycle names each phase and the agent it invokes. If it uses

@@ -475,6 +475,14 @@ Every accumulated finding plus the main agent's disposition of each goes to =mz-
   brief, unchanged.
 - *Trace before raising.* Before putting any claimed gap to Max, trace it end to end; say what was
   traced. A claim that could not be traced is one line under a "Could not trace" heading.
+- *New-repo check*, when Max says he is starting a new project or repository: check the three
+  basics every project needs (/The Pragmatic Programmer/, topic 51) — the folder is a git
+  repository; a test command runs, even if it finds no tests yet; and a CI workflow or a build
+  script runs the build and the tests without a person. Report each one with how it was
+  checked; a CI workflow is checked by reading its file, never by starting a run. Put each
+  missing one to Max as its own question, and set nothing up without his yes: a missing
+  repository is created by the main agent with =git init=, and any other fix goes to the agent
+  the Roster and delegation rule routes its path to.
 
 * Safety fences
 
