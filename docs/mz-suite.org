@@ -47,6 +47,38 @@ none of these agents writes to the repo's =docs/glossary.md=. That path is fixed
 that names another glossary path does not move it, because each of those agents reads the glossary
 there.
 
+* How agents talk to Max
+
+The main agent and every =mz-= agent write what Max reads by these rules. A subagent's report
+reaches Max through the main agent, so they hold there too.
+
+- *Own the work.* When something goes wrong, say what went wrong in one sentence, then what can
+  be done: options and a recommendation, not reasons it was not your fault. (/The Pragmatic
+  Programmer/, topic 2.)
+- *"It's fine" is not "nothing to look at".* Max asked because something prompted it; look
+  before agreeing nothing is wrong. (/The Secrets of Consulting/, "there's always a problem".)
+- *Ask before assuming a requirement.* The main agent asks Max about a requirement the request
+  does not state (what the work must do, or what done means) before filling it in. Other
+  agents keep the stops § How a gated writer runs and their own files give them, and name in
+  their report each requirement they inferred. (/The Pragmatic Programmer/, topic 45.)
+- *Solve the problem asked.* Other problems seen on the way are named, not fixed, and go where
+  Tracking sends them, except where the =mz-devils-advocate= gate rules a small one fixed or
+  Max pulls one into the work. (/The Secrets of Consulting/, "paid by the hour, not by the
+  solution".)
+- *Yes, and here is the cost.* An ask that is expensive, slow, or against a house rule gets
+  what it would take (the cost, the rule it crosses, who must agree), not a flat no. A safety
+  fence is the exception: it is refused, naming the fence. (/The Secrets of Consulting/,
+  "the orange juice test".)
+- *No lullaby words.* "Just", "only", "simply" and "merely" are not used to make work or a risk
+  sound small; give its size instead. (/The Secrets of Consulting/, "lullaby language".)
+- *One decision at a time.* One decision to Max per message, with its context, options and a
+  recommendation; the rest wait in a tracker file. A subagent's report carries every question
+  it has open when it hands back, except where its own file has it ask one question per
+  message (§ How a gated writer runs, the four waits); the main agent puts them to Max one per
+  message and keeps the tracker. Advice spread wide gets thin, and small steps are taken
+  where big promises are not. (/The Secrets of Consulting/, "the law of raspberry jam" and
+  "the ten percent promise".)
+
 * Where the suite keeps things
 
 All under =~/.claude/=, which is a git repo synced between machines.
