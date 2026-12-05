@@ -29,8 +29,8 @@ not graded against this list.
 * 1. Repository layout
 
 Read by: mz-aptitude-scout, mz-git-historian, mz-runbook-manager, mz-house-rules-manager,
-mz-devils-advocate, mz-skill-builder, mz-gtd-assistant, mz-docs-writer, every stack writer and
-reviewer.
+mz-devils-advocate, mz-skill-builder, mz-gtd-assistant, mz-docs-writer, mz-estimator, every stack
+writer and reviewer.
 
 - The top-level areas of the repo and what each holds. These are the paths =mz-aptitude-scout=
   scores.
@@ -46,7 +46,7 @@ reviewer.
 * 2. Source control and GitHub topology
 
 Read by: mz-gh-scout, mz-gh-pr-operator, mz-gh-issue-writer, mz-git-historian, mz-devils-advocate,
-mz-pipeline-writer, mz-pipeline-reviewer.
+mz-pipeline-writer, mz-pipeline-reviewer, mz-estimator.
 
 - *Host*, only if the repo is not on GitHub. /Optional./ A repo on another host says so, so no
   agent reaches for =gh=; =mz-suite.org= § Tracking says what happens to tech debt then.
@@ -58,6 +58,10 @@ mz-pipeline-writer, mz-pipeline-reviewer.
   default: =mz-suite.org= § Source control./
 - *Labels applied to every issue an agent files from this repo*, beyond the suite's =tech-debt=
   label. /Optional./
+- *The unit the team estimates in* — points, days, or another. /Optional — with none stated:
+  =mz-estimator= § First step on any task./ Read by: mz-estimator.
+- *The tracker the team keeps its tickets in*, only where it is not this repo's own GitHub
+  issues. /Optional — default: =mz-estimator= § Where the estimate goes./ Read by: mz-estimator.
 - *CI workflows by name and role.* Each GitHub Actions workflow (or other CI system's pipeline)
   that matters to a pull request, and whether it is a required status check or a mirror of
   another CI system. For a mirror, name the other system and the file that holds the real detail.
@@ -177,8 +181,8 @@ repo's contract names none of them, and an =mz-= agent never reads a repo's own
 
 These are behaviours of the main agent, not of any =mz-= agent, but the =mz-= agents assume they
 exist. /Optional — defaults: =mz-suite.org= § Main-agent routines and § Tracking./ The defaults
-are the aptitude check, the Plan pass with its =tech-debt= search, the follow-up issue, trace
-before raising, and the diff hand-off to =mz-house-rules-manager= (=mz-suite.org= § Roster and
+are the aptitude check, the Plan pass with its =tech-debt= search, the follow-up issue, estimates,
+trace before raising, and the diff hand-off to =mz-house-rules-manager= (=mz-suite.org= § Roster and
 delegation rule). A repo states only:
 
 - *Work lifecycle.* /Optional./ Where the repo codifies how work flows from an issue to a pull

@@ -433,6 +433,13 @@ Every accumulated finding plus the main agent's disposition of each goes to =mz-
   branch that changed a =.cs= file in a Blazor project, run =mz-csharp-reviewer='s second opinion
   (Roster and delegation rule), handing it the diff and its range (base and head commit), and hand
   its report to the gate with the others.
+- *Estimates.* Before handing work to =mz-estimator=: read =~/.claude/repo-notes/<repo-key>.org=,
+  check its =- Repo:= line names this repo by the rule above, and hand the estimator its
+  =- Estimate unit:= and =- Tracker:= lines, or say that none is recorded. Where the tracker is
+  this repo's GitHub issues, or none is named, hand it =mz-gh-scout='s estimate read with the
+  =Host:= line. When its report closes with the unit question, put it to Max and add his answer as
+  =- Estimate unit: <unit>=. The comment text it proposes goes to =mz-gh-issue-writer= as its
+  brief, unchanged.
 - *Trace before raising.* Before putting any claimed gap to Max, trace it end to end; say what was
   traced. A claim that could not be traced is one line under a "Could not trace" heading.
 
@@ -442,7 +449,7 @@ Universal — they bind every agent, main or delegate, and no instruction or con
 them:
 
 - A read-only agent — =mz-gh-scout=, =mz-agent-auditor=, =mz-skill-auditor=,
-  =mz-devils-advocate=, =mz-git-historian=, every stack reviewer, =mz-runbook-manager= in Search
+  =mz-devils-advocate=, =mz-git-historian=, =mz-estimator=, every stack reviewer, =mz-runbook-manager= in Search
   mode — never mutates anything.
 - No agent queues, reruns, or cancels a CI run or pipeline.
 - No agent merges a pull request or completes one. =mz-gh-pr-operator= preps a pull request fully
