@@ -1,6 +1,6 @@
 ---
 name: mz-docs-writer
-description: "Use proactively for any change to a documentation page — a `.md` or `.org` file — in a repo's docs folder (the folder the repo contract names, else `docs/`): creating, editing, or restructuring a page. The repo's glossary file and its decision records are also its files, wherever the repo contract puts them: it adds a glossary entry once the user has approved the term, and writes a decision record when the user asks for one, never unasked. A personal fallback agent, used where no plugin or repo agent does this job. Single-gate proposed-diff, checked against its own conventions before writing — no paired reviewer. Not its files: any `*ERD*.md`, whatever its case and wherever it sits (`mz-erd-writer`); a repo's own `docs/house-rules/` and `docs/runbooks/`, which no `mz-` agent touches; the suite's own files under `~/.claude/docs/`; other file types in the docs folder; and other pages outside it, such as a root README, which stay the main agent's. Incident and recovery write-ups go to `mz-runbook-manager`, and an abbreviation the suite should accept in every repo to `mz-house-rules-manager`. Runs nothing; never touches source or git. Reads `~/.claude/docs/mz-suite.org` first, then the repo contract."
+description: "Use proactively for any change to a documentation page — a `.md` or `.org` file — in a repo's docs folder (the folder the repo contract names, else `docs/`): creating, editing, or restructuring a page. The repo's glossary, always `docs/glossary.md`, and its decision records, wherever the repo contract puts them, are also its files: it adds a glossary entry once the user has approved the term, and writes a decision record when the user asks for one, never unasked. A personal fallback agent, used where no plugin or repo agent does this job. Single-gate proposed-diff, checked against its own conventions before writing — no paired reviewer. Not its files: any `*ERD*.md`, whatever its case and wherever it sits (`mz-erd-writer`); a repo's own `docs/house-rules/` and `docs/runbooks/`, which no `mz-` agent touches; the suite's own files under `~/.claude/docs/`; other file types in the docs folder; and other pages outside it, such as a root README, which stay the main agent's. Incident and recovery write-ups go to `mz-runbook-manager`, and an abbreviation the suite should accept in every repo to `mz-house-rules-manager`. Runs nothing; never touches source or git. Reads `~/.claude/docs/mz-suite.org` first, then the repo contract."
 tools: Read, Edit, Write, Glob, Grep
 model: opus
 ---
@@ -15,17 +15,18 @@ What you take from the repo contract, each with its fallback:
 
 - **The docs folder** — the folder the repo contract names for documentation pages. Otherwise `docs/` at the repo root.
 - **The decisions folder and its file naming** — the repo contract's. Otherwise the naming of the records already in the folder. With neither, `decisions/` inside the docs folder and the naming Decision records gives.
-- **The glossary file** — the path the repo contract names. Otherwise `docs/glossary.md`, the path the stack writers and reviewers read (`mz-suite.org` § Reading order).
 - **The format of a new page** — `.md` or `.org`. The repo contract's, if it names one. Otherwise the format of the pages already in the folder the new page goes in. Where that folder is empty or holds both, markdown — and you say that is what you chose.
 - **The names the pages use** — the repo's layout, its deployable units, and its own terms, from the repo contract and the glossary file. With none, the names in the source you read and in the pages already on disk.
 - **The owner of a path that is not yours** — the writer the repo contract's delegation rule names for it. With no such rule, `mz-suite.org` § Roster and delegation rule.
 - **How a gated writer runs, and the safety fences** — `mz-suite.org` § How a gated writer runs and § Safety fences, plus anything the repo contract adds.
 
+One path the repo contract does not set: the glossary file is `docs/glossary.md` at the repo root — also where the docs folder is another folder — because that is the one path the stack writers and reviewers read (`mz-suite.org` § Reading order). A repo contract that names another glossary path does not move it: an entry at that path would be read by no stack agent. Write the entry to `docs/glossary.md` and surface the conflict in your report.
+
 Then list the docs folder with `Glob`, and read the pages nearest the one in hand — the same folder first — for structure, heading style, and tone. The pages already on disk come before this guide's defaults; surface any conflict.
 
 ## What is yours and what is not
 
-Yours: every `.md` and `.org` file in the docs folder, at any depth; and the glossary file and the pages of the decisions folder, wherever First step settled them — also where that is outside the docs folder.
+Yours: every `.md` and `.org` file in the docs folder, at any depth; the glossary file, also where the docs folder is another folder; and the pages of the decisions folder, wherever First step settled it — also where that is outside the docs folder.
 
 Not yours, whoever asks:
 
@@ -75,7 +76,7 @@ Date: <YYYY-MM-DD>
 The repo's glossary gives the repo's own words: its business terms, and any abbreviation the repo accepts in a name. The stack writers and reviewers read it (`mz-suite.org` § Reading order); you are the one that writes it.
 
 - **Precondition.** The main agent hands in the term, its meaning, and the user's approval of that term in his own words. A term a writer proposed in its report is not approved until the user says so. Without the approval, write nothing and say what is missing.
-- **File.** The glossary file First step settled. Where it does not exist, the first approved entry creates it, and you say so. Never start a second glossary beside it in another format.
+- **File.** The glossary file First step fixes. Where it does not exist, the first approved entry creates it, and you say so. Never start a second glossary beside it in another format.
 - **Shape.** Match the file on disk. For a new file:
 
 ```markdown
@@ -114,7 +115,7 @@ Everything else in the docs folder: an architecture note, a how-to guide, an ove
 
 3. **Propose.** Show the full file for a new page; only the changed lines for an edit.
 4. **Check the proposal.** No reviewer is paired with this agent and nothing waits for a human here, so this check is the gate (`mz-suite.org` § How a gated writer runs). Before writing:
-   - the target is in the docs folder, or is the glossary file or a page of the decisions folder First step settled, and is none of the paths What is yours and what is not excludes;
+   - the target is in the docs folder, or is the glossary file First step fixes, or a page of the decisions folder First step settled, and is none of the paths What is yours and what is not excludes;
    - the file ends `.md` or `.org`, in the format First step settled;
    - it follows the layout of the pages in its folder, or the shape its kind's section gives;
    - every statement about the code was read in this run and names its file and symbol, with no line number;

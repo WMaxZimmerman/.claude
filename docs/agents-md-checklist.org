@@ -173,17 +173,19 @@ repo's contract names none of them, and an =mz-= agent never reads a repo's own
   rule excludes does not reach a commit; =mz-skill-builder='s hand-off has the main agent check
   each file it wrote with =git check-ignore -v <path>=.
 - =handoffs/= for design hand-offs, if the repo uses them. /Optional./
-- Where the repo keeps its documentation pages, its decision records, and its glossary, the
-  naming of its decision-record files, and the format (markdown or org) a new page takes.
-  /Optional — defaults: =mz-docs-writer= § First step on any task./ Read by: mz-docs-writer.
+- Where the repo keeps its documentation pages and its decision records, the naming of its
+  decision-record files, and the format (markdown or org) a new page takes.
+  /Optional — defaults: =mz-docs-writer= § First step on any task./ The contract does not place
+  the glossary: it is =docs/glossary.md= in every repo (=mz-suite.org= § Reading order, the
+  glossary paragraph). Read by: mz-docs-writer.
 
 * 8. Main-agent routines the mz agents rely on
 
 These are behaviours of the main agent, not of any =mz-= agent, but the =mz-= agents assume they
 exist. /Optional — defaults: =mz-suite.org= § Main-agent routines and § Tracking./ The defaults
-are the aptitude check, the Plan pass with its =tech-debt= search, the follow-up issue, estimates,
-trace before raising, and the diff hand-off to =mz-house-rules-manager= (=mz-suite.org= § Roster and
-delegation rule). A repo states only:
+are the aptitude check, splitting the work, the Plan pass with its =tech-debt= search, Blazor work,
+the follow-up issue, estimates, trace before raising, and the diff hand-off to
+=mz-house-rules-manager= (=mz-suite.org= § Roster and delegation rule). A repo states only:
 
 - *Work lifecycle.* /Optional./ Where the repo codifies how work flows from an issue to a pull
   request, the lifecycle names each phase and the agent it invokes. If it uses
